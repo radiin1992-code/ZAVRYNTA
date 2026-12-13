@@ -217,3 +217,7 @@ Use **Import SRT** in the timeline toolbar to convert standard SubRip cues into 
 
 ### Subtitle timeline lane
 Imported SRT cues appear in a dedicated SUB lane beneath the audio lanes. Select a cue to open its existing text-layer editor, or drag it horizontally to retime the cue while preserving its duration. Dragging uses the timeline snap setting and updates the saved project; this is manual subtitle timing/editing, not automatic speech recognition.
+
+
+### Split at playhead
+Select a visual clip, move the playhead inside its visible timeline range, and use **Split at playhead**. Video clips convert the timeline position back to source time using the clip speed; still images split at their relative timeline time. The command reuses the clip split workflow so the existing split metadata and keyframe handling are retained. The playhead must be at least 0.05 seconds from either clip edge.
