@@ -69,3 +69,7 @@ The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ell
 Clip properties include Canvas blend modes: Normal (source-over), Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference and Exclusion. Each clip stores its selected mode locally. Results depend on the ordering of the current sequential composition; independent overlapping video tracks are still a future milestone.
 
 Mask edge feathering is available per clip (0–80 px). It uses an offscreen alpha-compositing pass; high feather values and high-resolution footage increase memory and render cost, especially on mobile devices.
+
+## Audio fades
+
+Audio tracks now have editable fade-in and fade-out durations (0–10 seconds). Preview and recording playback apply a per-frame volume envelope and stop playback at the selected source end time. The current audio track model remains a single sequential audio item list rather than a full multi-bus mixer.
