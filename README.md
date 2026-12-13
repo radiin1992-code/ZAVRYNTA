@@ -224,3 +224,6 @@ Select a visual clip, move the playhead inside its visible timeline range, and u
 
 ### Custom video playback speed
 Video clips accept continuous playback speeds from 0.1× to 4× in 0.05× increments, instead of only a small fixed preset list. The value is clamped before saving and is used by preview playback, source-time mapping, and split-at-playhead calculations. This is forward playback; reverse playback is not included.
+
+### Video track visibility
+Each visual lane V1–V4 has a visibility toggle. Hidden tracks are excluded from preview and render compositing while their clips remain editable on the timeline. Track visibility is stored in the local project and restored when reopening it; it is also included in undo/redo snapshots.
