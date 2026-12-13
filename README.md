@@ -13,6 +13,8 @@ The download website is intentionally separate from the editing application. The
 
 - **Photo editor:** local image import, brightness/contrast/saturation/warmth/blur adjustments, filter presets, rotate/flip, aspect ratios, text and watermark overlays, PNG/JPEG/WebP export.
 - **Video editor:** local video preview, trim start/end, playback speed, brightness/contrast/saturation, volume/mute, rotate, filter presets, text/watermark overlays, browser-supported WebM/MP4 export.
+- **Local project manager:** Save, reopen and autosave projects in IndexedDB on the current device.
+- **Portable project backup:** Export and import a `.zavrynta.json` file containing the edit timeline, settings, overlays and embedded media. Large backups can require substantial device memory.
 - **Color Grade Preset Manager:** Four built-in looks plus custom local presets. Save, apply, delete, import and export reusable `.zvgrade.json` files. Presets include HSL, RGB Curves, Color Wheels and imported LUT data.
 - **Color Wheels:** Per-clip Shadows, Midtones and Highlights tint controls, each with hue and strength.
 - **RGB Curves:** Master, Red, Green and Blue tone curves with editable black/mid/white input and output controls. Curves are applied with 256-entry lookup tables.
