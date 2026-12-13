@@ -17,3 +17,10 @@ assert.match(source, /data-a-solo/);
 assert.match(source, /!a\.muted&&\(!state\.audio\.some\(track=>track\.solo\)\|\|a\.solo\)/);
 assert.match(source, /muted:!!x\.muted,solo:!!x\.solo/);
 console.log('Audio mute/solo persistence and playback checks passed');
+
+assert.match(source, /source\.clips\.length>300\|\|source\.audio\.length>100/);
+assert.match(source, /280\*1024\*1024/);
+assert.match(source, /Backup contains invalid media data/);
+assert.match(source, /Backup contains an invalid clip record/);
+assert.match(source, /restoreMedia\(media\)/);
+console.log('Portable backup validation checks passed');
