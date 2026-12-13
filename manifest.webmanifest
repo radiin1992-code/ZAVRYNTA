@@ -1,1 +1,17 @@
-{"name":"ZAVRYNTA — Photo & Video Studio","short_name":"ZAVRYNTA","description":"Create beyond limits — edit photos, videos and creator content.","start_url":"./","display":"standalone","background_color":"#0e0e15","theme_color":"#101018","icons":[{"src":"assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "ZAVRYNTA — Photo & Video Studio",
+  "short_name": "ZAVRYNTA",
+  "description": "Create beyond limits — edit photos, videos and creator content.",
+  "start_url": "./studio.html",
+  "display": "standalone",
+  "background_color": "#0e0e15",
+  "theme_color": "#101018",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
