@@ -105,7 +105,7 @@ assert.match(source, /id="cAudioKeyTime"/);
 assert.match(source, /id="cAudioKeyValue"/);
 assert.match(source, /id="cAudioKeyEase"/);
 assert.match(source, /id="cAddAudioKey"/);
-assert.match(source, /audioKeyframes: x\.audioKeyframes\|\|\[\]/);
+assert.match(source, /audioKeyframes:x\.audioKeyframes\|\|\[\]/);
 assert.match(source, /JSON\.stringify\(x\.props\.audioKeyframes\|\|\[\]\)/);
 assert.match(source, /audioEngine\.evaluate\(seg\.item\.audioKeyframes\|\|\[\],'volume',clipTime,seg\.item\.volume\)/);
 assert.match(source, /allAudioKeys\.filter\(k=>k\.time<=splitOffset\)/);
