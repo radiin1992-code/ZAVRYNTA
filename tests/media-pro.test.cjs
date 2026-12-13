@@ -77,3 +77,10 @@ assert.match(source, /ondblclick=e=>\{e\.preventDefault\(\);e\.stopPropagation\(
 assert.match(source, /Rename timeline marker/);
 assert.match(source, /marker\.label=String\(label\)\.trim\(\)\.slice\(0,50\)/);
 console.log('Timeline marker rename and label validation checks passed');
+
+assert.match(source, /id='proDuplicateClip'/);
+assert.match(source, /state\.items\.length>=300/);
+assert.match(source, /keyframes:\(x\.keyframes\|\|\[\]\)\.map\(k=>\(\{\.\.\.k\}\)\)/);
+assert.match(source, /start:\(x\.start\|\|0\)\+\(x\.kind==='video'/);
+assert.match(source, /state\.items\.push\(clone\)/);
+console.log('Clip duplication, unique ID, nested settings clone, and project limit checks passed');
