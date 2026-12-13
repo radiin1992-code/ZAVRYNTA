@@ -168,3 +168,4 @@ Markers can also be dragged horizontally to reposition them. When Snap is enable
 - **Ctrl/Cmd + Shift + Z** or **Ctrl/Cmd + Y:** redo.
 
 Shortcuts are ignored while typing in input fields, text areas, selects, or editable content.
+\n\n### Timeline time ruler\n\nA time ruler appears above the marker and clip lanes. It selects a readable tick interval based on project duration, caps the visible tick count, and lets you tap or click a time label to move the playhead and seek active preview playback.\n
