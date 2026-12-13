@@ -203,3 +203,8 @@ Each video clip has independent embedded-audio volume keyframes in its clip edit
 ## Video clip audio automation
 
 Each video clip has independent embedded-audio volume keyframes in its clip editor. Add or update points by clip-relative time, choose linear/eased/hold interpolation, and remove individual points. Automation is evaluated during preview and browser recording, multiplied by the clip audio fade envelope, and bypassed when clip audio is muted. Points are stored in local projects and portable backups; splitting a video keeps earlier points on the first segment and shifts later points to the second segment's local timeline.
+
+
+## Chroma key / green-screen removal
+
+Visual clip settings include an optional Chroma Key processor with a selectable key color, tolerance and edge softness. It removes matching pixels by reducing alpha in the Canvas pixel pipeline, so transparent areas reveal lower visual lanes and are also included in browser recording. It works with the color pipeline and masks. Processing is CPU-based and can be demanding on large clips or mobile devices; footage with uneven lighting or complex hair/transparency may need manual tuning. This is color-distance keying, not an AI subject-isolation or spill-suppression system.
