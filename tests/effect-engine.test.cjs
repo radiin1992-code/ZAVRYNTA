@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+class FakeCanvas {
+  constructor() {
+    this.width = 1;
+    this.height = 1;
+    this.pixels = new Uint8ClampedArray([128, 96, 64, 255]);
+    this.ctx = {
+      drawImage: (source) => {
+        if (source && source.pixels) this.pixels = new Uint8ClampedArray(source.pixels);
+      },
+      clearRect: () => { this.pixels = new Uint8ClampedArray(this.width * this.height * 4); },
+      getImageData: () => ({ data: new Uint8ClampedArray(this.pixels), width: this.width, height: this.height }),
+      putImageData: (image) => { this.pixels = new Uint8ClampedArray(image.data); }
+    };
+  }
+  getContext() { return this.ctx; }
+}
+const document = { createElement: (tag) => {
+  assert.equal(tag, 'canvas');
+  return new FakeCanvas();
+}};
+const window = {};
+vm.runInNewContext(fs.readFileSync('effect-engine.js', 'utf8'), { window, document, OffscreenCanvas: undefined, console });
+const engine = window.ZAVRYNTA_EFFECTS;
+assert.equal(typeof engine.applyColorPipeline, 'function');
+const cubeLines = ['TITLE "Identity"', 'LUT_3D_SIZE 17'];
+for (let b = 0; b < 17; b++) for (let g = 0; g < 17; g++) for (let r = 0; r < 17; r++) cubeLines.push((r/16)+' '+(g/16)+' '+(b/16));
+const lut = engine.parseCube(cubeLines.join('\n'));
+assert.equal(lut.values.length, 4913);
+assert.throws(() => engine.parseCube('LUT_3D_SIZE 9\n0 0 0'), /17³ or 33³/);
+const source = new FakeCanvas();
+const output = new FakeCanvas();
+const ok = engine.applyColorPipeline(output.getContext(), source, 0, 0, 1, 1, {
+  hsl: { red: { hue: 12, saturation: 20, luminance: 0 } },
+  curves: { master: { black: 0, mid: 50, white: 100, blackOut: 0, midOut: 60, whiteOut: 100 } },
+  lut,
+  wheels: { shadows: { hue: 210, amount: 25 }, midtones: { hue: 30, amount: 5 }, highlights: { hue: 45, amount: 10 } }
+});
+assert.equal(ok, true);
+assert.equal(output.pixels.length, 4);
+assert.equal(output.pixels[3], 255);
+assert.notDeepEqual([...output.pixels], [128, 96, 64, 255]);
+console.log('effect-engine tests: PASS (LUT parser, validation, HSL, curves, LUT and color wheels pipeline)');
