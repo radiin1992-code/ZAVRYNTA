@@ -125,7 +125,7 @@ assert.match(source, /id="cChromaEnabled"/);
 assert.match(source, /id="cChromaColor"/);
 assert.match(source, /id="cChromaTolerance"/);
 assert.match(source, /id="cChromaSoftness"/);
-assert.match(source, /chromaKey:\{enabled:false,color:'#00ff00',tolerance:55,softness:25\}/);
+assert.match(source, /chromaKey:x\.chromaKey\|\|\{enabled:false,color:'#00ff00',tolerance:55,softness:25\}/);
 assert.match(source, /x\.chromaKey=\{enabled:\$\('#cChromaEnabled'\)\.checked/);
 assert.match(source, /hasColorPipeline=item\.lut\|\|item\.hsl\|\|item\.curves\|\|item\.wheels\|\|item\.chromaKey\?\.enabled/);
 assert.match(source, /chromaKey:x\.props\.chromaKey/);
