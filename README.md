@@ -21,7 +21,7 @@ The download website is intentionally separate from the editing application. The
 - **HSL Color Mixer:** Independent hue, saturation and luminance adjustments for red, orange, yellow, green, cyan, blue, purple and magenta ranges.
 - **3D LUT import:** Import supported 17³ or 33³ `.cube` LUTs per clip. The browser parses the cube data locally and applies trilinear 3D lookup.
 - **Unified color pipeline:** HSL → RGB Curves → 3D LUT → Color Wheels, including masked clips. Pixel processing runs locally on CPU Canvas with a 960-pixel working-dimension cap; complex grades can reduce mobile preview and export performance. Temperature and tint remain creative overlays rather than RAW-grade white balance.
-- **Export controls:** Choose 480p/720p/1080p, 24/30/60 fps and Standard/High/Maximum target video bitrate. Actual codec, bitrate and frame delivery remain browser/encoder dependent; higher settings increase memory, heat and render time on phones.
+- **Export controls:** Choose 480p/720p/1080p, 24/30/60 fps, Standard/High/Maximum target video bitrate, and Auto/WebM/MP4 output where the browser supports the selected recorder MIME type. Actual codec, bitrate and frame delivery remain browser/encoder dependent; higher settings increase memory, heat and render time on phones.
 - **Multi-clip timeline:** sequential video/image clips, drag reordering, per-clip trim/speed/color settings, music/audio tracks with volume and offsets, timed text overlays with entrance animation, crossfade/wipe/zoom/cut transitions, landscape/portrait/square canvas and 480p/720p/1080p browser rendering.
 - **Creator tools:** caption structures, deterministic idea prompts, topic-based hashtag starter sets, content planner, post designer and searchable local content library.
 - **Workspace:** local JSON backup/restore, theme settings, responsive layout and PWA shell.
@@ -49,7 +49,7 @@ Serve the repository over HTTPS or localhost, then open `studio.html`. Opening f
 
 - The timeline currently arranges clips **sequentially on one video/image sequence track**, with separate timed text and audio tracks. It is not yet a full stacked nonlinear compositor with unlimited independently overlapping video layers.
 - Timeline export is real-time browser rendering, not a native professional render engine. Keep the page open; long or high-resolution projects may exceed phone memory or performance limits.
-- Export formats and codecs depend on MediaRecorder/browser support. WebM is the usual output; MP4 is not guaranteed.
+- Export formats and codecs depend on MediaRecorder/browser support. Auto selects a supported format (preferring WebM); explicit WebM or MP4 selection is validated before recording, and MP4 is not guaranteed on every browser.
 - The current project does not yet include a full keyframe graph editor, chroma key, automated object tracking, automatic captions, optical-flow interpolation, cloud project sync or native GPU rendering.
 - Automatic speech transcription and AI background removal are not included. No paid AI APIs are used.
 - There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing. Do not advertise paid plans or collect payments until access control, billing, refunds and customer support are implemented.
