@@ -221,3 +221,6 @@ Imported SRT cues appear in a dedicated SUB lane beneath the audio lanes. Select
 
 ### Split at playhead
 Select a visual clip, move the playhead inside its visible timeline range, and use **Split at playhead**. Video clips convert the timeline position back to source time using the clip speed; still images split at their relative timeline time. The command reuses the clip split workflow so the existing split metadata and keyframe handling are retained. The playhead must be at least 0.05 seconds from either clip edge.
+
+### Custom video playback speed
+Video clips accept continuous playback speeds from 0.1× to 4× in 0.05× increments, instead of only a small fixed preset list. The value is clamped before saving and is used by preview playback, source-time mapping, and split-at-playhead calculations. This is forward playback; reverse playback is not included.
