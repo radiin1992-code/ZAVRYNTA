@@ -45,7 +45,7 @@
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
  function applyCurves(ctx,source,dx,dy,dw,dh,curves){
-  if(!curves||!Object.values(curves).some(c=>c&&((c.black||0)!==0||(c.mid??50)!==50||(c.white??100)!==100)))return false;
+  if(!curves||!Object.values(curves).some(c=>c&&((c.black??0)!==0||(c.mid??50)!==50||(c.white??100)!==100||(c.blackOut??0)!==0||(c.midOut??50)!==50||(c.whiteOut??100)!==100)))return false;
   const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
   const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
   const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
