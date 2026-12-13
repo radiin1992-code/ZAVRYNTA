@@ -233,3 +233,6 @@ Each visual lane V1–V4 has an independent audio mute control for embedded vide
 
 
 Track-level controls are available on every V1–V4 lane: visibility hides the lane from compositing, while the independent audio-mute control silences embedded video sound without hiding its picture. Both states are persisted and included in undo/redo history.
+
+### Video track solo
+Each V1–V4 lane includes a Solo control. One or multiple soloed lanes keep their embedded video audio audible while other visual lanes remain visible but muted. Solo state is saved with the local project and restored by undo/redo.
