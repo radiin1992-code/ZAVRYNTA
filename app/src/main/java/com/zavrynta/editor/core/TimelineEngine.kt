@@ -101,7 +101,7 @@ object TimelineEngine {
             require(!track.locked) { "Track is locked" }
             track.copy(clips = track.clips.map { clip ->
                 if (clip.id != clipId) clip else {
-                    require(newSourceInUs >= 0 && newSourceOutUs <= clip.sourceOutUs + clip.sourceInUs)
+                    require(newSourceInUs >= clip.sourceInUs && newSourceOutUs <= clip.sourceOutUs)
                     require(newSourceOutUs > newSourceInUs)
                     clip.copy(sourceInUs = newSourceInUs, sourceOutUs = newSourceOutUs)
                 }
