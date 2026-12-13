@@ -13,7 +13,7 @@ The download website is intentionally separate from the editing application. The
 
 - **Photo editor:** local image import, brightness/contrast/saturation/warmth/blur adjustments, filter presets, rotate/flip, aspect ratios, text and watermark overlays, PNG/JPEG/WebP export.
 - **Video editor:** local video preview, trim start/end, playback speed, brightness/contrast/saturation, volume/mute, rotate, filter presets, text/watermark overlays, browser-supported WebM/MP4 export.
-- **Multi-clip timeline:** sequential video/image clips, drag reordering, per-clip trim/speed/color settings, music/audio tracks with volume and offsets, timed text overlays with entrance animation, crossfade/wipe/zoom/cut transitions, landscape/portrait/square canvas and 480p/720p/1080p browser rendering.
+- **Per-clip color grading:** Exposure compensation (-2 to +2 EV), vibrance, temperature and tint controls are available alongside brightness, contrast, saturation and creative effects. These adjustments are stored with local projects and rendered through the browser Canvas filter/overlay pipeline. White-balance controls are a lightweight creative overlay, not a RAW-grade color-science pipeline.\n- **Multi-clip timeline:** sequential video/image clips, drag reordering, per-clip trim/speed/color settings, music/audio tracks with volume and offsets, timed text overlays with entrance animation, crossfade/wipe/zoom/cut transitions, landscape/portrait/square canvas and 480p/720p/1080p browser rendering.
 - **Creator tools:** caption structures, deterministic idea prompts, topic-based hashtag starter sets, content planner, post designer and searchable local content library.
 - **Workspace:** local JSON backup/restore, theme settings, responsive layout and PWA shell.
 
