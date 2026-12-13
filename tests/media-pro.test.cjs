@@ -32,3 +32,12 @@ assert.match(source, /a\.loop\?elapsed<total/);
 assert.match(source, /a\.loop\?total-elapsed:sourceEnd-el\.currentTime/);
 assert.match(source, /el\.currentTime=a\.start\|\|0/);
 console.log('Audio loop playback, trim, fade, and persistence checks passed');
+
+assert.match(source, /aAddVolumeKeyframe/);
+assert.match(source, /aClearVolumeKeyframes/);
+assert.match(source, /engine\.upsert\(x\.keyframes\|\|\[\]/);
+assert.match(source, /keyframes:x\.keyframes\|\|\[\]/);
+assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
+assert.match(source, /keyframeEngine\.evaluate\(a\.keyframes\|\|\[\],'volume',automationTime,a\.volume\)/);
+assert.match(source, /local=Math\.max\(0,elapsed-offset\),fadeIn=/);
+console.log('Audio volume keyframe UI, persistence, history, and playback checks passed');
