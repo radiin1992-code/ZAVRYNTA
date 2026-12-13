@@ -120,3 +120,13 @@ console.log('Ripple Delete action and following visual/title/audio shift checks 
 
 assert.match(source, /state\.markers\.forEach\(marker=>\{if\(marker\.time>=after-\.001\)marker\.time=Math\.max\(0,marker\.time\+delta\)\}\)/);
 console.log('Ripple edits also preserve marker alignment');
+
+assert.match(source, /id="cChromaEnabled"/);
+assert.match(source, /id="cChromaColor"/);
+assert.match(source, /id="cChromaTolerance"/);
+assert.match(source, /id="cChromaSoftness"/);
+assert.match(source, /chromaKey:\{enabled:false,color:'#00ff00',tolerance:55,softness:25\}/);
+assert.match(source, /x\.chromaKey=\{enabled:\$\('#cChromaEnabled'\)\.checked/);
+assert.match(source, /hasColorPipeline=item\.lut\|\|item\.hsl\|\|item\.curves\|\|item\.wheels\|\|item\.chromaKey\?\.enabled/);
+assert.match(source, /chromaKey:x\.props\.chromaKey/);
+console.log('Chroma key editor, render path, history and persistence checks passed');
