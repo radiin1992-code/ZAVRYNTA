@@ -139,3 +139,8 @@ Portable project imports validate the backup format and media payloads before wr
 ### Looping audio tracks
 
 Audio tracks can be set to **Loop this track through the project** from the audio editor. Loop playback continues until the project timeline ends, respects the track's source in/out points (including trimmed loops), applies fade-in only at the beginning, and applies fade-out at the end of the project. The loop flag is saved in local projects and portable backups, and participates in timeline undo/redo.
+
+
+### Audio volume automation
+
+Each audio track supports **volume keyframes**. Move the timeline playhead to the desired point, set the track's Volume slider, and choose **Set volume keyframe at playhead**. Add multiple points to create volume ramps or dips; the existing keyframe interpolation engine evaluates them during preview and export. Keyframe times are relative to the audio track's timeline start. For looping audio, the automation pattern repeats with the source loop, while the track's fade-in remains at the beginning and fade-out remains at the project end. Clear volume keyframes removes only the volume automation for that audio track. Automation is stored with local projects and portable backups and is included in timeline undo/redo.
