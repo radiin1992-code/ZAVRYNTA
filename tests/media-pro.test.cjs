@@ -66,4 +66,4 @@ assert.match(source, /e\.key==='ArrowLeft'\|\|e\.key==='ArrowRight'/);
 assert.match(source, /e\.key\.toLowerCase\(\)==='m'/);
 assert.match(source, /stepHistory\(e\.shiftKey\?1:-1\)/);
 console.log('Timeline keyboard shortcuts and editable-field guard checks passed');
-\nassert.match(source, /class=\\"zv-time-ruler\\"/);\nassert.match(source, /data-time-seek/);\nassert.match(source, /zv-time-ruler-track.*querySelectorAll/);\nassert.match(source, /previewState\\?\\.seek\\?\\.\(t\)/);\nconsole.log('Timeline time ruler tick generation and click-to-seek checks passed');\n
+\nassert.match(source, /class=\\"zv-time-ruler\\"/);\nassert.match(source, /data-time-seek/);\nassert.match(source, /querySelectorAll\\('\[data-time-seek\]'\)/);\nassert.match(source, /previewState\\?\\.seek\\?\\.\(t\)/);\nconsole.log('Timeline time ruler tick generation and click-to-seek checks passed');\n
