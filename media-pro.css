@@ -107,3 +107,6 @@
 .zv-track-visibility{margin-inline-start:5px;min-width:24px;padding:1px 4px;border:1px solid var(--line,#343442);border-radius:6px;background:transparent;color:inherit;font-size:12px;line-height:1.4;cursor:pointer}
 .zv-track-visibility[aria-pressed="false"]{opacity:.55}
 .zv-track-ruler.zv-track-hidden{opacity:.38;background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(130,130,150,.08) 8px 14px)}
+
+.zv-track-mute{margin-inline-start:3px;min-width:24px;padding:1px 4px;border:1px solid var(--line,#343442);border-radius:6px;background:transparent;color:inherit;font-size:12px;line-height:1.4;cursor:pointer}
+.zv-track-mute[aria-pressed="false"]{opacity:.55}
