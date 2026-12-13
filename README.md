@@ -227,3 +227,6 @@ Video clips accept continuous playback speeds from 0.1× to 4× in 0.05× increm
 
 ### Video track visibility
 Each visual lane V1–V4 has a visibility toggle. Hidden tracks are excluded from preview and render compositing while their clips remain editable on the timeline. Track visibility is stored in the local project and restored when reopening it; it is also included in undo/redo snapshots.
+
+### Video track audio mute
+Each visual lane V1–V4 has an independent audio mute control for embedded video sound. Muting a lane keeps its picture visible but silences audio from every video clip on that lane, including during active playback. The setting is saved in local projects and included in undo/redo history.
