@@ -111,3 +111,9 @@ assert.match(source, /audioEngine\.evaluate\(seg\.item\.audioKeyframes\|\|\[\],'
 assert.match(source, /allAudioKeys\.filter\(k=>k\.time<=splitOffset\)/);
 assert.match(source, /time:k\.time-splitOffset/);
 console.log('Video clip audio volume automation, persistence, split offsets, and playback checks passed');
+
+assert.match(source, /clips\.querySelectorAll\('\[data-ripple-del\]'\)/);
+assert.match(source, /shiftFollowing\(end,-removedDuration\)/);
+assert.match(source, /state\.items=state\.items\.filter\(x=>x\.id!==item\.id\)/);
+assert.match(source, /Clip removed and following timeline content shifted/);
+console.log('Ripple Delete action and following visual/title/audio shift checks passed');
