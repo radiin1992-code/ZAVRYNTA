@@ -27,6 +27,7 @@ jobs:
           node --check mask-engine.js
           node --check effect-engine.js
           node tests/effect-engine.test.cjs
+          node tests/media-pro.test.cjs
       - name: Check required files
         run: |
           test -s index.html
