@@ -1,33 +1,39 @@
 # ZAVRYNTA — Create Beyond Limits
 
-ZAVRYNTA is a local-first content planning and creation workspace. The first release intentionally uses **no paid AI APIs** and requires no backend account to try.
+A responsive, local-first content planning and creation workspace. This starter release intentionally uses **no paid AI APIs**, requires no login, and sends no drafts to a ZAVRYNTA backend.
 
-## Current MVP
+## Features
+- Caption studio with editable, reusable writing structures and tone options
+- Idea prompt generator with curated prompts
+- Topic-based hashtag starter sets plus custom keywords
+- Content planner with date and platform
+- Post designer: create a branded square quote card and export a 1080 × 1080 PNG
+- Searchable content library with copy and delete actions
+- Brand profile and light/dark theme
+- JSON backup export and import
+- Installable PWA shell and basic offline caching
+- Responsive mobile and desktop layout
 
-- Responsive dashboard and navigation
-- Caption studio with editable starter templates
-- Idea prompt generator (curated, rule-based prompts; not AI)
-- Topic-based hashtag starter sets
-- Simple content planner
-- Local content library using browser storage
-- Installable PWA manifest and service worker
-- Dark-first visual identity with a light theme toggle
+## Deploy with GitHub Pages
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. The workflow in `.github/workflows/pages.yml` checks JavaScript syntax and deploys the repository on each push to `main`.
+4. After the workflow succeeds, open the Pages URL shown in **Settings → Pages**.
 
 ## Run locally
+Open `index.html` in a browser. For PWA installation and service-worker caching, serve the repository over HTTPS or localhost.
 
-Open `index.html` in a browser, or serve this folder with any static web server. For PWA installation and offline caching, deploy over HTTPS (GitHub Pages works).
+## Data and privacy
+- Drafts, planner items and brand settings are stored in browser `localStorage`.
+- Data does not sync across devices and can be lost when browser site data is cleared.
+- Use Workspace Settings to export/import a JSON backup or delete local content.
+- See [Privacy](privacy.html) and [Terms](terms.html).
 
-## Important data note
+## Important limitations
+- There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing in this starter release.
+- The Free/Pro business model is a future product decision. Do not advertise paid plans or collect payments until access control, billing, refunds and customer support are implemented.
+- Hashtag suggestions are curated starter ideas, not live trend rankings.
+- No AI API is called. The caption and idea tools use templates and deterministic prompts.
 
-Drafts are currently stored in the browser's `localStorage` on the current device. They do not sync between devices and can be lost if browser site data is cleared. Do not store sensitive information here.
-
-## Roadmap
-
-1. Test the first UI on mobile and desktop.
-2. Add accessible editing, export, and backup/import.
-3. Add optional Firebase authentication and cloud sync only after configuring Firebase securely.
-4. Implement subscription entitlements and payments only after the free product is stable.
-
-## Tech
-
-Vanilla HTML, CSS and JavaScript. No runtime framework, no paid AI API, and no secret keys in the frontend.
+## Technology
+Vanilla HTML, CSS and JavaScript. No build step and no secret keys in the frontend.
