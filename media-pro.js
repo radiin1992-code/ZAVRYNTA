@@ -89,7 +89,7 @@
   const x=state.items.find(v=>v.id===id);if(!x)return;
   if(!Array.isArray(x.keyframes))x.keyframes=[];
   const p=$('#proOverlayEditor'),engine=window.ZAVRYNTA_KEYFRAMES;
-  const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100]];
+  const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100],['effectBlur','Blur (px)',0],['effectGrayscale','Grayscale (%)',0],['effectSepia','Sepia (%)',0],['effectHue','Hue (°)',0],['effectInvert','Invert (%)',0],['effectGlow','Glow (%)',0],['effectVignette','Vignette (%)',0]];
   let selectedProperty='positionX',selectedEase='linear';
   const duration=Math.max(.1,x.kind==='video'?(x.trimEnd-x.trimStart)/Math.max(.01,x.speed):x.duration);
   const escAttr=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -144,7 +144,7 @@
   ctx.save();
   ctx.globalCompositeOperation=['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','hard-light','soft-light','difference','exclusion'].includes(item.blendMode)?item.blendMode:'source-over';
   ctx.globalAlpha=alpha*Math.max(0,Math.min(1,val('opacity',100)/100));
-  ctx.filter=effects?effects.filter(item):'brightness('+item.brightness+'%) contrast('+item.contrast+'%) saturate('+item.saturation+'%)';
+  const effectValue=(key,fallback)=>val(key,item[key]??fallback);ctx.filter=effects?effects.filter(item,effectValue):'brightness('+item.brightness+'%) contrast('+item.contrast+'%) saturate('+item.saturation+'%)';
   const source=item.kind==='image'?item.image:item.video;
   if(source){
    const sw=source.videoWidth||source.naturalWidth,sh=source.videoHeight||source.naturalHeight;
@@ -153,7 +153,7 @@
     ctx.rotate((item.rotation+val('rotation',0))*Math.PI/180);
     const animatedScale=Math.max(.01,val('scale',100)/100),scale=(item.fit==='cover'?Math.max(w/sw,h/sh):Math.min(w/sw,h/sh))*animatedScale,dw=sw*scale,dh=sh*scale,maskEngine=window.ZAVRYNTA_MASKS;
     if(maskEngine&&item.mask&&item.mask.type&&item.mask.type!=='none')maskEngine.draw(ctx,source,dw,dh,item.mask);else ctx.drawImage(source,-dw/2,-dh/2,dw,dh);
-    if(effects)effects.overlay(ctx,item,dw,dh);
+    if(effects)effects.overlay(ctx,item,dw,dh,effectValue);
    }
   }
   ctx.restore();
