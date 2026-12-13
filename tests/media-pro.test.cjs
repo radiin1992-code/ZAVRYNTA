@@ -41,3 +41,13 @@ assert.match(source, /keyframeEngine\.evaluate\(a\.keyframes\|\|\[\],'volume',au
 assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
 assert.match(source, /keyframes:x\.keyframes\|\|\[\]/);
 console.log('Audio volume automation editor, playback, persistence, and history checks passed');
+
+assert.match(source, /id="zvMarkerName"/);
+assert.match(source, /id="zvAddMarker"/);
+assert.match(source, /class="zv-marker-lane"/);
+assert.match(source, /data-marker-del/);
+assert.match(source, /markers:state\.markers/);
+assert.match(source, /state\.markers=Array\.isArray\(record\.markers\)/);
+assert.match(source, /source\.markers\|\|\[\]\)\.length>500/);
+assert.match(source, /markers:state\.markers\.map/);
+console.log('Timeline marker UI, validation, persistence, and history checks passed');
