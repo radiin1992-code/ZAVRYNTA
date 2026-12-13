@@ -44,6 +44,20 @@
   for(let i=0;i<d.length;i+=4){let [hue,sat,lum]=rgbToHsl(d[i]/255,d[i+1]/255,d[i+2]/255);let idx=ranges.findIndex((r,k)=>k===0?(hue>=345||hue<15):hue>=r[0]&&hue<r[1]);if(idx<0)continue;const v=settings[groups[idx]]||{},weight=Math.max(0,Math.min(1,(sat-.04)/.35));hue=(hue+(v.hue||0)*weight+360)%360;sat=Math.max(0,Math.min(1,sat*(1+(v.saturation||0)/100*weight)));lum=Math.max(0,Math.min(1,lum+(v.luminance||0)/200*weight));const rgb=hslToRgb(hue,sat,lum);d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2]}
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
+ function applyCurves(ctx,source,dx,dy,dw,dh,curves){
+  if(!curves||!Object.values(curves).some(c=>c&&((c.black||0)!==0||(c.mid??50)!==50||(c.white??100)!==100)))return false;
+  const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
+  const image=c.getImageData(0,0,w,h),d=image.data,channels=['master','red','green','blue'],tables={};
+  for(const name of channels){const v=curves[name]||{},black=clamp(v.black??0,0,100),mid=clamp(v.mid??50,1,99),white=clamp(v.white??100,0,100),out=[];
+   const x0=black/100,x1=mid/100,x2=white/100,y0=clamp(v.blackOut??0,0,100)/100,y1=clamp(v.midOut??50,0,100)/100,y2=clamp(v.whiteOut??100,0,100)/100;
+   for(let n=0;n<256;n++){const x=n/255;let y;if(x<=x1){const t=x1===x0?1:clamp((x-x0)/(x1-x0),0,1);y=y0+(y1-y0)*t}else{const t=x2===x1?1:clamp((x-x1)/(x2-x1),0,1);y=y1+(y2-y1)*t}out[n]=Math.round(clamp(y,0,1)*255)}
+   tables[name]=out;
+  }
+  for(let i=0;i<d.length;i+=4){for(let ch=0;ch<3;ch++){const v=tables[['red','green','blue'][ch]][d[i+ch]];d[i+ch]=tables.master[v]}}
+  c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
  function overlay(ctx,item,w,h,get=(k,d)=>number(item,k,d)){
   const vignette=clamp(get('effectVignette',0),0,100);
   const temperature=clamp(number(item,'temperature',0),-100,100);
@@ -53,5 +67,5 @@
   if(glow){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.08,0,0,Math.max(w,h)*.72);g.addColorStop(0,'rgba(255,255,255,'+(glow/260)+')');g.addColorStop(.55,'rgba(255,255,255,'+(glow/900)+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
   if(vignette){const r=Math.max(w,h)*.72,g=ctx.createRadialGradient(0,0,Math.min(w,h)*.18,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,'+(vignette/900)+')');g.addColorStop(1,'rgba(0,0,0,'+(vignette/115)+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
  }
- window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl};
+ window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl,applyCurves};
 })();
