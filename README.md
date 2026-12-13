@@ -94,3 +94,9 @@ Clip editing also includes a source-time split action for video and a duration s
 The visual timeline now has a movable playhead scrubber, a timeline zoom control, magnetic snapping to nearby clip edges, and pointer/touch dragging for visual clips. Video/image clips can be repositioned directly on their lane; audio clips have a separate draggable A1 lane. Preview can begin at the selected playhead time and the playhead follows playback.
 
 Undo and Redo controls maintain up to 60 timeline history states for edits reflected through the timeline render cycle, including clip/audio placement, clip edits, split, and removal. The history is in-memory for the current editing session; it is not a persistent cross-session undo journal. Waveform rendering and ripple editing are still future improvements.
+
+## Audio waveforms and ripple editing
+
+Audio files are decoded locally with the browser Web Audio API to calculate a compact peak envelope, which is drawn directly inside the audio timeline clip. The waveform is generated on import; if decoding is unavailable or the browser rejects the format, the audio clip remains usable without the waveform.
+
+Ripple Delete removes the selected visual clip and shifts later clips, title overlays, and audio clips earlier by the removed timeline duration. Clip settings also include an optional Ripple Following control: when enabled, changing a clip's duration shifts later material across visual, title, and audio lanes by the duration difference. This is a basic timeline ripple operation; overlapping clip edge cases and advanced multi-selection ripple behavior still need additional refinement.
