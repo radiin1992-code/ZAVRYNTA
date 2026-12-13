@@ -23,6 +23,7 @@ jobs:
           node --check app.js
           node --check media-editor.js
           node --check media-pro.js
+          node --check keyframe-engine.js
       - name: Check required files
         run: |
           test -s index.html
@@ -32,6 +33,7 @@ jobs:
           test -s media-editor.js
           test -s media-editor.css
           test -s media-pro.js
+          test -s keyframe-engine.js
           test -s media-pro.css
           test -s manifest.webmanifest
           test -s sw.js
