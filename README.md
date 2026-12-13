@@ -188,3 +188,8 @@ The clip editor includes a Duplicate clip action. It creates a new clip with a u
 ### Video clip audio fades
 
 Video clips expose independent audio Fade In and Fade Out controls (0–10 seconds). The envelope is applied during sequence playback and browser-based recording, scaled by the clip's audio volume. Values are saved in project data and portable backups, and included in timeline undo/redo history.
+
+
+### Video clip audio mute
+
+The video clip editor includes a Mute clip audio checkbox. It independently disables the selected video's embedded audio during preview and recording without affecting its picture or separate audio tracks. The setting is stored in project data and portable backups, retained when splitting video clips, and included in timeline history.
