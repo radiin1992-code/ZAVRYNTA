@@ -136,3 +136,12 @@ assert.match(source, /id="cChromaSpill"/);
 assert.match(source, /shrink:Math\.max\(0,Math\.min\(80/);
 assert.match(source, /spill:Math\.max\(0,Math\.min\(100/);
 console.log('Chroma edge cleanup controls and persistence checks passed');
+
+assert.match(source, /id="zvSrtInput"/);
+assert.match(source, /id="zvImportSrt"/);
+assert.match(source, /id="zvExportSrt"/);
+assert.match(source, /No valid SRT subtitle cues were found/);
+assert.match(source, /state\.overlays\.length\+parsed\.length>1000/);
+assert.match(source, /zavrynta-subtitles\.srt/);
+assert.match(source, /Imported '\+parsed\.length\+' subtitle cues from SRT/);
+console.log('SRT subtitle import/export UI and safety checks passed');
