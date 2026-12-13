@@ -87,3 +87,4 @@ The editor now supports four independently composited visual lanes (V1–V4). Ea
 Audio clips also have an independent timeline start, source in-point, out-point, volume, and fade controls. Multiple audio clips can overlap and are mixed by the browser's media playback while the canvas is recorded.
 
 The timeline is currently a four-lane compositing foundation: direct pointer-drag repositioning, waveform display, keyframe interpolation for audio, and a dedicated precision split/ripple-edit tool are not implemented yet. Use each clip's settings to enter exact start times and choose its lane.
+Clip editing also includes a source-time split action for video and a duration split action for still images. Splitting creates two separately editable timeline clips and preserves the selected lane, timeline placement, speed, and visual settings. The split point is entered numerically; a draggable playhead and pointer-based split-at-playhead workflow remain future work.
