@@ -178,3 +178,8 @@ A time ruler appears above the marker and clip lanes. It selects a readable tick
 ### Rename timeline markers
 
 Double-click or double-tap a marker label to rename it. Labels are trimmed to 50 characters, an empty label falls back to “Marker”, and changes are saved locally and included in timeline undo/redo.
+
+
+### Duplicate timeline clips
+
+The clip editor includes a Duplicate clip action. It creates a new clip with a unique ID, retains its media reference and editing settings (including keyframes, masks, grading, LUT, and effects), and places it immediately after the source clip on the same track. The project visual-clip limit is enforced.
