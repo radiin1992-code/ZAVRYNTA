@@ -9,6 +9,7 @@ A responsive, local-first creative workspace with browser-native photo and video
 - Content planner with date and platform
 - Media Studio: photo filters, adjustments, rotation, flip, canvas ratios, text overlays, ZAVRYNTA watermark, PNG/JPEG/WebP export
 - Video Studio: local video preview, trim start/end, playback speed, brightness/contrast/saturation, mute/volume, text/watermark overlays, WebM/MP4 browser-supported export
+- Multi-track timeline: reorder multiple video/image clips, clip trimming and speed, independent clip color adjustments, music/audio tracks with volume and offsets, timed text layers with fade/slide/pop entrance, crossfade/wipe/zoom transitions, landscape/portrait/square canvas and 480p/720p/1080p browser rendering
 - Post designer: create a branded square quote card and export a 1080 × 1080 PNG
 - Searchable content library with copy and delete actions
 - Brand profile and light/dark theme
@@ -39,6 +40,9 @@ Open `index.html` in a browser. For PWA installation and service-worker caching,
 - Large video rendering can be slow or memory-limited on phones. Keep the page open during export.
 
 ## Important limitations
+- Multi-track export is real-time browser rendering, not a native professional render engine. Keep the app open; long or high-resolution projects may exceed phone memory or performance limits.
+- The current timeline supports sequential video/image clips plus music and timed text overlays. It does not yet include unlimited stacked video layers, keyframe curves, chroma key, motion tracking, automatic captions, or project cloud sync.
+- Export format depends on MediaRecorder support. Most mobile browsers export WebM; MP4 is not guaranteed.
 - There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing in this starter release. GitHub Pages must be enabled once by the repository owner before the public site can deploy.
 - The Free/Pro business model is a future product decision. Do not advertise paid plans or collect payments until access control, billing, refunds and customer support are implemented.
 - Hashtag suggestions are curated starter ideas, not live trend rankings.
