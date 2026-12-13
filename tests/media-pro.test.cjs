@@ -117,3 +117,6 @@ assert.match(source, /shiftFollowing\(end,-removedDuration\)/);
 assert.match(source, /state\.items=state\.items\.filter\(x=>x\.id!==item\.id\)/);
 assert.match(source, /Clip removed and following timeline content shifted/);
 console.log('Ripple Delete action and following visual/title/audio shift checks passed');
+
+assert.match(source, /state\.markers\.forEach\(marker=>\{if\(marker\.time>=after-\.001\)marker\.time=Math\.max\(0,marker\.time\+delta\)\}\)/);
+console.log('Ripple edits also preserve marker alignment');
