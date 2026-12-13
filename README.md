@@ -208,3 +208,8 @@ Each video clip has independent embedded-audio volume keyframes in its clip edit
 ## Chroma key / green-screen removal
 
 Visual clip settings include an optional Chroma Key processor with a selectable key color, tolerance, edge softness, edge shrink and spill suppression. It removes matching pixels by reducing alpha in the Canvas pixel pipeline, so transparent areas reveal lower visual lanes and are also included in browser recording. It works with the color pipeline and masks. Processing is CPU-based and can be demanding on large clips or mobile devices; footage with uneven lighting or complex hair/transparency may need manual tuning. Spill suppression reduces residual color contamination around semi-transparent edges. This is color-distance keying, not AI subject isolation, hair-aware segmentation or a professional matte-refinement system.
+
+
+## Subtitle interchange (SRT)
+
+Use **Import SRT** in the timeline toolbar to convert standard SubRip cues into editable title layers. The importer accepts comma or dot millisecond separators, multiline cue text, validates time ranges and enforces the 1,000 title-layer limit. Imported subtitles use a readable bottom-aligned style and remain editable like other text layers. **Export SRT** converts the project's timed text layers into a UTF-8 SRT file. This is subtitle-file interchange, not automatic speech recognition or auto-caption generation.
