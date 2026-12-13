@@ -50,10 +50,13 @@
    if(file.size>300*1024*1024)throw new Error('Backup exceeds the 300 MB safety limit.');
    const pack=JSON.parse(await file.text());
    if(pack?.format!=='ZAVRYNTA_PROJECT_BACKUP'||pack.version!==1||!pack.project||!Array.isArray(pack.project.clips)||!Array.isArray(pack.project.audio))throw new Error('This is not a supported ZAVRYNTA project backup.');
-   const source=pack.project,id='backup-'+uid(),record={...source,id,name:String(source.name||'Imported project').slice(0,70),updatedAt:Date.now(),version:1,clips:[],audio:[]};
-   for(const clip of source.clips){if(!clip||typeof clip!=='object')continue;const {media,...meta}=clip;record.clips.push({...meta,blob:media?.base64?base64ToBlob(media.base64,media.type):null})}
-   for(const audio of source.audio){if(!audio||typeof audio!=='object')continue;const {media,...meta}=audio;record.audio.push({...meta,blob:media?.base64?base64ToBlob(media.base64,media.type):null})}
-   if(record.clips.some(x=>x.blob?.size>250*1024*1024)||record.audio.some(x=>x.blob?.size>250*1024*1024))throw new Error('An individual media file exceeds the supported size.');
+   const source=pack.project;
+   if(source.clips.length>300||source.audio.length>100||!Array.isArray(source.overlays||[])||(source.overlays||[]).length>1000)throw new Error('This backup contains too many timeline items.');
+   let estimatedMediaBytes=0;
+   const restoreMedia=media=>{if(media==null)return null;if(typeof media!=='object'||typeof media.base64!=='string'||media.base64.length>350*1024*1024||media.base64.length%4!==0||!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(media.base64))throw new Error('Backup contains invalid media data.');const bytes=Math.floor(media.base64.length*3/4)-(media.base64.endsWith('==')?2:media.base64.endsWith('=')?1:0);if(bytes>250*1024*1024)throw new Error('An individual media file exceeds the supported size.');estimatedMediaBytes+=bytes;if(estimatedMediaBytes>280*1024*1024)throw new Error('Total imported media exceeds the 280 MB safety limit.');return base64ToBlob(media.base64,typeof media.type==='string'?media.type.slice(0,150):'application/octet-stream')};
+   const id='backup-'+uid(),record={...source,id,name:String(source.name||'Imported project').slice(0,70),updatedAt:Date.now(),version:1,clips:[],audio:[]};
+   for(const clip of source.clips){if(!clip||typeof clip!=='object'||Array.isArray(clip))throw new Error('Backup contains an invalid clip record.');const {media,...meta}=clip;record.clips.push({...meta,blob:restoreMedia(media)})}
+   for(const audio of source.audio){if(!audio||typeof audio!=='object'||Array.isArray(audio))throw new Error('Backup contains an invalid audio record.');const {media,...meta}=audio;record.audio.push({...meta,blob:restoreMedia(media)})}
    await putProject(record);await loadProject(id);notify('Backup imported. The project and its media are now saved on this device.');
   }catch(err){console.error('ZAVRYNTA backup import failed',err);notify(err.message||'Could not import this backup.')}
  }
