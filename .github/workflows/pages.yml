@@ -26,6 +26,7 @@ jobs:
           node --check keyframe-engine.js
           node --check mask-engine.js
           node --check effect-engine.js
+          node tests/effect-engine.test.cjs
       - name: Check required files
         run: |
           test -s index.html
