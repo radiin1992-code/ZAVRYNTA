@@ -1,12 +1,14 @@
 # ZAVRYNTA — Create Beyond Limits
 
-A responsive, local-first content planning and creation workspace. This starter release intentionally uses **no paid AI APIs**, requires no login, and sends no drafts to a ZAVRYNTA backend.
+A responsive, local-first creative workspace with browser-native photo and video editing. This starter release intentionally uses **no paid AI APIs**, requires no login, and sends no drafts to a ZAVRYNTA backend.
 
 ## Features
 - Caption studio with editable, reusable writing structures and tone options
 - Idea prompt generator with curated prompts
 - Topic-based hashtag starter sets plus custom keywords
 - Content planner with date and platform
+- Media Studio: photo filters, adjustments, rotation, flip, canvas ratios, text overlays, ZAVRYNTA watermark, PNG/JPEG/WebP export
+- Video Studio: local video preview, trim start/end, playback speed, brightness/contrast/saturation, mute/volume, text/watermark overlays, WebM/MP4 browser-supported export
 - Post designer: create a branded square quote card and export a 1080 × 1080 PNG
 - Searchable content library with copy and delete actions
 - Brand profile and light/dark theme
@@ -29,6 +31,12 @@ Open `index.html` in a browser. For PWA installation and service-worker caching,
 - Data does not sync across devices and can be lost when browser site data is cleared.
 - Use Workspace Settings to export/import a JSON backup or delete local content.
 - See [Privacy](privacy.html) and [Terms](terms.html).
+
+## Media editing limitations
+- Video editing currently targets a single imported clip per edit session; it is not yet a full multi-track nonlinear editor.
+- Browser export support varies by device. Video exports use MediaRecorder (usually WebM); MP4 is available only if the browser exposes a compatible encoder.
+- Automatic speech transcription, AI background removal, object tracking, beat detection, cloud sync and social publishing are not included. No paid AI APIs are used.
+- Large video rendering can be slow or memory-limited on phones. Keep the page open during export.
 
 ## Important limitations
 - There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing in this starter release. GitHub Pages must be enabled once by the repository owner before the public site can deploy.
