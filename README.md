@@ -144,3 +144,8 @@ Audio tracks can be set to **Loop this track through the project** from the audi
 ### Audio volume automation
 
 Each audio track supports **volume keyframes**. Move the timeline playhead to the desired point, set the track's Volume slider, and choose **Set volume keyframe at playhead**. Add multiple points to create volume ramps or dips; the existing keyframe interpolation engine evaluates them during preview and export. Keyframe times are relative to the audio track's timeline start. For looping audio, the automation pattern repeats with the source loop, while the track's fade-in remains at the beginning and fade-out remains at the project end. Clear volume keyframes removes only the volume automation for that audio track. Automation is stored with local projects and portable backups and is included in timeline undo/redo.
+
+
+### Audio volume automation
+
+Open an audio track editor and add volume points at times measured from the track's timeline start. Points support Linear, Ease In, Ease Out, Ease In Out, Smooth, and Hold interpolation. Points can be updated at the same timestamp or removed individually. During preview and render, the keyframed gain is combined with the track's base volume, mute/solo state, and fade envelope. Automation points are included in local saves, portable project backups, and timeline undo/redo.
