@@ -92,3 +92,10 @@ assert.match(source, /x\.audioFadeIn=Math\.max\(0,Math\.min\(10/);
 assert.match(source, /x\.audioFadeOut=Math\.max\(0,Math\.min\(10/);
 assert.match(source, /fadeGain=\(fadeIn\?Math\.min\(1,clipTime\/fadeIn\):1\)\*\(fadeOut\?Math\.min\(1,\(clipDuration-clipTime\)\/fadeOut\):1\)/);
 console.log('Video clip audio fade controls, playback envelope, bounds, and project persistence checks passed');
+
+assert.match(source, /id="cAudioMuted"/);
+assert.match(source, /x\.audioMuted=\$\('#cAudioMuted'\)\.checked/);
+assert.match(source, /audioMuted:!!x\.audioMuted/);
+assert.match(source, /!!x\.props\.audioMuted/);
+assert.match(source, /v\.muted=!!seg\.item\.audioMuted/);
+console.log('Video audio mute UI, preview/export playback, split and persistence checks passed');
