@@ -25,3 +25,12 @@
 .kf-bezier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
 .kf-bezier[hidden]{display:none}
 @media(max-width:600px){.kf-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-graph-title{align-items:flex-start;flex-direction:column}.kf-bezier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Multi-track timeline overview */
+.zv-timeline-map{display:grid;gap:6px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#111018;overflow:hidden}
+.zv-track-lane{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:7px;min-height:34px}
+.zv-track-lane>span{font-size:10px;font-weight:800;color:var(--muted)}
+.zv-track-ruler{height:30px;position:relative;min-width:0;border-left:1px solid #494252;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#302b38 calc(10% - 1px),#302b38 10%);border-radius:5px}
+.zv-track-block{position:absolute;top:3px;height:24px;min-width:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1px solid #9a82d7;border-radius:5px;background:linear-gradient(110deg,#5b4b88,#7661a8);color:#fff;font-size:9px;padding:2px 5px;text-align:left;touch-action:manipulation}
+.zv-track-block.active{outline:2px solid #f1d48a;outline-offset:1px}
+@media(max-width:600px){.zv-timeline-map{padding:7px}.zv-track-lane{grid-template-columns:24px minmax(0,1fr);gap:5px}.zv-track-block{font-size:8px;padding:2px}}
