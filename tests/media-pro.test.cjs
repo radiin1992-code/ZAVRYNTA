@@ -58,3 +58,11 @@ assert.match(source, /b\.dataset\.pendingTime/);
 assert.match(source, /Marker added at/);
 assert.match(source, /scheduleAutosave\(\)\}\}\);/);
 console.log('Draggable timeline marker and snapping checks passed');
+
+assert.match(source, /window\.addEventListener\('keydown'/);
+assert.match(source, /if\(tag==='input'\|\|tag==='textarea'\|\|tag==='select'\|\|target\?\.isContentEditable\)return/);
+assert.match(source, /e\.code==='Space'/);
+assert.match(source, /e\.key==='ArrowLeft'\|\|e\.key==='ArrowRight'/);
+assert.match(source, /e\.key\.toLowerCase\(\)==='m'/);
+assert.match(source, /stepHistory\(e\.shiftKey\?1:-1\)/);
+console.log('Timeline keyboard shortcuts and editable-field guard checks passed');
