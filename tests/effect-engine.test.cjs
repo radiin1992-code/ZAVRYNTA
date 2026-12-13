@@ -44,3 +44,12 @@ assert.equal(output.pixels.length, 4);
 assert.equal(output.pixels[3], 255);
 assert.notDeepEqual([...output.pixels], [128, 96, 64, 255]);
 console.log('effect-engine tests: PASS (LUT parser, validation, HSL, curves, LUT and color wheels pipeline)');
+
+const keyed = new FakeCanvas();
+const keyedOut = new FakeCanvas();
+assert.equal(engine.applyChromaKey(keyedOut.getContext(), keyed, 0, 0, 1, 1, { enabled: true, color: '#806040', tolerance: 0, softness: 0 }), true);
+assert.equal(keyedOut.pixels[3], 0, 'exact key color should become transparent');
+const unkeyedOut = new FakeCanvas();
+assert.equal(engine.applyColorPipeline(unkeyedOut.getContext(), keyed, 0, 0, 1, 1, { chromaKey: { enabled: true, color: '#ffffff', tolerance: 0, softness: 0 } }), true);
+assert.equal(unkeyedOut.pixels[3], 255, 'non-matching pixels should remain opaque');
+console.log('Chroma key tests: PASS (key removal, non-key preservation, pipeline integration)');
