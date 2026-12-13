@@ -150,3 +150,8 @@ assert.match(source, /zv-subtitle-lane/);
 assert.match(source, /data-map-subtitle/);
 assert.match(source, /editOverlay\(b\.dataset\.mapSubtitle\)/);
 assert.match(source, /cue\.start=Math\.max\(0,cue\.start\+delta\)/);
+
+assert.match(source, /id="zvSplitAtPlayhead"/);
+assert.match(source, /Move the playhead inside the selected clip/);
+assert.match(source, /item\.trimStart\+\(playhead-segment\.start\)\*Math\.max\(\.01,item\.speed\|\|1\)/);
+assert.match(source, /\$\('#proSplitClip'\)\?\.click\(\)/);
