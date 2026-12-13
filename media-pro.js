@@ -85,7 +85,53 @@
   aud.querySelectorAll('[data-adel]').forEach(b=>b.onclick=()=>{state.audio=state.audio.filter(x=>x.id!==b.dataset.adel);renderTracks()});
   aud.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>editAudio(b.dataset.audio));
  }
- function editAnimation(id){const x=state.items.find(v=>v.id===id);if(!x)return;if(!Array.isArray(x.keyframes))x.keyframes=[];const p=$('#proOverlayEditor');const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100]];const propOptions=props.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('');const render=()=>{p.innerHTML='<div class="pro-edit-head"><b>Clip animation · '+esc(x.name)+'</b><button id="proEditClose">×</button></div><div class="pro-edit-grid"><label>Property<select id="kfProperty">'+propOptions+'</select></label><label>Time (seconds)<input id="kfTime" type="number" min="0" step=".05" value="0"></label><label>Value<input id="kfValue" type="number" step=".1" value="50"></label><label>Interpolation<select id="kfEase"><option value="linear">Linear</option><option value="easeIn">Ease In</option><option value="easeOut">Ease Out</option><option value="easeInOut">Ease In Out</option><option value="smooth">Smooth</option><option value="hold">Hold</option></select></label></div><button class="primary-button" id="kfAdd">＋ Add / update keyframe</button><div class="kf-list">'+(x.keyframes.length?x.keyframes.slice().sort((a,b)=>a.time-b.time).map(k=>'<div class="kf-row"><span><b>'+esc(k.property)+'</b><small>'+k.time.toFixed(2)+'s · '+k.value+' · '+esc(k.easing)+'</small></span><button data-kfdel="'+k.id+'">×</button></div>').join(''):'<div class="pro-empty">No keyframes yet. Add two or more values to animate a property.</div>')+'</div>';$('#proEditClose').onclick=()=>p.hidden=true;$('#kfProperty').onchange=()=>{const v=props.find(a=>a[0]===$('#kfProperty').value);$('#kfValue').value=v?v[2]:0};$('#kfAdd').onclick=()=>{const engine=window.ZAVRYNTA_KEYFRAMES;if(!engine)return notify('Keyframe engine did not load.');x.keyframes=engine.upsert(x.keyframes,{property:$('#kfProperty').value,time:Math.min(Math.max(0,+$('#kfTime').value||0),x.kind==='video'?Math.max(.1,x.trimEnd-x.trimStart):x.duration),value:+$('#kfValue').value||0,easing:$('#kfEase').value});render();renderTracks()};p.querySelectorAll('[data-kfdel]').forEach(b=>b.onclick=()=>{x.keyframes=window.ZAVRYNTA_KEYFRAMES.remove(x.keyframes,b.dataset.kfdel);render();renderTracks()})};render();p.hidden=false}
+ function editAnimation(id){
+  const x=state.items.find(v=>v.id===id);if(!x)return;
+  if(!Array.isArray(x.keyframes))x.keyframes=[];
+  const p=$('#proOverlayEditor'),engine=window.ZAVRYNTA_KEYFRAMES;
+  const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100]];
+  let selectedProperty='positionX',selectedEase='linear';
+  const duration=Math.max(.1,x.kind==='video'?(x.trimEnd-x.trimStart)/Math.max(.01,x.speed):x.duration);
+  const escAttr=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const getList=()=>x.keyframes.filter(k=>k.property===selectedProperty).sort((a,b)=>a.time-b.time);
+  const render=()=>{
+   const list=getList(),values=list.map(k=>Number(k.value)),min=Math.min(0,...values),max=Math.max(100,...values),span=Math.max(1,max-min),lo=min-span*.12,hi=max+span*.12;
+   const X=t=>Math.max(0,Math.min(600,t/duration*600)),Y=v=>170-(v-lo)/(hi-lo)*145;
+   let path='';
+   if(list.length>1){const samples=80,pts=[];for(let i=0;i<=samples;i++){const t=duration*i/samples,v=engine?engine.evaluate(x.keyframes,selectedProperty,t,props.find(a=>a[0]===selectedProperty)[2]):0;pts.push((i?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1))}path='<path class="kf-curve" d="'+pts.join(' ')+'"/>'}
+   const dots=list.map(k=>'<circle class="kf-point" data-kfid="'+escAttr(k.id)+'" cx="'+X(k.time).toFixed(1)+'" cy="'+Y(k.value).toFixed(1)+'" r="6"><title>'+k.time.toFixed(2)+'s · '+k.value+'</title></circle>').join('');
+   p.innerHTML='<div class="pro-edit-head"><b>Motion & keyframes · '+esc(x.name)+'</b><button id="proEditClose">×</button></div>'+
+    '<div class="kf-controls"><label>Property<select id="kfProperty">'+props.map(v=>'<option value="'+v[0]+'" '+(v[0]===selectedProperty?'selected':'')+'>'+v[1]+'</option>').join('')+'</select></label>'+
+    '<label>Time (s)<input id="kfTime" type="number" min="0" max="'+duration.toFixed(2)+'" step=".01" value="'+(list[0]?.time||0)+'"></label>'+
+    '<label>Value<input id="kfValue" type="number" step=".1" value="'+(list[0]?.value??props[0][2])+'"></label>'+
+    '<label>Interpolation<select id="kfEase"><option value="linear">Linear</option><option value="easeIn">Ease In</option><option value="easeOut">Ease Out</option><option value="easeInOut">Ease In Out</option><option value="smooth">Smooth</option><option value="hold">Hold</option><option value="cubicBezier">Cubic Bezier</option></select></label></div>'+
+    '<div class="kf-graph-wrap"><div class="kf-graph-title"><b>Animation curve</b><small>Drag keyframe points to change time and value</small></div><svg id="kfGraph" viewBox="0 0 600 180" role="img" aria-label="Interactive animation curve"><path class="kf-grid" d="M0 25H600 M0 60H600 M0 95H600 M0 130H600 M0 165H600 M150 10V175 M300 10V175 M450 10V175"/>'+path+dots+'</svg><div class="kf-axis"><span>0.00s</span><span>'+duration.toFixed(2)+'s</span></div></div>'+
+    '<div class="kf-bezier" id="kfBezier" '+(selectedEase==='cubicBezier'?'':'hidden')+'><label>X1<input id="kfX1" type="number" min="0" max="1" step=".01" value=".25"></label><label>Y1<input id="kfY1" type="number" min="-2" max="3" step=".01" value=".1"></label><label>X2<input id="kfX2" type="number" min="0" max="1" step=".01" value=".25"></label><label>Y2<input id="kfY2" type="number" min="-2" max="3" step=".01" value="1"></label></div>'+
+    '<button class="primary-button" id="kfAdd">＋ Add / update keyframe</button><div class="kf-list">'+(list.length?list.map(k=>'<div class="kf-row"><span><b>'+esc(k.property)+'</b><small>'+k.time.toFixed(2)+'s · '+k.value+' · '+esc(k.easing)+'</small></span><button data-kfdel="'+escAttr(k.id)+'">×</button></div>').join(''):'<div class="pro-empty">Add at least two keyframes to create an animation.</div>')+'</div>';
+   $('#proEditClose').onclick=()=>p.hidden=true;
+   $('#kfProperty').onchange=e=>{selectedProperty=e.target.value;render()};
+   $('#kfEase').onchange=e=>{selectedEase=e.target.value;$('#kfBezier').hidden=selectedEase!=='cubicBezier'};
+   const bezier=()=>({x1:+$('#kfX1').value,y1:+$('#kfY1').value,x2:+$('#kfX2').value,y2:+$('#kfY2').value});
+   $('#kfAdd').onclick=()=>{
+    if(!engine)return notify('Keyframe engine did not load.');
+    const time=Math.max(0,Math.min(duration,+$('#kfTime').value||0)),value=Number($('#kfValue').value);
+    x.keyframes=engine.upsert(x.keyframes,{property:selectedProperty,time,value:Number.isFinite(value)?value:0,easing:selectedEase,bezier:bezier()});
+    render();renderTracks();
+   };
+   p.querySelectorAll('[data-kfdel]').forEach(b=>b.onclick=()=>{x.keyframes=engine.remove(x.keyframes,b.dataset.kfdel);render();renderTracks()});
+   const graph=$('#kfGraph');
+   graph.querySelectorAll('.kf-point').forEach(dot=>{
+    dot.onpointerdown=e=>{
+     e.preventDefault();const key=x.keyframes.find(k=>k.id===dot.dataset.kfid);if(!key)return;
+     graph.setPointerCapture?.(e.pointerId);
+     const move=ev=>{const rect=graph.getBoundingClientRect(),px=(ev.clientX-rect.left)/rect.width*600,py=(ev.clientY-rect.top)/rect.height*180;key.time=Math.max(0,Math.min(duration,px/600*duration));const vals=getList().map(k=>+k.value),mn=Math.min(0,...vals),mx=Math.max(100,...vals),sp=Math.max(1,mx-mn),low=mn-sp*.12,high=mx+sp*.12;key.value=Number((low+(170-py)/145*(high-low)).toFixed(2));render();renderTracks()};
+     const stop=()=>{graph.removeEventListener('pointermove',move);graph.removeEventListener('pointerup',stop);graph.removeEventListener('pointercancel',stop)};
+     graph.addEventListener('pointermove',move);graph.addEventListener('pointerup',stop);graph.addEventListener('pointercancel',stop);
+    };
+   });
+  };
+  p.hidden=false;render();
+ }
  function editClip(id){const x=state.items.find(v=>v.id===id);if(!x)return;const p=$('#proOverlayEditor');p.hidden=false;p.innerHTML='<div class="pro-edit-head"><b>Edit clip · '+esc(x.name)+'</b><button id="proEditClose">×</button></div><div class="pro-edit-grid">'+(x.kind==='video'?'<label>Trim start (sec)<input id="cStart" type="number" min="0" max="'+x.duration+'" step=".1" value="'+x.trimStart+'"></label><label>Trim end (sec)<input id="cEnd" type="number" min=".1" max="'+x.duration+'" step=".1" value="'+x.trimEnd+'"></label><label>Speed<select id="cSpeed">'+[.25,.5,.75,1,1.25,1.5,2].map(n=>'<option '+(x.speed===n?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')+'</select></label><label>Clip audio<input id="cVolume" type="range" min="0" max="100" value="'+x.volume+'"></label>':'<label>Image duration (sec)<input id="cDuration" type="number" min=".5" max="60" step=".5" value="'+x.duration+'"></label>')+'<label>Brightness<input id="cBright" type="range" min="40" max="180" value="'+x.brightness+'"></label><label>Contrast<input id="cContrast" type="range" min="40" max="180" value="'+x.contrast+'"></label><label>Saturation<input id="cSat" type="range" min="0" max="200" value="'+x.saturation+'"></label><label>Rotation<select id="cRotate">'+[0,90,180,270].map(n=>'<option '+(x.rotation===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Fit<select id="cFit"><option value="contain">Fit</option><option value="cover" '+(x.fit==='cover'?'selected':'')+'>Fill / crop</option></select></label></div><button class="primary-button" id="proSaveClip">Apply clip settings</button>';
   $('#proEditClose').onclick=()=>p.hidden=true;$('#proSaveClip').onclick=()=>{if(x.kind==='video'){x.trimStart=Math.max(0,Math.min(x.duration-.1,+$('#cStart').value||0));x.trimEnd=Math.max(x.trimStart+.1,Math.min(x.duration,+$('#cEnd').value||x.duration));x.speed=+$('#cSpeed').value;x.volume=+$('#cVolume').value}else x.duration=Math.max(.5,Math.min(60,+$('#cDuration').value||4));x.brightness=+$('#cBright').value;x.contrast=+$('#cContrast').value;x.saturation=+$('#cSat').value;x.rotation=+$('#cRotate').value;x.fit=$('#cFit').value;p.hidden=true;renderTracks()};
  }
