@@ -257,6 +257,7 @@
   state.audio.forEach(x=>{x.audio.pause();x.audio.volume=0});
   let startTime=performance.now(),seekOffset=Math.max(0,Math.min(total,+startAt||0));const audioActive=new Set();
   const loop=(now)=>{
+   if(cancelToken?.cancelled){cancelled=true;active.forEach(seg=>{if(seg.item.kind==='video')seg.item.video.pause()});state.audio.forEach(x=>x.audio.pause());audioActive.clear();return}
    if(cancelled)return;
    const elapsed=seekOffset+(now-startTime)/1000,visible=segs.filter(seg=>elapsed>=seg.start&&elapsed<seg.end),nextActive=new Set(visible);
    active.forEach(seg=>{if(!nextActive.has(seg)&&seg.item.kind==='video')seg.item.video.pause()});
