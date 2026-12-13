@@ -72,3 +72,8 @@ assert.match(source, /data-time-seek/);
 assert.match(source, /querySelectorAll\('\[data-time-seek\]'\)/);
 assert.match(source, /previewState\?\.seek\?\.\(t\)/);
 console.log('Timeline time ruler tick generation and click-to-seek checks passed');
+
+assert.match(source, /ondblclick=e=>\{e\.preventDefault\(\);e\.stopPropagation\(\)/);
+assert.match(source, /Rename timeline marker/);
+assert.match(source, /marker\.label=String\(label\)\.trim\(\)\.slice\(0,50\)/);
+console.log('Timeline marker rename and label validation checks passed');
