@@ -145,3 +145,8 @@ assert.match(source, /state\.overlays\.length\+parsed\.length>1000/);
 assert.match(source, /zavrynta-subtitles\.srt/);
 assert.match(source, /Imported '\+parsed\.length\+' subtitle cues from SRT/);
 console.log('SRT subtitle import/export UI and safety checks passed');
+
+assert.match(source, /zv-subtitle-lane/);
+assert.match(source, /data-map-subtitle/);
+assert.match(source, /editOverlay\(b\.dataset\.mapSubtitle\)/);
+assert.match(source, /cue\.start=Math\.max\(0,cue\.start\+delta\)/);
