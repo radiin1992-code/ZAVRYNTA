@@ -59,7 +59,7 @@
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
  function applyWheels(ctx,source,dx,dy,dw,dh,wheels){
-  if(!wheels||!['shadows','midtones','highlights'].some(k=>Math.abs(+wheels[k]?.hue||0)>.001&&Math.abs(+wheels[k]?.amount||0)>.001))return false;
+  if(!wheels||!['shadows','midtones','highlights'].some(k=>Math.abs(+wheels[k]?.amount||0)>.001))return false;
   const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
   const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
   const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
@@ -67,7 +67,7 @@
   const tint=(hue)=>{const a=((hue%360)+360)%360/60,x=1-Math.abs(a%2-1);return a<1?[1,x,0]:a<2?[x,1,0]:a<3?[0,1,x]:a<4?[0,x,1]:a<5?[x,0,1]:[1,0,x]};
   const colors={};for(const k of ['shadows','midtones','highlights'])colors[k]=tint(+wheels[k]?.hue||0);
   for(let i=0;i<d.length;i+=4){const lum=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;const weights={shadows:Math.pow(1-clamp(lum/.58,0,1),1.5),highlights:Math.pow(clamp((lum-.42)/.58,0,1),1.5),midtones:Math.max(0,1-Math.abs(lum-.5)*2)};
-   for(const k of Object.keys(weights)){const amount=clamp(+wheels[k]?.amount||0,0,100)/100*weights[k]*.32;if(!amount)continue;const col=colors[k];for(let ch=0;ch<3;ch++)d[i+ch]=Math.round(d[i+ch]*(1-amount)+d[i+ch]*col[ch]*amount)}
+   for(const k of Object.keys(weights)){const amount=clamp(+wheels[k]?.amount||0,0,100)/100*weights[k]*.32;if(!amount)continue;const col=colors[k];for(let ch=0;ch<3;ch++)d[i+ch]=Math.round(clamp(d[i+ch]+(col[ch]-.5)*255*amount,0,255))}
   }
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
