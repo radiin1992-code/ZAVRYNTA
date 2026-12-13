@@ -59,3 +59,7 @@ The first clip animation controls support keyframed Position X/Y, Scale, Rotatio
 ## Visual keyframe graph
 
 The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rotation and Opacity. Drag graph points to adjust keyframe time and value. Cubic Bezier interpolation is supported by the local keyframe engine, with editable X1/Y1/X2/Y2 control points. The graph is a 2D value-over-time editor; it is not a full node graph or 3D camera editor.
+
+## Vector clip masks
+
+The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, plus inverted masks and an inset control. Masks are applied by the Canvas 2D renderer, so they affect both preview and browser-side export. This first mask engine uses hard vector edges: feather/soft-edge masks, animated mask paths, and editable Bezier mask contours are not implemented yet.
