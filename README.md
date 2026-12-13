@@ -230,3 +230,6 @@ Each visual lane V1–V4 has a visibility toggle. Hidden tracks are excluded fro
 
 ### Video track audio mute
 Each visual lane V1–V4 has an independent audio mute control for embedded video sound. Muting a lane keeps its picture visible but silences audio from every video clip on that lane, including during active playback. The setting is saved in local projects and included in undo/redo history.
+
+
+Track-level controls are available on every V1–V4 lane: visibility hides the lane from compositing, while the independent audio-mute control silences embedded video sound without hiding its picture. Both states are persisted and included in undo/redo history.
