@@ -193,3 +193,8 @@ Video clips expose independent audio Fade In and Fade Out controls (0–10 secon
 ### Video clip audio mute
 
 The video clip editor includes a Mute clip audio checkbox. It independently disables the selected video's embedded audio during preview and recording without affecting its picture or separate audio tracks. The setting is stored in project data and portable backups, retained when splitting video clips, and included in timeline history.
+
+
+### Video clip audio volume automation
+
+Each video clip has independent embedded-audio volume keyframes in its clip editor. Add or update points by clip-relative time, choose linear/eased/hold interpolation, and remove individual points. Automation is evaluated during preview and browser recording, multiplied by the clip's audio fade envelope, and bypassed when the clip audio is muted. Points are saved in local projects and portable backups; splitting a video keeps earlier points on the first segment and shifts later points to the second segment's local timeline.
