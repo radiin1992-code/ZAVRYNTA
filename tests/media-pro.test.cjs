@@ -56,7 +56,7 @@ assert.match(source, /b\.onpointerdown=e=>\{if\(e\.button!==undefined&&e\.button
 assert.match(source, /b\.onpointermove=e=>\{if\(!drag\)return;const dx=e\.clientX-drag\.x/);
 assert.match(source, /b\.dataset\.pendingTime/);
 assert.match(source, /Marker added at/);
-assert.match(source, /scheduleAutosave\(\)\}\}\);/);
+assert.match(source, /scheduleAutosave\(\);notify\('Marker added at '\+playhead\.toFixed\(2\)\+'s\.'\)\}\}\)\}\);/);
 console.log('Draggable timeline marker and snapping checks passed');
 
 assert.match(source, /window\.addEventListener\('keydown'/);
