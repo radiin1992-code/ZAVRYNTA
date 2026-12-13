@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var trimStartButton: Button
     private lateinit var trimEndButton: Button
     private lateinit var splitButton: Button
+    private lateinit var nextSegmentButton: Button
 
     private val pickVideo = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -122,6 +123,7 @@ class MainActivity : AppCompatActivity() {
         trimRow.addView(trimStartButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         trimRow.addView(trimEndButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         splitButton = makeButton("Split at playhead", false).apply { setOnClickListener { splitSelected() } }
+        nextSegmentButton = makeButton("Select next segment", false).apply { setOnClickListener { selectNextSegment() } }
         val importButton = makeButton("＋  Import video", true).apply {
             setOnClickListener { pickVideo.launch(arrayOf("video/*")) }
         }
@@ -143,6 +145,7 @@ class MainActivity : AppCompatActivity() {
         root.addView(timelineStatus)
         root.addView(trimRow, matchWrap())
         root.addView(splitButton, matchWrap())
+        root.addView(nextSegmentButton, matchWrap())
         root.addView(exportButton, matchWrap())
         root.addView(note)
         setContentView(root)
@@ -198,9 +201,21 @@ class MainActivity : AppCompatActivity() {
         trimStartButton.isEnabled = enabled
         trimEndButton.isEnabled = enabled
         splitButton.isEnabled = enabled
+        nextSegmentButton.isEnabled = clips.size > 1
         exportButton.isEnabled = enabled
     }
 
+    private fun selectNextSegment() {
+        val clips = selectedTrack()?.clips.orEmpty()
+        if (clips.isEmpty()) return
+        val currentIndex = clips.indexOfFirst { it.id == selectedClipId }
+        val next = clips[(currentIndex + 1).mod(clips.size)]
+        selectedClipId = next.id
+        selectedVideo = Uri.parse(next.sourceUri)
+        preview(selectedVideo!!)
+        status.text = "Selected segment • Export will render this segment only."
+        refreshTimeline()
+    }
     private fun trimSelected(start: Boolean) {
         val trackId = videoTrackId ?: return
         val clip = selectedClip() ?: return
