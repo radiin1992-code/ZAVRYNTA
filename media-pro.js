@@ -53,28 +53,37 @@
  function drawTitles(ctx,t,w,h){state.overlays.forEach(o=>{if(t<o.start||t>o.end||!o.text)return;ctx.save();ctx.font='700 '+o.size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';let y=o.position==='top'?h*.16:o.position==='bottom'?h*.84:h*.5;const lines=[];let line='';o.text.split(/\s+/).forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>w*.84&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);if(o.background){ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect(w*.07,y-o.size, w*.86,(lines.length+1)*o.size*1.25)}ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle=o.color;lines.forEach((s,i)=>{const yy=y+(i-(lines.length-1)/2)*o.size*1.25;ctx.strokeText(s,w/2,yy);ctx.fillText(s,w/2,yy)});ctx.restore()})}
  function sequence(){let cursor=0;return state.items.map((item,i)=>{const duration=item.kind==='video'?Math.max(.1,item.trimEnd-item.trimStart)/item.speed:item.duration;const seg={item,start:cursor,end:cursor+duration,index:i};cursor+=duration;return seg})}
  async function playSegments({record=false,recorder=null,canvas=null,stream=null}={}){
-  const segs=sequence(),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,total=totalDuration(),audioCtx=record?new(window.AudioContext||window.webkitAudioContext)():null,dest=audioCtx?audioCtx.createMediaStreamDestination():null,audioNodes=[];
-  if(audioCtx){for(const x of state.audio){const a=x.audio;a.currentTime=Math.min(x.start,a.duration||x.start);a.volume=Math.min(1.5,x.volume/100);const src=audioCtx.createMediaElementSource(a);src.connect(dest);audioNodes.push({a,src,x})}stream.addTrack(dest.stream.getAudioTracks()[0]);for(const x of audioNodes){try{x.a.currentTime=x.x.start;await x.a.play()}catch(e){}}}
-  const started=performance.now();let currentIndex=0;
-  async function ready(item){if(item.kind!=='video')return;const v=item.video;v.pause();v.muted=!record;v.volume=item.volume/100;v.playbackRate=item.speed;const t=item.trimStart;await new Promise(resolve=>{let done=()=>{v.removeEventListener('seeked',done);resolve()};v.addEventListener('seeked',done,{once:true});v.currentTime=t;setTimeout(resolve,900)});if(record)await v.play().catch(()=>{})}
-  let cancelled=false;
-  async function frame(){
-   if(cancelled)return;const elapsed=(performance.now()-started)/1000;let seg=segs.find(s=>elapsed>=s.start&&elapsed<s.end);
+  const segs=sequence(),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,total=totalDuration();let cancelled=false,active=null,lastFrame=0;
+  if(record){
+   for(const seg of segs){const it=seg.item;if(it.kind==='video'&&it.video.captureStream){try{it.capture=it.video.captureStream();it.capture.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}}}
+   for(const x of state.audio){try{x.audio.currentTime=Math.min(x.start,x.audio.duration||x.start);x.audio.volume=Math.min(1.5,x.volume/100);if(x.audio.captureStream){x.capture=x.audio.captureStream();x.capture.getAudioTracks().forEach(t=>stream.addTrack(t))}}catch(e){}}
+   for(const x of state.audio){try{await x.audio.play()}catch(e){}}
+  }
+  const started=performance.now();
+  function activate(seg){
+   if(active===seg)return;
+   if(active&&active.item.kind==='video')active.item.video.pause();
+   active=seg;
+   if(seg&&seg.item.kind==='video'){const v=seg.item.video;v.pause();v.muted=!record;v.volume=seg.item.volume/100;v.playbackRate=seg.item.speed;try{v.currentTime=seg.item.trimStart}catch(e){};v.play().catch(()=>{})}
+  }
+  function frame(now){
+   if(cancelled)return;const elapsed=(now-started)/1000;let seg=segs.find(s=>elapsed>=s.start&&elapsed<s.end);activate(seg);
    ctx.fillStyle='#08080d';ctx.fillRect(0,0,w,h);
-   if(seg){const item=seg.item,local=elapsed-seg.start;if(item.kind==='video'){const v=item.video;const target=item.trimStart+local*item.speed;if(Math.abs(v.currentTime-target)>.35&&record===false){try{v.currentTime=target}catch(e){}}drawItem(ctx,item,local,w,h)}
-    else drawItem(ctx,item,local,w,h);
-    const next=segs[seg.index+1];if(state.transition==='fade'&&next&&seg.end-elapsed<.45){const alpha=1-(seg.end-elapsed)/.45;if(next.item.kind==='video'&&next.item.video.readyState>=2)drawItem(ctx,next.item,0,w,h,alpha);else if(next.item.kind==='image')drawItem(ctx,next.item,0,w,h,alpha)}
+   if(seg){const item=seg.item,local=elapsed-seg.start;drawItem(ctx,item,local,w,h);
+    const next=segs[seg.index+1];if(state.transition==='fade'&&next&&seg.end-elapsed<.45){const alpha=1-(seg.end-elapsed)/.45;if(next.item.kind==='image')drawItem(ctx,next.item,0,w,h,alpha);else if(next.item.video.readyState>=2)drawItem(ctx,next.item,0,w,h,alpha)}
    }
    drawTitles(ctx,elapsed,w,h);
-   if(record){const pct=Math.min(100,elapsed/total*100);const bar=$('#proProgress');if(bar)bar.style.width=pct+'%';const st=$('#proStatus');if(st)st.textContent='Rendering '+elapsed.toFixed(1)+' / '+total.toFixed(1)+' sec';if(elapsed>=total){cancelled=true;return}}
-   else {const st=$('#proStatus');if(st)st.textContent='Preview '+Math.min(elapsed,total).toFixed(1)+' / '+total.toFixed(1)+' sec';if(elapsed>=total){cancelled=true;return}}
+   if(record){const pct=Math.min(100,elapsed/total*100),bar=$('#proProgress'),st=$('#proStatus');if(bar)bar.style.width=pct+'%';if(st)st.textContent='Rendering '+elapsed.toFixed(1)+' / '+total.toFixed(1)+' sec'}
+   else {const st=$('#proStatus');if(st)st.textContent='Preview '+Math.min(elapsed,total).toFixed(1)+' / '+total.toFixed(1)+' sec'}
+   if(elapsed>=total){cancelled=true;if(active&&active.item.kind==='video')active.item.video.pause();state.audio.forEach(x=>x.audio.pause());return}
    requestAnimationFrame(frame);
   }
-  if(record){for(const s of segs){if(s.item.kind==='video'){await ready(s.item);await new Promise(r=>setTimeout(r,40));s.item.video.pause()}}}
-  else {const first=segs[0];if(first&&first.item.kind==='video'){await ready(first.item);first.item.video.muted=true;first.item.video.play().catch(()=>{})}}
-  frame();
-  if(record){await new Promise(resolve=>{const check=()=>cancelled?resolve():setTimeout(check,80);check()});for(const x of audioNodes)x.a.pause();if(audioCtx)await audioCtx.close();return}
-  return {stop:()=>{cancelled=true;segs.forEach(s=>s.item.kind==='video'&&s.item.video.pause())}};
+  await new Promise(resolve=>requestAnimationFrame(t=>{startedAt=t;resolve()}));
+  const startTime=performance.now(); // timeline clock begins after media tracks are ready
+  const loop=(now)=>{if(cancelled)return;const elapsed=(now-startTime)/1000;let seg=segs.find(s=>elapsed>=s.start&&elapsed<s.end);activate(seg);ctx.fillStyle='#08080d';ctx.fillRect(0,0,w,h);if(seg){drawItem(ctx,seg.item,elapsed-seg.start,w,h);const next=segs[seg.index+1];if(state.transition==='fade'&&next&&seg.end-elapsed<.45){const alpha=1-(seg.end-elapsed)/.45;if(next.item.kind==='image'||next.item.video.readyState>=2)drawItem(ctx,next.item,0,w,h,alpha)}}drawTitles(ctx,elapsed,w,h);if(record){$('#proProgress').style.width=Math.min(100,elapsed/total*100)+'%';$('#proStatus').textContent='Rendering '+elapsed.toFixed(1)+' / '+total.toFixed(1)+' sec'}else $('#proStatus').textContent='Preview '+Math.min(elapsed,total).toFixed(1)+' / '+total.toFixed(1)+' sec';if(elapsed>=total){cancelled=true;if(active&&active.item.kind==='video')active.item.video.pause();state.audio.forEach(x=>x.audio.pause());return}requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+  if(record){await new Promise(resolve=>{const check=()=>cancelled?resolve():setTimeout(check,80);check()});return}
+  return {stop:()=>{cancelled=true;if(active&&active.item.kind==='video')active.item.video.pause();state.audio.forEach(x=>x.audio.pause())}};
  }
  let previewState=null;
  async function preview(){if(!state.items.length)return notify('Add at least one clip or image to preview.');if(previewState){previewState.stop();previewState=null;$('#proPreview').textContent='▶ Preview sequence';return}const c=document.createElement('canvas');c.width=1280;c.height=720;c.style.cssText='position:fixed;z-index:9999;inset:10% 5%;width:90%;height:auto;max-height:75vh;object-fit:contain;background:#000;box-shadow:0 10px 60px #000';const close=document.createElement('button');close.textContent='Close preview';close.style.cssText='position:fixed;z-index:10000;top:5%;right:5%;padding:12px';document.body.append(c,close);const stop=()=>{if(previewState)previewState.stop();previewState=null;c.remove();close.remove();$('#proPreview').textContent='▶ Preview sequence'};close.onclick=stop;$('#proPreview').textContent='Ⅱ Stop preview';const p=await playSegments({canvas:c});previewState={stop:()=>{p&&p.stop();stop()}}}
