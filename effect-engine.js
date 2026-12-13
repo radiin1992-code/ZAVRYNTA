@@ -14,8 +14,8 @@
   return ['brightness('+clamp(number(item,'brightness',100),0,250)+'%)','contrast('+clamp(number(item,'contrast',100),0,250)+'%)','saturate('+clamp(saturation*(1+vibrance/200),0,400)+'%)','brightness('+Math.round(Math.pow(2,exposure)*100)+'%)','blur('+blur+'px)','grayscale('+gray+'%)','sepia('+sepia+'%)','hue-rotate('+hue+'deg)','invert('+invert+'%)'].join(' ');
  }
  function parseCube(text){
-  const lines=String(text).split(/\\r?\\n/);let size=0,min=[0,0,0],max=[1,1,1],values=[];
-  for(const raw of lines){const line=raw.replace(/#.*$/,'').trim();if(!line)continue;const p=line.split(/\\s+/);if(p[0]==='LUT_3D_SIZE'){size=+p[1];continue}if(p[0]==='DOMAIN_MIN'){min=p.slice(1,4).map(Number);continue}if(p[0]==='DOMAIN_MAX'){max=p.slice(1,4).map(Number);continue}if(p.length===3&&p.every(v=>Number.isFinite(+v)))values.push(p.map(Number))}
+  const lines=String(text).split(/\r?\n/);let size=0,min=[0,0,0],max=[1,1,1],values=[];
+  for(const raw of lines){const line=raw.replace(/#.*$/,'').trim();if(!line)continue;const p=line.split(/\s+/);if(p[0]==='LUT_3D_SIZE'){size=+p[1];continue}if(p[0]==='DOMAIN_MIN'){min=p.slice(1,4).map(Number);continue}if(p[0]==='DOMAIN_MAX'){max=p.slice(1,4).map(Number);continue}if(p.length===3&&p.every(v=>Number.isFinite(+v)))values.push(p.map(Number))}
   if(![17,33].includes(size)||values.length!==size**3)throw new Error('Only complete 17³ or 33³ .cube LUT files are supported.');
   if(!min.every(Number.isFinite)||!max.every(Number.isFinite)||max.some((v,i)=>v<=min[i]))throw new Error('Invalid LUT domain.');
   return {size,min,max,values};
