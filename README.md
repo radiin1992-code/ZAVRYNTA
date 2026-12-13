@@ -117,3 +117,10 @@ The timeline transition selector now controls actual compositing for adjacent ov
 ## Text and graphics typography controls
 
 Text overlays support selectable font families (Arial, Georgia, Impact, Verdana, Trebuchet MS, and Courier New), regular/bold/black weight, left/center/right alignment, adjustable outline color and width, shadow color and blur, and letter spacing where the browser canvas implementation supports it. Existing entrance animations and timing remain available. These settings are stored as overlay properties in the project data and are included in in-session undo/redo history.
+
+
+## Export controls and render cancellation
+
+The render panel offers resolution, frame-rate, bitrate, and container selection (Auto, WebM, or MP4 when the browser exposes a compatible MediaRecorder MIME type). Auto prefers supported WebM codecs before MP4. Explicit format choices are checked before recording; unsupported formats are rejected with a message. Actual codecs, frame pacing, and output quality depend on the device and browser implementation.
+
+During rendering, progress reports elapsed/total time, percentage, and an approximate remaining-time estimate. Cancel render stops the recording loop, pauses active timeline media, stops the capture stream, and restores the editor controls. Rendering is real-time browser capture, so the page must remain open and long/high-resolution projects may be demanding on mobile devices.
