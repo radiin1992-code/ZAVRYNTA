@@ -99,3 +99,15 @@ assert.match(source, /audioMuted:!!x\.audioMuted/);
 assert.match(source, /!!x\.props\.audioMuted/);
 assert.match(source, /v\.muted=!!seg\.item\.audioMuted/);
 console.log('Video audio mute UI, preview/export playback, split and persistence checks passed');
+
+
+assert.match(source, /id="cAudioKeyTime"/);
+assert.match(source, /id="cAudioKeyValue"/);
+assert.match(source, /id="cAudioKeyEase"/);
+assert.match(source, /id="cAddAudioKey"/);
+assert.match(source, /audioKeyframes: x\.audioKeyframes\|\|\[\]/);
+assert.match(source, /JSON\.stringify\(x\.props\.audioKeyframes\|\|\[\]\)/);
+assert.match(source, /audioEngine\.evaluate\(seg\.item\.audioKeyframes\|\|\[\],'volume',clipTime,seg\.item\.volume\)/);
+assert.match(source, /allAudioKeys\.filter\(k=>k\.time<=splitOffset\)/);
+assert.match(source, /time:k\.time-splitOffset/);
+console.log('Video clip audio volume automation, persistence, split offsets, and playback checks passed');
