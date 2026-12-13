@@ -149,3 +149,8 @@ Each audio track supports **volume keyframes**. Move the timeline playhead to th
 ### Audio volume automation
 
 Open an audio track editor and add volume points at times measured from the track's timeline start. Points support Linear, Ease In, Ease Out, Ease In Out, Smooth, and Hold interpolation. Points can be updated at the same timestamp or removed individually. During preview and render, the keyframed gain is combined with the track's base volume, mute/solo state, and fade envelope. Automation points are included in local saves, portable project backups, and timeline undo/redo.
+
+
+### Timeline markers
+
+Use the Marker name field and **＋ Marker** to place a named cue at the current playhead. Markers appear in a dedicated MARK lane above the video tracks. Select a marker to seek the preview to its exact time; use its × control to remove it. Up to 500 markers are supported per project. Markers are saved locally, included in portable project backups, restored when a project is opened, and supported by timeline undo/redo.
