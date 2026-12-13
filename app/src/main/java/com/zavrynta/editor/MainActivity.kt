@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -148,7 +149,11 @@ class MainActivity : AppCompatActivity() {
         root.addView(nextSegmentButton, matchWrap())
         root.addView(exportButton, matchWrap())
         root.addView(note)
-        setContentView(root)
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(root)
+        }
+        setContentView(scroll)
         refreshTimeline()
     }
 
