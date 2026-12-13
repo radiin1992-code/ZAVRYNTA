@@ -74,12 +74,22 @@
  function totalDuration(){return Math.max(sequence().reduce((n,s)=>Math.max(n,s.end),0),...state.audio.map(a=>(a.timelineStart||0)+Math.max(.1,(a.end||a.audio?.duration||0)-(a.start||0))))}
  function renderTracks(){
   const clips=$('#proClips'),over=$('#proOverlays'),aud=$('#proAudio');if(!clips)return;const duration=totalDuration();
-  clips.innerHTML=(state.items.length?state.items.map((x,i)=>'<div class="pro-clip '+(state.selected===x.id?'selected':'')+'" draggable="true" data-id="'+x.id+'"><div class="pro-thumb">'+(x.kind==='image'?'▧':'▶')+'</div><div class="pro-clip-info"><b>'+esc(x.name)+'</b><small>Track '+(x.track||1)+' · '+(x.start||0).toFixed(1)+'s · '+(x.kind==='video'?'Video':'Image')+' · '+(x.kind==='video'?Math.max(0,x.trimEnd-x.trimStart).toFixed(1):x.duration.toFixed(1))+'s</small></div><button data-edit="'+x.id+'" title="Edit clip">⚙</button><button data-del="'+x.id+'" title="Remove">×</button></div>').join(''):'<div class="pro-empty">Add media to the timeline.</div>')+'<div class="zv-timeline-map">'+[1,2,3,4].map(track=>'<div class="zv-track-lane"><span>V'+track+'</span><div class="zv-track-ruler">'+state.items.filter(x=>(x.track||1)===track).map(x=>{const len=Math.max(.1,(x.kind==='video'?Math.max(.1,x.trimEnd-x.trimStart):x.duration)/Math.max(.01,x.speed||1)),left=Math.max(0,(x.start||0)/Math.max(.1,duration)*100),width=Math.max(1,len/Math.max(.1,duration)*100);return '<button class="zv-track-block '+(state.selected===x.id?'active':'')+'" data-map-edit="'+x.id+'" style="left:'+left+'%;width:'+Math.min(100-left,width)+'%" title="'+esc(x.name)+'">'+esc(x.name)+'</button>'}).join('')+'</div></div>').join('')+'</div>';
+  clips.innerHTML=(state.items.length?state.items.map((x,i)=>'<div class="pro-clip '+(state.selected===x.id?'selected':'')+'" draggable="true" data-id="'+x.id+'"><div class="pro-thumb">'+(x.kind==='image'?'▧':'▶')+'</div><div class="pro-clip-info"><b>'+esc(x.name)+'</b><small>Track '+(x.track||1)+' · '+(x.start||0).toFixed(1)+'s · '+(x.kind==='video'?'Video':'Image')+' · '+(x.kind==='video'?Math.max(0,x.trimEnd-x.trimStart).toFixed(1):x.duration.toFixed(1))+'s</small></div><button data-edit="'+x.id+'" title="Edit clip">⚙</button><button data-del="'+x.id+'" title="Remove">×</button></div>').join(''):'<div class="pro-empty">Add media to the timeline.</div>')+'<div class="zv-timeline-toolbar"><label>Playhead <output id="zvPlayheadLabel">0.00s</output><input id="zvPlayhead" type="range" min="0" max="'+Math.max(.1,duration)+'" step=".01" value="0"></label><label>Zoom <input id="zvTimelineZoom" type="range" min="25" max="200" value="100"></label><label class="zv-snap-toggle"><input id="zvSnap" type="checkbox" checked> Snap</label></div><div class="zv-timeline-scroll"><div class="zv-timeline-map" style="--zv-duration:'+Math.max(.1,duration)+';--zv-zoom:1">'+[1,2,3,4].map(track=>'<div class="zv-track-lane"><span>V'+track+'</span><div class="zv-track-ruler">'+state.items.filter(x=>(x.track||1)===track).map(x=>{const len=Math.max(.1,(x.kind==='video'?Math.max(.1,x.trimEnd-x.trimStart):x.duration)/Math.max(.01,x.speed||1)),left=Math.max(0,(x.start||0)/Math.max(.1,duration)*100),width=Math.max(1,len/Math.max(.1,duration)*100);return '<button class="zv-track-block '+(state.selected===x.id?'active':'')+'" data-map-edit="'+x.id+'" style="left:'+left+'%;width:'+Math.min(100-left,width)+'%" title="'+esc(x.name)+'">'+esc(x.name)+'</button>'}).join('')+'</div></div>').join('')+'</div>';
   over.innerHTML=state.overlays.length?state.overlays.map(x=>'<div class="pro-clip pro-layer"><div class="pro-thumb">T</div><div class="pro-clip-info"><b>'+esc(x.text||'Text layer')+'</b><small>'+x.start.toFixed(1)+'s → '+x.end.toFixed(1)+'s</small></div><button data-overlay="'+x.id+'">Edit</button><button data-odel="'+x.id+'">×</button></div>').join(''):'<div class="pro-empty">Add title layers to place text over your video.</div>';
   aud.innerHTML=state.audio.length?state.audio.map(x=>'<div class="pro-clip pro-audio-clip"><div class="pro-thumb">♫</div><div class="pro-clip-info"><b>'+esc(x.name)+'</b><small>'+x.volume+'% volume · '+(x.end||0).toFixed(1)+'s</small></div><button data-audio="'+x.id+'">Edit</button><button data-adel="'+x.id+'">×</button></div>').join(''):'<div class="pro-empty">Add music or sound effects.</div>';
   $('#proDuration').textContent=duration.toFixed(1)+' sec total';scheduleAutosave();
   clips.querySelectorAll('[data-id]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button'))return;state.selected=el.dataset.id;renderTracks()};el.ondragstart=e=>{e.dataTransfer.setData('text/plain',el.dataset.id)};el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();const from=state.items.findIndex(x=>x.id===e.dataTransfer.getData('text/plain')),to=state.items.findIndex(x=>x.id===el.dataset.id);if(from<0||to<0)return;const [v]=state.items.splice(from,1);state.items.splice(to,0,v);renderTracks()}});
-  clips.querySelectorAll('[data-map-edit]').forEach(b=>b.onclick=()=>editClip(b.dataset.mapEdit));
+  clips.querySelectorAll('[data-map-edit]').forEach(b=>{
+   let drag=null;
+   b.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;const lane=b.closest('.zv-track-ruler'),rect=lane.getBoundingClientRect();drag={x:e.clientX,start:+b.dataset.start||0,rectWidth:rect.width,moved:false};b.setPointerCapture?.(e.pointerId)};
+   b.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;if(!drag.moved)return;const d=Math.max(.1,totalDuration()),zoom=+(($('#zvTimelineZoom')||{}).value||100)/100,secondsPerPx=d/(Math.max(1,drag.rectWidth/zoom));let next=Math.max(0,drag.start+dx*secondsPerPx);if($('#zvSnap')?.checked){const edges=state.items.filter(v=>v.id!==b.dataset.mapEdit).flatMap(v=>{const seg=sequence().find(q=>q.item.id===v.id);return seg?[seg.start,seg.end]:[]});const nearest=edges.reduce((best,t)=>Math.abs(t-next)<Math.abs(best-next)?t:best,next);if(Math.abs(nearest-next)<.18)next=nearest}b.style.left=(next/d*100)+'%';b.dataset.pendingStart=next};
+   b.onpointerup=e=>{if(!drag)return;const moved=drag.moved;const next=+b.dataset.pendingStart;drag=null;if(moved){const item=state.items.find(v=>v.id===b.dataset.mapEdit);if(item)item.start=Math.max(0,next);delete b.dataset.pendingStart;renderTracks()}else editClip(b.dataset.mapEdit)};
+   b.onpointercancel=()=>{drag=null};
+  });
+  const scrub=$('#zvPlayhead'),zoom=$('#zvTimelineZoom');
+  if(scrub){scrub.oninput=()=>{const t=+scrub.value;$('#zvPlayheadLabel').textContent=t.toFixed(2)+'s';if(previewState?.seek)previewState.seek(t)}}
+  if(zoom)zoom.oninput=()=>{const map=$('.zv-timeline-map');if(map)map.style.setProperty('--zv-zoom',String(+zoom.value/100))};
+
   clips.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.items=state.items.filter(x=>x.id!==b.dataset.del);renderTracks()});
   clips.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editClip(b.dataset.edit));clips.querySelectorAll('[data-animate]').forEach(b=>b.onclick=()=>editAnimation(b.dataset.animate));
   over.querySelectorAll('[data-overlay]').forEach(b=>b.onclick=()=>editOverlay(b.dataset.overlay));
@@ -166,10 +176,10 @@
  async function playSegments({record=false,recorder=null,canvas=null,stream=null}={}){
   const segs=sequence(),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,total=totalDuration();let cancelled=false,active=new Set();
   state.audio.forEach(x=>{x.audio.pause();x.audio.volume=0});
-  const startTime=performance.now(),audioActive=new Set();
+  let startTime=performance.now(),seekOffset=0;const audioActive=new Set();
   const loop=(now)=>{
    if(cancelled)return;
-   const elapsed=(now-startTime)/1000,visible=segs.filter(seg=>elapsed>=seg.start&&elapsed<seg.end),nextActive=new Set(visible);
+   const elapsed=seekOffset+(now-startTime)/1000,visible=segs.filter(seg=>elapsed>=seg.start&&elapsed<seg.end),nextActive=new Set(visible);
    active.forEach(seg=>{if(!nextActive.has(seg)&&seg.item.kind==='video')seg.item.video.pause()});
    visible.forEach(seg=>{if(active.has(seg))return;if(seg.item.kind==='video'){const v=seg.item.video;v.pause();v.muted=!record;v.volume=seg.item.volume/100;v.playbackRate=seg.item.speed;try{v.currentTime=seg.item.trimStart+(elapsed-seg.start)*seg.item.speed}catch(e){};v.play().catch(()=>{})}});
    active=nextActive;
@@ -177,6 +187,7 @@
    ctx.fillStyle='#08080d';ctx.fillRect(0,0,w,h);
    visible.forEach(seg=>{const local=elapsed-seg.start;drawItem(ctx,seg.item,local,w,h)});
    drawTitles(ctx,elapsed,w,h);
+   if(!record&&$('#zvPlayhead')){$('#zvPlayhead').value=Math.min(total,elapsed);$('#zvPlayheadLabel').textContent=Math.min(total,elapsed).toFixed(2)+'s'}
    if(record){$('#proProgress').style.width=Math.min(100,elapsed/Math.max(.1,total)*100)+'%';$('#proStatus').textContent='Rendering '+elapsed.toFixed(1)+' / '+total.toFixed(1)+' sec'}
    else $('#proStatus').textContent='Preview '+Math.min(elapsed,total).toFixed(1)+' / '+total.toFixed(1)+' sec';
    if(elapsed>=total){cancelled=true;active.forEach(seg=>{if(seg.item.kind==='video')seg.item.video.pause()});state.audio.forEach(x=>x.audio.pause());audioActive.clear();return}
@@ -184,7 +195,7 @@
   };
   requestAnimationFrame(loop);
   if(record){await new Promise(resolve=>{const check=()=>cancelled?resolve():setTimeout(check,80);check()});return}
-  return {stop:()=>{cancelled=true;active.forEach(seg=>{if(seg.item.kind==='video')seg.item.video.pause()});state.audio.forEach(x=>x.audio.pause());audioActive.clear()}}
+  return {seek:(seconds)=>{seekOffset=Math.max(0,Math.min(total,+seconds||0));startTime=performance.now();active.forEach(seg=>{if(seg.item.kind==='video')seg.item.video.pause()});active.clear();audioActive.forEach(a=>a.audio.pause());audioActive.clear();state.audio.forEach(a=>{a.audio.pause();a.audio.volume=0})},stop:()=>{cancelled=true;active.forEach(seg=>{if(seg.item.kind==='video')seg.item.video.pause()});state.audio.forEach(x=>x.audio.pause());audioActive.clear()}}
  }
  let previewState=null;
  async function preview(){if(!state.items.length)return notify('Add at least one clip or image to preview.');if(previewState){previewState.stop();previewState=null;$('#proPreview').textContent='▶ Preview sequence';return}const c=document.createElement('canvas');c.width=1280;c.height=720;c.style.cssText='position:fixed;z-index:9999;inset:10% 5%;width:90%;height:auto;max-height:75vh;object-fit:contain;background:#000;box-shadow:0 10px 60px #000';const close=document.createElement('button');close.textContent='Close preview';close.style.cssText='position:fixed;z-index:10000;top:5%;right:5%;padding:12px';document.body.append(c,close);const stop=()=>{if(previewState)previewState.stop();previewState=null;c.remove();close.remove();$('#proPreview').textContent='▶ Preview sequence'};close.onclick=stop;$('#proPreview').textContent='Ⅱ Stop preview';const p=await playSegments({canvas:c});previewState={stop:()=>{p&&p.stop();stop()}}}
