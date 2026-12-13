@@ -104,3 +104,7 @@ Ripple Delete removes the selected visual clip and shifts later clips, title ove
 ## Configurable clip transitions
 
 The timeline transition selector now controls actual compositing for adjacent overlapping clips on the same visual track. Crossfade blends outgoing and incoming clips; Wipe reveals the incoming clip from left to right; Zoom scales the incoming clip into place; Cut switches without a transition. Transition duration is configurable from 0.1 to 3 seconds and is saved with the local project. These transitions require the clips to overlap on the same visual lane; they do not automatically create overlap or move clips, and transitions between separate tracks are not inferred.
+
+## Text and graphics typography controls
+
+Text overlays support selectable font families (Arial, Georgia, Impact, Verdana, Trebuchet MS, and Courier New), regular/bold/black weight, left/center/right alignment, adjustable outline color and width, shadow color and blur, and letter spacing where the browser canvas implementation supports it. Existing entrance animations and timing remain available. These settings are stored as overlay properties in the project data and are included in in-session undo/redo history.
