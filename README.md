@@ -95,7 +95,7 @@ The editor now supports four independently composited visual lanes (V1–V4). Ea
 
 Audio clips also have an independent timeline start, source in-point, out-point, volume, and fade controls. Multiple audio clips can overlap and are mixed by the browser's media playback while the canvas is recorded.
 
-The timeline supports pointer/touch repositioning of visual and audio clips, a decoded audio waveform, audio-volume keyframes, draggable markers and a time ruler. Ripple Delete removes a visual clip and shifts following clips, titles and audio earlier; Ripple Following shifts later content when a clip's duration changes. This is a basic ripple workflow; complex overlapping edits and multi-selection ripple remain limited.
+The timeline supports pointer/touch repositioning of visual and audio clips, a decoded audio waveform, audio-volume keyframes, draggable markers and a time ruler. Ripple Delete removes a visual clip and shifts following clips, titles, audio and timeline markers earlier; Ripple Following shifts later content when a clip's duration changes. This is a basic ripple workflow; complex overlapping edits and multi-selection ripple remain limited.
 Clip editing includes source-time splitting for video and duration splitting for still images. The split point is entered numerically; the timeline playhead is draggable for seeking, but split-at-playhead is not yet a dedicated one-tap command.
 
 ## Interactive timeline editing
