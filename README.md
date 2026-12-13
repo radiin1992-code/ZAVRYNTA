@@ -63,3 +63,7 @@ The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rot
 ## Vector clip masks
 
 The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, plus inverted masks and an inset control. Masks are applied by the Canvas 2D renderer, so they affect both preview and browser-side export. This first mask engine uses hard vector edges: feather/soft-edge masks, animated mask paths, and editable Bezier mask contours are not implemented yet.
+
+## Clip blend modes
+
+Clip properties include Canvas blend modes: Normal (source-over), Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference and Exclusion. Each clip stores its selected mode locally. Results depend on the ordering of the current sequential composition; independent overlapping video tracks are still a future milestone.
