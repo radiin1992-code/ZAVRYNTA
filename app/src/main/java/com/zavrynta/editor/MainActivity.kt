@@ -46,6 +46,10 @@ class MainActivity : AppCompatActivity() {
     private var timeline = TimelineDocument()
     private var videoTrackId: String? = null
     private var selectedClipId: String? = null
+    private lateinit var timelineStatus: TextView
+    private lateinit var trimStartButton: Button
+    private lateinit var trimEndButton: Button
+    private lateinit var splitButton: Button
 
     private val pickVideo = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -102,6 +106,17 @@ class MainActivity : AppCompatActivity() {
             setTextColor(0xFFB8B5C5.toInt())
             setPadding(0, dp(16), 0, dp(14))
         }
+        timelineStatus = TextView(this).apply {
+            textSize = 12f
+            setTextColor(android.graphics.Color.WHITE)
+            setPadding(0, dp(12), 0, dp(8))
+        }
+        val trimRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        trimStartButton = makeButton("Trim start −1s", false).apply { setOnClickListener { trimSelected(true) } }
+        trimEndButton = makeButton("Trim end −1s", false).apply { setOnClickListener { trimSelected(false) } }
+        trimRow.addView(trimStartButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        trimRow.addView(trimEndButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        splitButton = makeButton("Split at playhead", false).apply { setOnClickListener { splitSelected() } }
         val importButton = makeButton("＋  Import video", true).apply {
             setOnClickListener { pickVideo.launch(arrayOf("video/*")) }
         }
@@ -120,9 +135,13 @@ class MainActivity : AppCompatActivity() {
         root.addView(playerView)
         root.addView(status)
         root.addView(importButton, matchWrap())
+        root.addView(timelineStatus)
+        root.addView(trimRow, matchWrap())
+        root.addView(splitButton, matchWrap())
         root.addView(exportButton, matchWrap())
         root.addView(note)
         setContentView(root)
+        refreshTimeline()
     }
 
     private fun makeButton(label: String, primary: Boolean) = Button(this).apply {
@@ -165,6 +184,43 @@ class MainActivity : AppCompatActivity() {
     private fun selectedClip(): Clip? {
         val track = timeline.tracks.firstOrNull { it.id == videoTrackId } ?: return null
         return track.clips.firstOrNull { it.id == selectedClipId }
+    }
+    private fun refreshTimeline() {
+        val clips = timeline.tracks.firstOrNull { it.id == videoTrackId }?.clips.orEmpty()
+        val clip = selectedClip()
+        timelineStatus.text = "TIMELINE • " + clips.size + " clip(s)" + if (clip == null) "" else "\nSelected duration: " + String.format(java.util.Locale.US, "%.2fs", clip.durationUs / 1000000.0)
+        val enabled = clip != null
+        trimStartButton.isEnabled = enabled
+        trimEndButton.isEnabled = enabled
+        splitButton.isEnabled = enabled
+        exportButton.isEnabled = enabled
+    }
+
+    private fun trimSelected(start: Boolean) {
+        val trackId = videoTrackId ?: return
+        val clip = selectedClip() ?: return
+        val newIn = if (start) clip.sourceInUs + 1000000L else clip.sourceInUs
+        val newOut = if (start) clip.sourceOutUs else clip.sourceOutUs - 1000000L
+        if (newOut - newIn < 500000L) { status.text = "Keep at least 0.5 seconds in a clip."; return }
+        runCatching {
+            timeline = TimelineEngine.trimClip(timeline, trackId, clip.id, newIn, newOut)
+            projectStore.save(timeline)
+            preview(Uri.parse(clip.sourceUri))
+            status.text = if (start) "Trimmed one second from the beginning." else "Trimmed one second from the end."
+            refreshTimeline()
+        }.onFailure { status.text = it.message ?: "Trim failed." }
+    }
+
+    private fun splitSelected() {
+        val trackId = videoTrackId ?: return
+        val clip = selectedClip() ?: return
+        val splitAt = clip.timelineStartUs + (player?.currentPosition ?: 0L) * 1000L
+        runCatching {
+            timeline = TimelineEngine.splitClip(timeline, trackId, clip.id, splitAt)
+            projectStore.save(timeline)
+            status.text = "Split saved. Current export is for the selected segment only."
+            refreshTimeline()
+        }.onFailure { status.text = it.message ?: "Move the playhead inside the clip before splitting." }
     }
     private fun preview(uri: Uri) {
         player?.release()
