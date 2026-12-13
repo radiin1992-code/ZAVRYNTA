@@ -130,3 +130,9 @@ assert.match(source, /x\.chromaKey=\{enabled:\$\('#cChromaEnabled'\)\.checked/);
 assert.match(source, /hasColorPipeline=item\.lut\|\|item\.hsl\|\|item\.curves\|\|item\.wheels\|\|item\.chromaKey\?\.enabled/);
 assert.match(source, /chromaKey:x\.props\.chromaKey/);
 console.log('Chroma key editor, render path, history and persistence checks passed');
+
+assert.match(source, /id="cChromaShrink"/);
+assert.match(source, /id="cChromaSpill"/);
+assert.match(source, /shrink:Math\.max\(0,Math\.min\(80/);
+assert.match(source, /spill:Math\.max\(0,Math\.min\(100/);
+console.log('Chroma edge cleanup controls and persistence checks passed');
