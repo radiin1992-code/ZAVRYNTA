@@ -13,6 +13,25 @@
   const invert=clamp(get('effectInvert',0),0,100);
   return ['brightness('+clamp(number(item,'brightness',100),0,250)+'%)','contrast('+clamp(number(item,'contrast',100),0,250)+'%)','saturate('+clamp(saturation*(1+vibrance/200),0,400)+'%)','brightness('+Math.round(Math.pow(2,exposure)*100)+'%)','blur('+blur+'px)','grayscale('+gray+'%)','sepia('+sepia+'%)','hue-rotate('+hue+'deg)','invert('+invert+'%)'].join(' ');
  }
+ function parseCube(text){
+  const lines=String(text).split(/\\r?\\n/);let size=0,min=[0,0,0],max=[1,1,1],values=[];
+  for(const raw of lines){const line=raw.replace(/#.*$/,'').trim();if(!line)continue;const p=line.split(/\\s+/);if(p[0]==='LUT_3D_SIZE'){size=+p[1];continue}if(p[0]==='DOMAIN_MIN'){min=p.slice(1,4).map(Number);continue}if(p[0]==='DOMAIN_MAX'){max=p.slice(1,4).map(Number);continue}if(p.length===3&&p.every(v=>Number.isFinite(+v)))values.push(p.map(Number))}
+  if(![17,33].includes(size)||values.length!==size**3)throw new Error('Only complete 17³ or 33³ .cube LUT files are supported.');
+  if(!min.every(Number.isFinite)||!max.every(Number.isFinite)||max.some((v,i)=>v<=min[i]))throw new Error('Invalid LUT domain.');
+  return {size,min,max,values};
+ }
+ function applyLut(ctx,source,dx,dy,dw,dh,lut){
+  if(!lut||!lut.values||!source)return false;
+  const w=Math.max(1,Math.min(1920,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(1920,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
+  const image=c.getImageData(0,0,w,h),d=image.data,n=lut.size-1,lo=lut.min,range=lut.max.map((v,i)=>v-lo[i]),cube=lut.values;
+  for(let i=0;i<d.length;i+=4){const q=[0,1,2].map(k=>clamp((d[i+k]/255-lo[k])/range[k],0,1)*n),a=q.map(Math.floor),b=q.map((v,k)=>Math.min(n,a[k]+1)),f=q.map((v,k)=>v-a[k]);
+   const sample=(r,g,bl)=>cube[bl*lut.size*lut.size+g*lut.size+r];
+   for(let ch=0;ch<3;ch++){let out=0;for(let z=0;z<2;z++)for(let y=0;y<2;y++)for(let x=0;x<2;x++){const weight=(x?f[0]:1-f[0])*(y?f[1]:1-f[1])*(z?f[2]:1-f[2]);out+=sample(x?b[0]:a[0],y?b[1]:a[1],z?b[2]:a[2])[ch]*weight}d[i+ch]=Math.round(clamp(out,0,1)*255)}
+  }
+  c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
  function overlay(ctx,item,w,h,get=(k,d)=>number(item,k,d)){
   const vignette=clamp(get('effectVignette',0),0,100);
   const temperature=clamp(number(item,'temperature',0),-100,100);
@@ -22,5 +41,5 @@
   if(glow){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.08,0,0,Math.max(w,h)*.72);g.addColorStop(0,'rgba(255,255,255,'+(glow/260)+')');g.addColorStop(.55,'rgba(255,255,255,'+(glow/900)+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
   if(vignette){const r=Math.max(w,h)*.72,g=ctx.createRadialGradient(0,0,Math.min(w,h)*.18,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,'+(vignette/900)+')');g.addColorStop(1,'rgba(0,0,0,'+(vignette/115)+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
  }
- window.ZAVRYNTA_EFFECTS={filter,overlay};
+ window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut};
 })();
