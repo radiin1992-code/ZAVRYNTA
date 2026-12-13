@@ -1,45 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101018"><meta name="description" content="ZAVRYNTA — Create Beyond Limits. Your free content planning and creation studio.">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="media-editor.css">
-  <title>ZAVRYNTA — Content Studio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="دانلود رسمی اپلیکیشن ZAVRYNTA">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <title>ZAVRYNTA — دانلود رسمی</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#30204e 0%,#171522 42%,#0d0d14 100%);color:#f7f4ff;font-family:Tahoma,Arial,sans-serif}
+    .card{width:min(100%,440px);padding:42px 28px;text-align:center;border:1px solid #ffffff20;border-radius:28px;background:#ffffff0b;box-shadow:0 24px 90px #0008;backdrop-filter:blur(16px)}
+    .logo{width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#a78bfa,#6d4bd1);font-size:42px;font-weight:900;box-shadow:0 12px 36px #8b5cf655}
+    h1{margin:0;font-size:30px;letter-spacing:3px}p{margin:12px 0 30px;color:#b9b3c9;font-size:14px;line-height:2}
+    .download{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 20px;border-radius:15px;background:linear-gradient(100deg,#a78bfa,#7652df);color:white;text-decoration:none;font-size:16px;font-weight:700;box-shadow:0 10px 28px #8b5cf640;transition:transform .2s,filter .2s}
+    .download:hover{transform:translateY(-2px);filter:brightness(1.08)}.download span{font-size:22px}
+    .hint{display:block;margin-top:18px;color:#817b91;font-size:11px;direction:ltr}
+    @media(max-width:420px){.card{padding:36px 22px}h1{font-size:26px}}
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="ZAVRYNTA home"><span class="brand-mark">Z</span><span>ZAVRYNTA<small>CREATE BEYOND LIMITS</small></span></a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="nav">
-        <button class="nav-item active" data-view="dashboard"><span>◫</span> Overview</button>
-        <button class="nav-item" data-view="caption"><span>✎</span> Caption studio</button>
-        <button class="nav-item" data-view="ideas"><span>✧</span> Idea generator</button>
-        <button class="nav-item" data-view="hashtags"><span>#</span> Hashtag finder</button>
-        <button class="nav-item" data-view="calendar"><span>▦</span> Content planner</button>
-        <button class="nav-item" data-view="media"><span>▶</span> Media Studio</button><button class="nav-item" data-view="design"><span>▧</span> Post designer</button><button class="nav-item" data-view="library"><span>▤</span> My library</button><button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="plan-card"><span class="plan-dot"></span><div><b>Free workspace</b><small>Your creative space</small></div><span class="plan-arrow">↗</span></div><div class="profile"><div class="avatar">Z</div><div><b>Creator</b><small>Local workspace</small></div><button id="themeToggle" title="Toggle theme">◐</button></div></div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="local-badge"><i></i> Saved on this device</span><button class="icon-button" id="newContent" title="New content">＋</button></div></header>
-      <section class="page" id="page">
-        <div class="welcome-row"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Make something <span>remarkable.</span></h1><p class="muted">Plan it, write it, shape it. Your next great post starts here.</p></div><div class="date-chip" id="today"></div></div>
-        <div class="hero-card"><div class="hero-glow"></div><div class="hero-copy"><div class="hero-kicker">THE CREATOR'S SPACE</div><h2>Your ideas deserve<br>to go <em>further.</em></h2><p>A focused toolkit to turn your thoughts into content worth sharing.</p><button class="primary-button" data-go="caption">Start creating <span>→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core">Z<span>✦</span></div><div class="float-card card-a">✎ <b>Write</b></div><div class="float-card card-b">▦ <b>Plan</b></div><div class="float-card card-c">✧ <b>Create</b></div></div></div>
-        <div class="section-heading"><div><h3>Your toolkit</h3><p class="muted">Everything you need to get moving.</p></div><span class="subtle-count">06 TOOLS</span></div>
-        <div class="tool-grid">
-          <button class="tool-card" data-go="caption"><span class="tool-icon purple">✎</span><b>Caption studio</b><small>Find the right words for every post.</small><span class="tool-link">Open studio ↗</span></button>
-          <button class="tool-card" data-go="ideas"><span class="tool-icon orange">✧</span><b>Idea generator</b><small>Break through the blank-page moment.</small><span class="tool-link">Explore ideas ↗</span></button>
-          <button class="tool-card" data-go="hashtags"><span class="tool-icon green">#</span><b>Hashtag finder</b><small>Build relevant hashtag sets.</small><span class="tool-link">Find tags ↗</span></button>
-          <button class="tool-card" data-go="calendar"><span class="tool-icon blue">▦</span><b>Content planner</b><small>Keep your publishing organized.</small><span class="tool-link">View planner ↗</span></button>
-          <button class="tool-card" data-go="library"><span class="tool-icon pink">▤</span><b>Content library</b><small>Your drafts, saved in one place.</small><span class="tool-link">View library ↗</span></button>
-          <button class="tool-card" data-go="caption"><span class="tool-icon gold">⌘</span><b>Brand voice</b><small>Keep your messaging consistent.</small><span class="tool-link">Start writing ↗</span></button>
-        </div>
-        <div class="bottom-note"><span>✦</span><div><b>A little note from ZAVRYNTA</b><p>This first version works without paid AI APIs. Your drafts are saved locally in this browser.</p></div></div>
-      </section>
-      <footer>© 2026 ZAVRYNTA <span>CREATE BEYOND LIMITS</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Made for ideas in motion.</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script><script src="media-editor.js"></script><script src="media-pro.js"></script>
-</body></html>
+  <main class="card">
+    <div class="logo" aria-hidden="true">Z</div>
+    <h1>ZAVRYNTA</h1>
+    <p>نسخه رسمی اپلیکیشن را از اینجا دریافت کن.</p>
+    <a class="download" href="https://github.com/radiin1992-code/ZAVRYNTA/releases" target="_blank" rel="noopener">
+      <span>↓</span> دریافت آخرین نسخه
+    </a>
+    <small class="hint">OFFICIAL DOWNLOAD</small>
+  </main>
+</body>
+</html>
