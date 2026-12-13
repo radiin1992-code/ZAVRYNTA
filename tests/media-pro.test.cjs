@@ -51,3 +51,10 @@ assert.match(source, /state\.markers=Array\.isArray\(record\.markers\)/);
 assert.match(source, /source\.markers\|\|\[\]\)\.length>500/);
 assert.match(source, /markers:state\.markers\.map/);
 console.log('Timeline marker UI, validation, persistence, and history checks passed');
+
+assert.match(source, /b\.onpointerdown=e=>\{if\(e\.button!==undefined&&e\.button!==0\)return;const ruler=b\.closest\('\.zv-marker-ruler'\)/);
+assert.match(source, /b\.onpointermove=e=>\{if\(!drag\)return;const dx=e\.clientX-drag\.x/);
+assert.match(source, /b\.dataset\.pendingTime/);
+assert.match(source, /Marker added at/);
+assert.match(source, /scheduleAutosave\(\)\}\}\);/);
+console.log('Draggable timeline marker and snapping checks passed');
