@@ -69,3 +69,18 @@
 .zv-waveform{position:absolute;left:2px;top:1px;width:calc(100% - 4px);height:22px;opacity:.82;pointer-events:none;z-index:0}
 .zv-audio-block{isolation:isolate}
 .zv-audio-block:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,36,.78),rgba(25,75,64,.55));z-index:-1}
+
+.zv-grade-manager{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#1a1722}
+.zv-grade-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;color:var(--text);font-size:11px}
+.zv-grade-heading small,.zv-grade-note{font-size:9px;color:var(--muted)}
+.zv-grade-controls{display:flex;gap:6px;flex-wrap:wrap}
+.zv-grade-controls select{flex:1 1 150px;min-width:0;background:#111119;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;font-size:10px}
+.zv-grade-controls button{border:1px solid var(--line);border-radius:7px;background:#292336;color:#e4dcf5;padding:8px 10px;font-size:9px}
+.zv-grade-note{display:block;margin-top:8px;line-height:1.5}
+.zv-wheels-panel,.zv-hsl-panel,.zv-curves-panel{margin:10px 0;padding:9px;border:1px solid var(--line);border-radius:8px}
+.zv-wheels-panel summary,.zv-hsl-panel summary,.zv-curves-panel summary{font-size:10px;color:var(--text);cursor:pointer}
+.zv-wheels-panel fieldset,.zv-curve-channel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--line);border-radius:7px;margin:8px 0;padding:8px}
+.zv-wheels-panel legend,.zv-curve-channel legend{font-size:9px;color:#b9a5ff}
+.zv-wheels-panel label,.zv-curve-channel label{display:grid;gap:4px;font-size:9px;color:var(--muted)}
+.zv-wheels-panel input,.zv-curve-channel input{width:100%;accent-color:#a78bfa}
+@media(max-width:700px){.zv-grade-heading{align-items:flex-start;flex-direction:column}.zv-grade-controls button{flex:1 1 28%}}
