@@ -155,3 +155,7 @@ assert.match(source, /id="zvSplitAtPlayhead"/);
 assert.match(source, /Move the playhead inside the selected clip/);
 assert.match(source, /item\.trimStart\+\(playhead-segment\.start\)\*Math\.max\(\.01,item\.speed\|\|1\)/);
 assert.match(source, /\$\('#proSplitClip'\)\?\.click\(\)/);
+
+assert.match(source, /Playback speed \(0\.1×–4×\)/);
+assert.match(source, /id="cSpeed" type="number" min="\.1" max="4" step="\.05"/);
+assert.match(source, /x\.speed=Math\.max\(\.1,Math\.min\(4,\+\$\('#cSpeed'\)\.value\|\|1\)\)/);
