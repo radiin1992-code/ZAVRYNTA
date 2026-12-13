@@ -32,6 +32,18 @@
   }
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
+ function applyHsl(ctx,source,dx,dy,dw,dh,settings){
+  if(!settings||!Object.values(settings).some(v=>v&&((v.hue||0)!==0||(v.saturation||0)!==0||(v.luminance||0)!==0)))return false;
+  const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
+  const image=c.getImageData(0,0,w,h),d=image.data,groups=['red','orange','yellow','green','cyan','blue','purple','magenta'];
+  const ranges=[[345,15],[15,45],[45,75],[75,165],[165,195],[195,255],[255,285],[285,345]];
+  const rgbToHsl=(r,g,b)=>{const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;let hue=0,sat=0,l=(max+min)/2;if(delta){sat=delta/(1-Math.abs(2*l-1));if(max===r)hue=60*(((g-b)/delta)%6);else if(max===g)hue=60*((b-r)/delta+2);else hue=60*((r-g)/delta+4)}return [(hue+360)%360,sat,l]};
+  const hslToRgb=(h,s,l)=>{const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),z=l-c/2;let v=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return v.map(q=>Math.round((q+z)*255))};
+  for(let i=0;i<d.length;i+=4){let [hue,sat,lum]=rgbToHsl(d[i]/255,d[i+1]/255,d[i+2]/255);let idx=ranges.findIndex((r,k)=>k===0?(hue>=345||hue<15):hue>=r[0]&&hue<r[1]);if(idx<0)continue;const v=settings[groups[idx]]||{},weight=Math.max(0,Math.min(1,(sat-.04)/.35));hue=(hue+(v.hue||0)*weight+360)%360;sat=Math.max(0,Math.min(1,sat*(1+(v.saturation||0)/100*weight)));lum=Math.max(0,Math.min(1,lum+(v.luminance||0)/200*weight));const rgb=hslToRgb(hue,sat,lum);d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2]}
+  c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
  function overlay(ctx,item,w,h,get=(k,d)=>number(item,k,d)){
   const vignette=clamp(get('effectVignette',0),0,100);
   const temperature=clamp(number(item,'temperature',0),-100,100);
@@ -41,5 +53,5 @@
   if(glow){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.08,0,0,Math.max(w,h)*.72);g.addColorStop(0,'rgba(255,255,255,'+(glow/260)+')');g.addColorStop(.55,'rgba(255,255,255,'+(glow/900)+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
   if(vignette){const r=Math.max(w,h)*.72,g=ctx.createRadialGradient(0,0,Math.min(w,h)*.18,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,'+(vignette/900)+')');g.addColorStop(1,'rgba(0,0,0,'+(vignette/115)+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
  }
- window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut};
+ window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl};
 })();
