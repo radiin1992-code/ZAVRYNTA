@@ -84,3 +84,11 @@ assert.match(source, /keyframes:\(x\.keyframes\|\|\[\]\)\.map\(k=>\(\{\.\.\.k\}\
 assert.match(source, /start:\(x\.start\|\|0\)\+\(x\.kind==='video'/);
 assert.match(source, /state\.items\.push\(clone\)/);
 console.log('Clip duplication, unique ID, nested settings clone, and project limit checks passed');
+
+assert.match(source, /id="cAudioFadeIn"/);
+assert.match(source, /id="cAudioFadeOut"/);
+assert.match(source, /audioFadeIn:x\.audioFadeIn\|\|0,audioFadeOut:x\.audioFadeOut\|\|0/);
+assert.match(source, /x\.audioFadeIn=Math\.max\(0,Math\.min\(10/);
+assert.match(source, /x\.audioFadeOut=Math\.max\(0,Math\.min\(10/);
+assert.match(source, /fadeGain=\(fadeIn\?Math\.min\(1,clipTime\/fadeIn\):1\)\*\(fadeOut\?Math\.min\(1,\(clipDuration-clipTime\)\/fadeOut\):1\)/);
+console.log('Video clip audio fade controls, playback envelope, bounds, and project persistence checks passed');
