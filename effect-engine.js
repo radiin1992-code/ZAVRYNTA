@@ -58,6 +58,30 @@
   for(let i=0;i<d.length;i+=4){for(let ch=0;ch<3;ch++){const v=tables[['red','green','blue'][ch]][d[i+ch]];d[i+ch]=tables.master[v]}}
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
+ function applyWheels(ctx,source,dx,dy,dw,dh,wheels){
+  if(!wheels||!['shadows','midtones','highlights'].some(k=>Math.abs(+wheels[k]?.hue||0)>.001&&Math.abs(+wheels[k]?.amount||0)>.001))return false;
+  const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)return false;c.drawImage(source,0,0,w,h);
+  const image=c.getImageData(0,0,w,h),d=image.data;
+  const tint=(hue)=>{const a=((hue%360)+360)%360/60,x=1-Math.abs(a%2-1);return a<1?[1,x,0]:a<2?[x,1,0]:a<3?[0,1,x]:a<4?[0,x,1]:a<5?[x,0,1]:[1,0,x]};
+  const colors={};for(const k of ['shadows','midtones','highlights'])colors[k]=tint(+wheels[k]?.hue||0);
+  for(let i=0;i<d.length;i+=4){const lum=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;const weights={shadows:Math.pow(1-clamp(lum/.58,0,1),1.5),highlights:Math.pow(clamp((lum-.42)/.58,0,1),1.5),midtones:Math.max(0,1-Math.abs(lum-.5)*2)};
+   for(const k of Object.keys(weights)){const amount=clamp(+wheels[k]?.amount||0,0,100)/100*weights[k]*.32;if(!amount)continue;const col=colors[k];for(let ch=0;ch<3;ch++)d[i+ch]=Math.round(d[i+ch]*(1-amount)+d[i+ch]*col[ch]*amount)}
+  }
+  c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
+ function applyColorPipeline(ctx,source,dx,dy,dw,dh,settings){
+  if(!settings)return false;
+  const hasLut=!!settings.lut,hasHsl=!!settings.hsl&&Object.values(settings.hsl).some(v=>v&&(v.hue||v.saturation||v.luminance)),hasCurves=!!settings.curves&&Object.values(settings.curves).some(v=>v&&((v.black??0)!==0||(v.mid??50)!==50||(v.white??100)!==100||(v.blackOut??0)!==0||(v.midOut??50)!==50||(v.whiteOut??100)!==100)),hasWheels=!!settings.wheels&&['shadows','midtones','highlights'].some(k=>(settings.wheels[k]?.amount||0)!==0);
+  if(!hasLut&&!hasHsl&&!hasCurves&&!hasWheels)return false;
+  const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d');if(!c)return false;c.drawImage(source,0,0,w,h);
+  const run=(fn,arg)=>{if(!arg)return;const next=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');next.width=w;next.height=h;const nc=next.getContext('2d');if(fn(nc,canvas,0,0,w,h,arg)){c.clearRect(0,0,w,h);c.drawImage(next,0,0,w,h)}};
+  if(hasHsl)run(applyHsl,settings.hsl);if(hasCurves)run(applyCurves,settings.curves);if(hasLut)run(applyLut,settings.lut);if(hasWheels)run(applyWheels,settings.wheels);
+  ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
  function overlay(ctx,item,w,h,get=(k,d)=>number(item,k,d)){
   const vignette=clamp(get('effectVignette',0),0,100);
   const temperature=clamp(number(item,'temperature',0),-100,100);
@@ -67,5 +91,5 @@
   if(glow){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.08,0,0,Math.max(w,h)*.72);g.addColorStop(0,'rgba(255,255,255,'+(glow/260)+')');g.addColorStop(.55,'rgba(255,255,255,'+(glow/900)+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
   if(vignette){const r=Math.max(w,h)*.72,g=ctx.createRadialGradient(0,0,Math.min(w,h)*.18,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,'+(vignette/900)+')');g.addColorStop(1,'rgba(0,0,0,'+(vignette/115)+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
  }
- window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl,applyCurves};
+ window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl,applyCurves,applyWheels,applyColorPipeline};
 })();
