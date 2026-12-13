@@ -88,3 +88,9 @@ Audio clips also have an independent timeline start, source in-point, out-point,
 
 The timeline is currently a four-lane compositing foundation: direct pointer-drag repositioning, waveform display, keyframe interpolation for audio, and a dedicated precision split/ripple-edit tool are not implemented yet. Use each clip's settings to enter exact start times and choose its lane.
 Clip editing also includes a source-time split action for video and a duration split action for still images. Splitting creates two separately editable timeline clips and preserves the selected lane, timeline placement, speed, and visual settings. The split point is entered numerically; a draggable playhead and pointer-based split-at-playhead workflow remain future work.
+
+## Interactive timeline editing
+
+The visual timeline now has a movable playhead scrubber, a timeline zoom control, magnetic snapping to nearby clip edges, and pointer/touch dragging for visual clips. Video/image clips can be repositioned directly on their lane; audio clips have a separate draggable A1 lane. Preview can begin at the selected playhead time and the playhead follows playback.
+
+Undo and Redo controls maintain up to 60 timeline history states for edits reflected through the timeline render cycle, including clip/audio placement, clip edits, split, and removal. The history is in-memory for the current editing session; it is not a persistent cross-session undo journal. Waveform rendering and ripple editing are still future improvements.
