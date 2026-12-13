@@ -41,6 +41,8 @@ jobs:
           test -s mask-engine.js
           test -s effect-engine.js
           test -s media-pro.css
+          test -s tests/effect-engine.test.cjs
+          test -s tests/media-pro.test.cjs
           test -s manifest.webmanifest
           test -s sw.js
   deploy:
