@@ -146,6 +146,7 @@
   if(zoom)zoom.oninput=()=>{const map=$('.zv-timeline-map');if(map)map.style.setProperty('--zv-zoom',String(Math.max(1,+zoom.value/100)))};
 
   clips.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.items=state.items.filter(x=>x.id!==b.dataset.del);renderTracks()});
+  clips.querySelectorAll('[data-ripple-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const item=state.items.find(x=>x.id===b.dataset.rippleDel);if(!item)return;const segment=sequence().find(x=>x.item.id===item.id),start=segment?.start??(item.start||0),end=segment?.end??(start+(item.kind==='video'?Math.max(.1,item.trimEnd-item.trimStart)/Math.max(.01,item.speed||1):Math.max(.1,item.duration||4))),removedDuration=Math.max(.05,end-start);state.items=state.items.filter(x=>x.id!==item.id);shiftFollowing(end,-removedDuration);renderTracks();notify('Clip removed and following timeline content shifted.')});
   clips.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editClip(b.dataset.edit));clips.querySelectorAll('[data-animate]').forEach(b=>b.onclick=()=>editAnimation(b.dataset.animate));
   over.querySelectorAll('[data-overlay]').forEach(b=>b.onclick=()=>editOverlay(b.dataset.overlay));
   over.querySelectorAll('[data-odel]').forEach(b=>b.onclick=()=>{state.overlays=state.overlays.filter(x=>x.id!==b.dataset.odel);renderTracks()});
