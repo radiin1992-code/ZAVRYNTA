@@ -47,10 +47,10 @@ Serve the repository over HTTPS or localhost, then open `studio.html`. Opening f
 
 ## Current editing boundaries — read before relying on a feature
 
-- The timeline currently arranges clips **sequentially on one video/image sequence track**, with separate timed text and audio tracks. It is not yet a full stacked nonlinear compositor with unlimited independently overlapping video layers.
+- The editor supports four composited visual lanes (V1–V4), independently positioned and overlapping clips, plus separate timed title and audio lanes. It is a four-lane browser compositor, not an unlimited-track desktop NLE.
 - Timeline export is real-time browser rendering, not a native professional render engine. Keep the page open; long or high-resolution projects may exceed phone memory or performance limits.
 - Export formats and codecs depend on MediaRecorder/browser support. Auto selects a supported format (preferring WebM); explicit WebM or MP4 selection is validated before recording, and MP4 is not guaranteed on every browser.
-- The current project does not yet include a full keyframe graph editor, chroma key, automated object tracking, automatic captions, optical-flow interpolation, cloud project sync or native GPU rendering.
+- The current project includes a 2D transform/effect keyframe graph, but does not include chroma key, automated object tracking, automatic speech captions, optical-flow interpolation, cloud project sync or native GPU rendering.
 - Automatic speech transcription and AI background removal are not included. No paid AI APIs are used.
 - There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing. Do not advertise paid plans or collect payments until access control, billing, refunds and customer support are implemented.
 - Hashtag suggestions are curated starter ideas, not live trend rankings.
@@ -63,7 +63,7 @@ Vanilla HTML, CSS and JavaScript. No build step and no secret keys in the fronte
 
 The Media Studio timeline now supports browser-local project persistence through IndexedDB. Use **Save project** to create a named local project, **Open project** to restore a saved project, and **New project** to start a separate workspace. Imported media blobs, clip settings, audio settings, text overlays, transition choice and clip keyframes are stored locally. A debounced autosave updates the active project while editing. Browser storage is device- and browser-specific; export a browser backup where available and keep original media files.
 
-The first clip animation controls support keyframed Position X/Y, Scale, Rotation and Opacity, with Linear, Ease In, Ease Out, Ease In Out, Smooth and Hold interpolation. Keyframes are evaluated in the clip's local playback time and applied to preview and rendered output. This is a foundational transform animator, not yet a full visual graph editor or 3D animation system.
+Clip animation supports keyframed Position X/Y, Scale, Rotation, Opacity and supported effect properties, with Linear, Ease In, Ease Out, Ease In Out, Smooth and Hold interpolation. Keyframes are evaluated in local clip playback time and applied to preview and browser recording. The SVG graph edits 2D value-over-time curves; this is not a 3D or node-based animation system.
 
 ## Visual keyframe graph
 
@@ -71,11 +71,11 @@ The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rot
 
 ## Vector clip masks
 
-The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, plus inverted masks and an inset control. Masks are applied by the Canvas 2D renderer, so they affect both preview and browser-side export. This first mask engine uses hard vector edges: feather/soft-edge masks, animated mask paths, and editable Bezier mask contours are not implemented yet.
+The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Animated mask paths and editable Bezier mask contours are not implemented.
 
 ## Clip blend modes
 
-Clip properties include Canvas blend modes: Normal (source-over), Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference and Exclusion. Each clip stores its selected mode locally. Results depend on the ordering of the current sequential composition; independent overlapping video tracks are still a future milestone.
+Clip properties include Canvas blend modes: Normal (source-over), Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, Color Burn, Hard Light, Soft Light, Difference and Exclusion. Each clip stores its selected mode locally. Results depend on visual lane order, with higher-numbered lanes composited above lower-numbered lanes.
 
 Mask edge feathering is available per clip (0–80 px). It uses an offscreen alpha-compositing pass; high feather values and high-resolution footage increase memory and render cost, especially on mobile devices.
 
@@ -95,14 +95,14 @@ The editor now supports four independently composited visual lanes (V1–V4). Ea
 
 Audio clips also have an independent timeline start, source in-point, out-point, volume, and fade controls. Multiple audio clips can overlap and are mixed by the browser's media playback while the canvas is recorded.
 
-The timeline is currently a four-lane compositing foundation: direct pointer-drag repositioning, waveform display, keyframe interpolation for audio, and a dedicated precision split/ripple-edit tool are not implemented yet. Use each clip's settings to enter exact start times and choose its lane.
-Clip editing also includes a source-time split action for video and a duration split action for still images. Splitting creates two separately editable timeline clips and preserves the selected lane, timeline placement, speed, and visual settings. The split point is entered numerically; a draggable playhead and pointer-based split-at-playhead workflow remain future work.
+The timeline supports pointer/touch repositioning of visual and audio clips, a decoded audio waveform, audio-volume keyframes, draggable markers and a time ruler. Ripple Delete removes a visual clip and shifts following clips, titles and audio earlier; Ripple Following shifts later content when a clip's duration changes. This is a basic ripple workflow; complex overlapping edits and multi-selection ripple remain limited.
+Clip editing includes source-time splitting for video and duration splitting for still images. The split point is entered numerically; the timeline playhead is draggable for seeking, but split-at-playhead is not yet a dedicated one-tap command.
 
 ## Interactive timeline editing
 
 The visual timeline now has a movable playhead scrubber, a timeline zoom control, magnetic snapping to nearby clip edges, and pointer/touch dragging for visual clips. Video/image clips can be repositioned directly on their lane; audio clips have a separate draggable A1 lane. Preview can begin at the selected playhead time and the playhead follows playback.
 
-Undo and Redo controls maintain up to 60 timeline history states for edits reflected through the timeline render cycle, including clip/audio placement, clip edits, split, and removal. The history is in-memory for the current editing session; it is not a persistent cross-session undo journal. Waveform rendering and ripple editing are still future improvements.
+Undo and Redo controls maintain up to 60 in-memory timeline history states for edits reflected through the timeline render cycle, including clip/audio placement, clip edits, split, and removal. The history is limited to the current editing session and is not a persistent cross-session undo journal.
 
 ## Audio waveforms and ripple editing
 
@@ -198,3 +198,8 @@ The video clip editor includes a Mute clip audio checkbox. It independently disa
 ### Video clip audio volume automation
 
 Each video clip has independent embedded-audio volume keyframes in its clip editor. Add or update points by clip-relative time, choose linear/eased/hold interpolation, and remove individual points. Automation is evaluated during preview and browser recording, multiplied by the clip's audio fade envelope, and bypassed when the clip audio is muted. Points are saved in local projects and portable backups; splitting a video keeps earlier points on the first segment and shifts later points to the second segment's local timeline.
+
+
+## Video clip audio automation
+
+Each video clip has independent embedded-audio volume keyframes in its clip editor. Add or update points by clip-relative time, choose linear/eased/hold interpolation, and remove individual points. Automation is evaluated during preview and browser recording, multiplied by the clip audio fade envelope, and bypassed when clip audio is muted. Points are stored in local projects and portable backups; splitting a video keeps earlier points on the first segment and shifts later points to the second segment's local timeline.
