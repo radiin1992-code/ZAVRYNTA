@@ -24,6 +24,13 @@ import androidx.media3.transformer.Transformer
 import androidx.media3.ui.PlayerView
 import java.io.File
 import java.io.FileInputStream
+import android.media.MediaMetadataRetriever
+import com.zavrynta.editor.core.Clip
+import com.zavrynta.editor.core.TimelineDocument
+import com.zavrynta.editor.core.TimelineEngine
+import com.zavrynta.editor.core.TimelineProjectStore
+import com.zavrynta.editor.core.Track
+import com.zavrynta.editor.core.TrackKind
 
 @UnstableApi
 class MainActivity : AppCompatActivity() {
@@ -35,6 +42,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var exportButton: Button
     private val progressHolder = ProgressHolder()
     private var progressPolling = false
+    private lateinit var projectStore: TimelineProjectStore
+    private var timeline = TimelineDocument()
+    private var videoTrackId: String? = null
+    private var selectedClipId: String? = null
 
     private val pickVideo = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -42,14 +53,19 @@ class MainActivity : AppCompatActivity() {
             try {
                 contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
             } catch (_: Exception) { }
+            addVideoToTimeline(uri)
             preview(uri)
-            status.text = "Video loaded • Ready to export"
+            status.text = "Video loaded • Added to timeline"
             exportButton.isEnabled = true
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        projectStore = TimelineProjectStore(this)
+        timeline = projectStore.load() ?: TimelineDocument()
+        videoTrackId = timeline.tracks.firstOrNull { it.kind == TrackKind.VIDEO }?.id
+        selectedClipId = timeline.tracks.firstOrNull { it.id == videoTrackId }?.clips?.firstOrNull()?.id
         window.statusBarColor = android.graphics.Color.rgb(11, 11, 18)
         window.navigationBarColor = android.graphics.Color.rgb(11, 11, 18)
         buildInterface()
@@ -124,6 +140,32 @@ class MainActivity : AppCompatActivity() {
         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
     ).apply { bottomMargin = dp(8) }
 
+    private fun addVideoToTimeline(uri: Uri) {
+        val durationUs = try {
+            val retriever = MediaMetadataRetriever()
+            try {
+                retriever.setDataSource(this, uri)
+                (retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) * 1000L
+            } finally { retriever.release() }
+        } catch (_: Exception) { 0L }
+        if (durationUs <= 0L) { status.text = "Could not read video duration."; return }
+        var track = videoTrackId?.let { id -> timeline.tracks.firstOrNull { it.id == id } }
+        if (track == null) {
+            track = Track(name = "Video 1", kind = TrackKind.VIDEO)
+            timeline = TimelineEngine.addTrack(timeline, track)
+            videoTrackId = track.id
+        }
+        val clip = Clip(sourceUri = uri.toString(), sourceOutUs = durationUs)
+        timeline = TimelineEngine.addClip(timeline, track.id, clip)
+        selectedClipId = clip.id
+        projectStore.save(timeline)
+        status.text = "Added to timeline • " + (durationUs / 1000000L) + " seconds"
+    }
+
+    private fun selectedClip(): Clip? {
+        val track = timeline.tracks.firstOrNull { it.id == videoTrackId } ?: return null
+        return track.clips.firstOrNull { it.id == selectedClipId }
+    }
     private fun preview(uri: Uri) {
         player?.release()
         player = ExoPlayer.Builder(this).build().also { exo ->
