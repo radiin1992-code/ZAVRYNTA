@@ -41,3 +41,12 @@ assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
 assert.match(source, /keyframeEngine\.evaluate\(a\.keyframes\|\|\[\],'volume',automationTime,a\.volume\)/);
 assert.match(source, /local=Math\.max\(0,elapsed-offset\),fadeIn=/);
 console.log('Audio volume keyframe UI, persistence, history, and playback checks passed');
+
+assert.match(source, /Volume automation/);
+assert.match(source, /id="aAddKey"/);
+assert.match(source, /data-a-kf-del/);
+assert.match(source, /property:'volume'/);
+assert.match(source, /evaluate\(a\.keyframes\|\|\[\],'volume',automationTime,a\.volume\)/);
+assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
+assert.match(source, /keyframes:x\.keyframes\|\|\[\]/);
+console.log('Audio volume automation editor, playback, persistence, and history checks passed');
