@@ -154,3 +154,5 @@ Open an audio track editor and add volume points at times measured from the trac
 ### Timeline markers
 
 Use the Marker name field and **＋ Marker** to place a named cue at the current playhead. Markers appear in a dedicated MARK lane above the video tracks. Select a marker to seek the preview to its exact time; use its × control to remove it. Up to 500 markers are supported per project. Markers are saved locally, included in portable project backups, restored when a project is opened, and supported by timeline undo/redo.
+
+Markers can also be dragged horizontally to reposition them. When Snap is enabled, nearby video clip edges attract the marker within 0.18 seconds. Dragging works with pointer and touch input; moving a marker updates the saved project and is recorded in timeline undo/redo.
