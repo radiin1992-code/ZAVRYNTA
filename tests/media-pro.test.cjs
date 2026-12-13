@@ -11,3 +11,9 @@ assert.match(source, /video\/mp4/);
 assert.match(source, /video\/webm/);
 assert.match(source, /Rendering '\+elapsed\.toFixed\(1\)/);
 console.log('ZAVRYNTA media-pro checks passed');
+
+assert.match(source, /data-a-mute/);
+assert.match(source, /data-a-solo/);
+assert.match(source, /!a\.muted&&\(!state\.audio\.some\(track=>track\.solo\)\|\|a\.solo\)/);
+assert.match(source, /muted:!!x\.muted,solo:!!x\.solo/);
+console.log('Audio mute/solo persistence and playback checks passed');
