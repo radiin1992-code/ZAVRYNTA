@@ -24,3 +24,11 @@ assert.match(source, /Backup contains invalid media data/);
 assert.match(source, /Backup contains an invalid clip record/);
 assert.match(source, /restoreMedia\(media\)/);
 console.log('Portable backup validation checks passed');
+
+assert.match(source, /id="aLoop"/);
+assert.match(source, /loop:!!x\.loop/);
+assert.match(source, /a\.audio\.loop=x\.loop/);
+assert.match(source, /a\.loop\?elapsed<total/);
+assert.match(source, /a\.loop\?total-elapsed:sourceEnd-el\.currentTime/);
+assert.match(source, /el\.currentTime=a\.start\|\|0/);
+console.log('Audio loop playback, trim, fade, and persistence checks passed');
