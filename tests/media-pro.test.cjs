@@ -175,3 +175,11 @@ assert.match(source, /state\.mutedTracks\.includes\(seg\.track\)/);
 assert.match(source, /mutedTracks:state\.mutedTracks/);
 assert.match(source, /record\.mutedTracks/);
 assert.match(source, /snap\.mutedTracks/);
+
+assert.match(source, /soloTracks:\[\]/);
+assert.match(source, /data-track-solo=/);
+assert.match(source, /state\.soloTracks\.includes\(track\)/);
+assert.match(source, /state\.soloTracks\.length>0&&!state\.soloTracks\.includes\(seg\.track\)/);
+assert.match(source, /soloTracks:state\.soloTracks/);
+assert.match(source, /record\.soloTracks/);
+assert.match(source, /snap\.soloTracks/);
