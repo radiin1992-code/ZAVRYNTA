@@ -16,7 +16,7 @@
    return true;
   }catch(err){console.error('ZAVRYNTA project save failed',err);if(!silent)notify('Could not save this project. Device storage may be full or unavailable.');return false}
  }
- function scheduleAutosave(){if(state.autosaveTimer)clearTimeout(state.autosaveTimer);state.autosaveTimer=setTimeout(()=>saveProject(true),900)}
+ function scheduleAutosave(){if(state.autosaveTimer)clearTimeout(state.autosaveTimer);if(!state.items.length&&!state.overlays.length&&!state.audio.length)return;state.autosaveTimer=setTimeout(()=>saveProject(true),900)}
  async function loadProject(id){
   try{
    const records=await getProjects(),record=records.find(x=>x.id===id);if(!record)return notify('Saved project not found.');
