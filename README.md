@@ -134,3 +134,8 @@ Each audio track now has independent **Mute** and **Solo** toggles in the track 
 ### Portable backup import safety
 
 Portable project imports validate the backup format and media payloads before writing to local storage. Imports are limited to 300 visual clips, 100 audio tracks, 1,000 title overlays, 250 MB per media file, and 280 MB total decoded media. Invalid Base64 payloads and malformed clip/audio records are rejected with an error instead of being silently accepted.
+
+
+### Looping audio tracks
+
+Audio tracks can be set to **Loop this track through the project** from the audio editor. Loop playback continues until the project timeline ends, respects the track's source in/out points (including trimmed loops), applies fade-in only at the beginning, and applies fade-out at the end of the project. The loop flag is saved in local projects and portable backups, and participates in timeline undo/redo.
