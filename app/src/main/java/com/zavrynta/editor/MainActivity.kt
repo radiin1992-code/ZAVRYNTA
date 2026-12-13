@@ -73,6 +73,11 @@ class MainActivity : AppCompatActivity() {
         window.statusBarColor = android.graphics.Color.rgb(11, 11, 18)
         window.navigationBarColor = android.graphics.Color.rgb(11, 11, 18)
         buildInterface()
+        selectedClip()?.let { clip ->
+            selectedVideo = Uri.parse(clip.sourceUri)
+            preview(selectedVideo!!)
+            refreshTimeline()
+        }
     }
 
     private fun buildInterface() {
@@ -224,9 +229,18 @@ class MainActivity : AppCompatActivity() {
     }
     private fun preview(uri: Uri) {
         player?.release()
+        val clip = selectedClip()
+        val item = MediaItem.Builder().setUri(uri).apply {
+            if (clip != null) setClippingConfiguration(
+                MediaItem.ClippingConfiguration.Builder()
+                    .setStartPositionMs(clip.sourceInUs / 1000L)
+                    .setEndPositionMs(clip.sourceOutUs / 1000L)
+                    .build()
+            )
+        }.build()
         player = ExoPlayer.Builder(this).build().also { exo ->
             playerView.player = exo
-            exo.setMediaItem(MediaItem.fromUri(uri))
+            exo.setMediaItem(item)
             exo.prepare()
             exo.playWhenReady = false
         }
@@ -234,10 +248,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun exportVideo() {
         val source = selectedVideo ?: return
+        val clip = selectedClip() ?: return
         exportButton.isEnabled = false
         status.text = "Preparing MP4 export…"
         val output = File(cacheDir, "zavrynta-export-" + System.currentTimeMillis() + ".mp4")
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(source)).build()
+        val clippedItem = MediaItem.Builder().setUri(source)
+            .setClippingConfiguration(
+                MediaItem.ClippingConfiguration.Builder()
+                    .setStartPositionMs(clip.sourceInUs / 1000L)
+                    .setEndPositionMs(clip.sourceOutUs / 1000L)
+                    .build()
+            ).build()
+        val edited = EditedMediaItem.Builder(clippedItem).build()
         transformer = Transformer.Builder(this)
             .addListener(object : Transformer.Listener {
                 override fun onCompleted(composition: androidx.media3.transformer.Composition, exportResult: ExportResult) {
