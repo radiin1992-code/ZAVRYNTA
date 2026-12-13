@@ -14,7 +14,7 @@ class TimelineEngineTest {
     @Test fun splitCreatesTwoAdjacentSegments() {
         val result = TimelineEngine.splitClip(document(), "v1", "a", 4_000_000)
         val clips = result.tracks.single().clips.sortedBy { it.timelineStartUs }
-        assertEquals(2, clips.size + 0) // second original remains; first becomes two segments
+        assertEquals(3, clips.size) // split pair plus the untouched second clip
         val left = clips.first { it.timelineStartUs == 0L }
         val right = clips.first { it.timelineStartUs == 4_000_000L }
         assertEquals(4_000_000L, left.durationUs)
