@@ -100,3 +100,7 @@ Undo and Redo controls maintain up to 60 timeline history states for edits refle
 Audio files are decoded locally with the browser Web Audio API to calculate a compact peak envelope, which is drawn directly inside the audio timeline clip. The waveform is generated on import; if decoding is unavailable or the browser rejects the format, the audio clip remains usable without the waveform.
 
 Ripple Delete removes the selected visual clip and shifts later clips, title overlays, and audio clips earlier by the removed timeline duration. Clip settings also include an optional Ripple Following control: when enabled, changing a clip's duration shifts later material across visual, title, and audio lanes by the duration difference. This is a basic timeline ripple operation; overlapping clip edge cases and advanced multi-selection ripple behavior still need additional refinement.
+
+## Configurable clip transitions
+
+The timeline transition selector now controls actual compositing for adjacent overlapping clips on the same visual track. Crossfade blends outgoing and incoming clips; Wipe reveals the incoming clip from left to right; Zoom scales the incoming clip into place; Cut switches without a transition. Transition duration is configurable from 0.1 to 3 seconds and is saved with the local project. These transitions require the clips to overlap on the same visual lane; they do not automatically create overlap or move clips, and transitions between separate tracks are not inferred.
