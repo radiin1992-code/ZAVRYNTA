@@ -1,0 +1,225 @@
+package com.zavrynta.editor
+
+import android.content.ContentValues
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.provider.MediaStore
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.ExportException
+import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.ProgressHolder
+import androidx.media3.transformer.Transformer
+import androidx.media3.ui.PlayerView
+import java.io.File
+import java.io.FileInputStream
+
+@UnstableApi
+class MainActivity : AppCompatActivity() {
+    private var selectedVideo: Uri? = null
+    private var player: ExoPlayer? = null
+    private var transformer: Transformer? = null
+    private lateinit var playerView: PlayerView
+    private lateinit var status: TextView
+    private lateinit var exportButton: Button
+    private val progressHolder = ProgressHolder()
+    private var progressPolling = false
+
+    private val pickVideo = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            selectedVideo = uri
+            try {
+                contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } catch (_: Exception) { }
+            preview(uri)
+            status.text = "Video loaded • Ready to export"
+            exportButton.isEnabled = true
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = android.graphics.Color.rgb(11, 11, 18)
+        window.navigationBarColor = android.graphics.Color.rgb(11, 11, 18)
+        buildInterface()
+    }
+
+    private fun buildInterface() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(24), dp(20), dp(18))
+            setBackgroundColor(android.graphics.Color.rgb(11, 11, 18))
+        }
+        val brand = TextView(this).apply {
+            text = "ZAVRYNTA"
+            textSize = 25f
+            letterSpacing = .18f
+            setTextColor(android.graphics.Color.WHITE)
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val subtitle = TextView(this).apply {
+            text = "CREATIVE VIDEO STUDIO  •  EARLY ACCESS"
+            textSize = 10f
+            letterSpacing = .12f
+            setTextColor(0xFF9B7BFF.toInt())
+            setPadding(0, dp(5), 0, dp(18))
+        }
+        playerView = PlayerView(this).apply {
+            useController = true
+            setBackgroundColor(android.graphics.Color.BLACK)
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(230))
+        }
+        status = TextView(this).apply {
+            text = "Choose a video to start editing."
+            textSize = 13f
+            setTextColor(0xFFB8B5C5.toInt())
+            setPadding(0, dp(16), 0, dp(14))
+        }
+        val importButton = makeButton("＋  Import video", true).apply {
+            setOnClickListener { pickVideo.launch(arrayOf("video/*")) }
+        }
+        exportButton = makeButton("Export MP4", false).apply {
+            isEnabled = false
+            setOnClickListener { exportVideo() }
+        }
+        val note = TextView(this).apply {
+            text = "Native foundation: video import, playback preview and MP4 export. More editing tools are being added in tested stages."
+            textSize = 11f
+            setTextColor(0xFF777486.toInt())
+            setPadding(2, dp(18), 2, 0)
+        }
+        root.addView(brand)
+        root.addView(subtitle)
+        root.addView(playerView)
+        root.addView(status)
+        root.addView(importButton, matchWrap())
+        root.addView(exportButton, matchWrap())
+        root.addView(note)
+        setContentView(root)
+    }
+
+    private fun makeButton(label: String, primary: Boolean) = Button(this).apply {
+        text = label
+        isAllCaps = false
+        textSize = 14f
+        setTextColor(android.graphics.Color.WHITE)
+        backgroundTintList = android.content.res.ColorStateList.valueOf(
+            if (primary) 0xFF7956E8.toInt() else 0xFF242331.toInt()
+        )
+        setPadding(dp(12), dp(8), dp(12), dp(8))
+    }
+
+    private fun matchWrap() = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+    ).apply { bottomMargin = dp(8) }
+
+    private fun preview(uri: Uri) {
+        player?.release()
+        player = ExoPlayer.Builder(this).build().also { exo ->
+            playerView.player = exo
+            exo.setMediaItem(MediaItem.fromUri(uri))
+            exo.prepare()
+            exo.playWhenReady = false
+        }
+    }
+
+    private fun exportVideo() {
+        val source = selectedVideo ?: return
+        exportButton.isEnabled = false
+        status.text = "Preparing MP4 export…"
+        val output = File(cacheDir, "zavrynta-export-" + System.currentTimeMillis() + ".mp4")
+        val edited = EditedMediaItem.Builder(MediaItem.fromUri(source)).build()
+        transformer = Transformer.Builder(this)
+            .addListener(object : Transformer.Listener {
+                override fun onCompleted(composition: androidx.media3.transformer.Composition, exportResult: ExportResult) {
+                    progressPolling = false
+                    publishExport(output)
+                }
+                override fun onError(
+                    composition: androidx.media3.transformer.Composition,
+                    exportResult: ExportResult,
+                    exportException: ExportException
+                ) {
+                    progressPolling = false
+                    exportButton.isEnabled = true
+                    status.text = "Export failed: " + exportException.errorCodeName
+                }
+            }).build()
+        try {
+            transformer?.start(edited, output.absolutePath)
+            pollProgress()
+        } catch (error: Exception) {
+            exportButton.isEnabled = true
+            status.text = "Could not start export: " + (error.message ?: "unknown error")
+        }
+    }
+
+    private fun pollProgress() {
+        if (progressPolling) return
+        progressPolling = true
+        val handler = Handler(mainLooper)
+        val tick = object : Runnable {
+            override fun run() {
+                if (!progressPolling) return
+                val result = transformer?.getProgress(progressHolder) ?: Transformer.PROGRESS_STATE_NOT_STARTED
+                if (result == Transformer.PROGRESS_STATE_AVAILABLE) {
+                    status.text = "Rendering… " + progressHolder.progress + "%"
+                }
+                handler.postDelayed(this, 350)
+            }
+        }
+        handler.post(tick)
+    }
+
+    private fun publishExport(file: File) {
+        try {
+            val values = ContentValues().apply {
+                put(MediaStore.Video.Media.DISPLAY_NAME, "ZAVRYNTA_" + System.currentTimeMillis() + ".mp4")
+                put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/ZAVRYNTA")
+                put(MediaStore.Video.Media.IS_PENDING, 1)
+            }
+            val uri = contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
+                ?: throw IllegalStateException("Could not create output file")
+            contentResolver.openOutputStream(uri)?.use { out ->
+                FileInputStream(file).use { it.copyTo(out) }
+            } ?: throw IllegalStateException("Could not write output file")
+            values.clear()
+            values.put(MediaStore.Video.Media.IS_PENDING, 0)
+            contentResolver.update(uri, values, null, null)
+            file.delete()
+            status.text = "Export complete • Saved to Movies/ZAVRYNTA"
+            Toast.makeText(this, "Video saved to Movies/ZAVRYNTA", Toast.LENGTH_LONG).show()
+        } catch (error: Exception) {
+            status.text = "Export finished, but saving failed: " + error.message
+        } finally {
+            exportButton.isEnabled = true
+        }
+    }
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    override fun onStop() {
+        super.onStop()
+        player?.pause()
+    }
+
+    override fun onDestroy() {
+        progressPolling = false
+        player?.release()
+        player = null
+        transformer?.cancel()
+        super.onDestroy()
+    }
+}
