@@ -49,3 +49,9 @@ Serve the repository over HTTPS or localhost, then open `studio.html`. Opening f
 ## Technology
 
 Vanilla HTML, CSS and JavaScript. No build step and no secret keys in the frontend.
+
+## Project saving and keyframe animation
+
+The Media Studio timeline now supports browser-local project persistence through IndexedDB. Use **Save project** to create a named local project, **Open project** to restore a saved project, and **New project** to start a separate workspace. Imported media blobs, clip settings, audio settings, text overlays, transition choice and clip keyframes are stored locally. A debounced autosave updates the active project while editing. Browser storage is device- and browser-specific; export a browser backup where available and keep original media files.
+
+The first clip animation controls support keyframed Position X/Y, Scale, Rotation and Opacity, with Linear, Ease In, Ease Out, Ease In Out, Smooth and Hold interpolation. Keyframes are evaluated in the clip's local playback time and applied to preview and rendered output. This is a foundational transform animator, not yet a full visual graph editor or 3D animation system.
