@@ -1,7 +1,50 @@
 /* ZAVRYNTA PRO timeline layer — local, browser-native multi-clip editor. */
 (()=> {
- const $=s=>document.querySelector(s), state={items:[],selected:null,overlays:[],audio:[],transition:'fade',duration:0,rendering:false,urls:[],ctx:null};
+ const $=s=>document.querySelector(s), state={items:[],selected:null,overlays:[],audio:[],transition:'fade',duration:0,rendering:false,urls:[],ctx:null,projectId:'zavrynta-autosave',autosaveTimer:null};
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const DB_NAME='zavrynta-projects-v1',DB_STORE='projects';
+ function openProjectDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+ async function putProject(record){const db=await openProjectDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(record);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)}})}
+ async function getProjects(){const db=await openProjectDB();return new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result||[])};req.onerror=()=>{db.close();reject(req.error)}})}
+ async function saveProject(silent=false){
+  try{
+   const name=($('#proProjectName')?.value||'Untitled project').trim().slice(0,70)||'Untitled project';
+   const clips=state.items.map(x=>({id:x.id,name:x.name,kind:x.kind,blob:x.file||null,duration:x.duration,trimStart:x.trimStart,trimEnd:x.trimEnd,speed:x.speed,volume:x.volume,brightness:x.brightness,contrast:x.contrast,saturation:x.saturation,rotation:x.rotation,fit:x.fit,width:x.width,height:x.height}));
+   const audio=state.audio.map(x=>({id:x.id,name:x.name,blob:x.file||null,volume:x.volume,start:x.start,end:x.end}));
+   await putProject({id:state.projectId,name,updatedAt:Date.now(),version:1,clips,audio,overlays:state.overlays,transition:state.transition,selected:state.selected});
+   if(!silent)notify('Project saved on this device.');
+   return true;
+  }catch(err){console.error('ZAVRYNTA project save failed',err);if(!silent)notify('Could not save this project. Device storage may be full or unavailable.');return false}
+ }
+ function scheduleAutosave(){if(state.autosaveTimer)clearTimeout(state.autosaveTimer);state.autosaveTimer=setTimeout(()=>saveProject(true),900)}
+ async function loadProject(id){
+  try{
+   const records=await getProjects(),record=records.find(x=>x.id===id);if(!record)return notify('Saved project not found.');
+   state.urls.forEach(u=>URL.revokeObjectURL(u));state.urls=[];state.items=[];state.audio=[];state.overlays=record.overlays||[];state.transition=record.transition||'fade';state.selected=null;state.projectId=record.id;
+   $('#proProjectName').value=record.name||'Untitled project';$('#proTransition').value=state.transition;
+   for(const meta of (record.clips||[])){
+    if(!meta.blob)continue;
+    const file=new File([meta.blob],meta.name||'restored-media',{type:meta.blob.type|| (meta.kind==='image'?'image/png':'video/mp4')});
+    importClip(file,meta);
+   }
+   for(const meta of (record.audio||[])){
+    if(!meta.blob)continue;
+    const file=new File([meta.blob],meta.name||'restored-audio',{type:meta.blob.type||'audio/mpeg'});
+    importAudio(file,meta);
+   }
+   state.selected=record.selected||state.items[0]?.id||null;
+   renderTracks();notify('Project opened. Media is restored from local device storage.');
+  }catch(err){console.error('ZAVRYNTA project load failed',err);notify('Could not open this project in this browser.')}
+ }
+ async function openSavedProject(){
+  try{const records=await getProjects();if(!records.length)return notify('No saved projects on this device yet.');
+   const choices=records.sort((a,b)=>b.updatedAt-a.updatedAt).map((x,i)=>(i+1)+'. '+x.name+' — '+new Date(x.updatedAt).toLocaleString()).join('\\n');
+   const answer=prompt('Enter the project number to open:\\n\\n'+choices);if(answer===null)return;
+   const index=Number(answer)-1;if(!Number.isInteger(index)||index<0||index>=records.length)return notify('That project number is not valid.');
+   await loadProject(records[index].id);
+  }catch(err){console.error(err);notify('Local project storage is unavailable in this browser.')}
+ }
+
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const notify=s=>window.zavryntaToast?window.zavryntaToast(s):alert(s);
  const oldMount=window.ZAVRYNTA_MEDIA&&window.ZAVRYNTA_MEDIA.mount;
@@ -13,27 +56,27 @@
   addStyles();
   const work=$('.media-workspace');if(!work)return;
   const section=document.createElement('section');section.id='proTimeline';section.className='pro-timeline';
-  section.innerHTML='<div class="pro-head"><div><div class="eyebrow">MULTI-TRACK WORKSPACE</div><h3>Timeline <span>Editor</span></h3><p>Build a sequence from multiple clips, images, titles and audio.</p></div><div class="pro-actions"><button class="secondary-button" id="proAddMedia">＋ Add clips</button><button class="secondary-button" id="proAddAudio">♫ Add audio</button><button class="primary-button" id="proExport">Render project ↓</button></div></div><input id="proMediaInput" type="file" accept="video/*,image/*" multiple hidden><input id="proAudioInput" type="file" accept="audio/*" multiple hidden><div class="pro-toolbar"><button id="proAddTitle">＋ Text layer</button><label>Transition <select id="proTransition"><option value="fade">Crossfade</option><option value="wipe">Wipe</option><option value="zoom">Zoom</option><option value="cut">Cut</option></select></label><label>Canvas <select id="proRatio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Story</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Portrait</option><option value="original">Original</option></select></label><label>Resolution <select id="proResolution"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label><span id="proDuration">0.0 sec</span><button id="proClear">Clear timeline</button></div><div class="pro-tracklist"><div class="pro-track"><div class="pro-track-label"><b>VIDEO / IMAGE</b><small>Drag cards to reorder</small></div><div class="pro-track-items" id="proClips"><div class="pro-empty">Add multiple video clips or images to build your sequence.</div></div></div><div class="pro-track"><div class="pro-track-label"><b>TEXT / GRAPHICS</b><small>Timed overlays</small></div><div class="pro-track-items" id="proOverlays"><div class="pro-empty">Add title layers to place text over your video.</div></div></div><div class="pro-track"><div class="pro-track-label"><b>AUDIO</b><small>Music and sound</small></div><div class="pro-track-items" id="proAudio"><div class="pro-empty">Add music or sound effects.</div></div></div></div><div class="pro-preview-controls"><button id="proPreview">▶ Preview sequence</button><span id="proStatus">Project ready</span><div class="pro-progress"><span id="proProgress"></span></div></div><div class="pro-overlay-editor" id="proOverlayEditor" hidden></div><div class="pro-disclaimer">Exports are rendered in real time by your browser. WebM is the usual output format; MP4 depends on browser encoder support. Keep this page open while rendering.</div>';
+  section.innerHTML='<div class="pro-head"><div><div class="eyebrow">MULTI-TRACK WORKSPACE</div><h3>Timeline <span>Editor</span></h3><p>Build a sequence from multiple clips, images, titles and audio.</p></div><div class="pro-actions"><button class="secondary-button" id="proAddMedia">＋ Add clips</button><button class="secondary-button" id="proAddAudio">♫ Add audio</button><button class="secondary-button" id="proSaveProject">Save project</button><button class="secondary-button" id="proOpenProject">Open project</button><button class="primary-button" id="proExport">Render project ↓</button></div></div><input id="proMediaInput" type="file" accept="video/*,image/*" multiple hidden><input id="proAudioInput" type="file" accept="audio/*" multiple hidden><div class="pro-toolbar"><label>Project <input id="proProjectName" type="text" maxlength="70" value="Untitled project" aria-label="Project name"></label><button id="proAddTitle">＋ Text layer</button><label>Transition <select id="proTransition"><option value="fade">Crossfade</option><option value="wipe">Wipe</option><option value="zoom">Zoom</option><option value="cut">Cut</option></select></label><label>Canvas <select id="proRatio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Story</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Portrait</option><option value="original">Original</option></select></label><label>Resolution <select id="proResolution"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label><span id="proDuration">0.0 sec</span><button id="proClear">Clear timeline</button></div><div class="pro-tracklist"><div class="pro-track"><div class="pro-track-label"><b>VIDEO / IMAGE</b><small>Drag cards to reorder</small></div><div class="pro-track-items" id="proClips"><div class="pro-empty">Add multiple video clips or images to build your sequence.</div></div></div><div class="pro-track"><div class="pro-track-label"><b>TEXT / GRAPHICS</b><small>Timed overlays</small></div><div class="pro-track-items" id="proOverlays"><div class="pro-empty">Add title layers to place text over your video.</div></div></div><div class="pro-track"><div class="pro-track-label"><b>AUDIO</b><small>Music and sound</small></div><div class="pro-track-items" id="proAudio"><div class="pro-empty">Add music or sound effects.</div></div></div></div><div class="pro-preview-controls"><button id="proPreview">▶ Preview sequence</button><span id="proStatus">Project ready</span><div class="pro-progress"><span id="proProgress"></span></div></div><div class="pro-overlay-editor" id="proOverlayEditor" hidden></div><div class="pro-disclaimer">Exports are rendered in real time by your browser. WebM is the usual output format; MP4 depends on browser encoder support. Keep this page open while rendering.</div>';
   work.insertAdjacentElement('afterend',section);
-  $('#proAddMedia').onclick=()=>$('#proMediaInput').click();$('#proAddAudio').onclick=()=>$('#proAudioInput').click();$('#proMediaInput').onchange=e=>{[...e.target.files].forEach(importClip);e.target.value=''};$('#proAudioInput').onchange=e=>{[...e.target.files].forEach(importAudio);e.target.value=''};
+  $('#proAddMedia').onclick=()=>$('#proMediaInput').click();$('#proAddAudio').onclick=()=>$('#proAudioInput').click();$('#proSaveProject').onclick=()=>saveProject(false);$('#proOpenProject').onclick=openSavedProject;$('#proMediaInput').onchange=e=>{[...e.target.files].forEach(importClip);e.target.value=''};$('#proAudioInput').onchange=e=>{[...e.target.files].forEach(importAudio);e.target.value=''};
   $('#proAddTitle').onclick=()=>editOverlay();$('#proTransition').onchange=e=>state.transition=e.target.value;$('#proClear').onclick=()=>{if(!confirm('Clear all timeline tracks?'))return;state.items=[];state.overlays=[];state.audio=[];renderTracks()};$('#proPreview').onclick=preview;$('#proExport').onclick=renderExport;
   renderTracks();
  }
- function importClip(file){
+ function importClip(file,restored=null){
   const kind=file.type.startsWith('image/')?'image':'video';if(!['image','video'].includes(kind))return;
-  const url=URL.createObjectURL(file);state.urls.push(url);const item={id:uid(),file,url,name:file.name,kind,duration:kind==='image'?4:0,trimStart:0,trimEnd:0,speed:1,volume:100,brightness:100,contrast:100,saturation:100,rotation:0,fit:'contain'};
+  const url=URL.createObjectURL(file);state.urls.push(url);const item={id:restored?.id||uid(),file,url,name:file.name,kind,duration:kind==='image'?4:0,trimStart:0,trimEnd:0,speed:1,volume:100,brightness:100,contrast:100,saturation:100,rotation:0,fit:'contain',...(restored||{}),file,url,name:file.name,kind};
   if(kind==='image'){const im=new Image();im.onload=()=>{item.duration=4;item.width=im.naturalWidth;item.height=im.naturalHeight;renderTracks()};im.src=url;item.image=im}
   else {const v=document.createElement('video');v.preload='metadata';v.src=url;v.muted=true;v.onloadedmetadata=()=>{item.duration=v.duration;item.trimEnd=v.duration;item.width=v.videoWidth;item.height=v.videoHeight;item.video=v;renderTracks()};item.video=v}
   state.items.push(item);state.selected=item.id;renderTracks();
  }
- function importAudio(file){if(!file.type.startsWith('audio/'))return;const url=URL.createObjectURL(file);state.urls.push(url);const a=new Audio();a.src=url;a.preload='metadata';const item={id:uid(),file,url,name:file.name,audio:a,volume:75,start:0,end:0};a.onloadedmetadata=()=>{item.end=a.duration;renderTracks()};state.audio.push(item);renderTracks()}
+ function importAudio(file,restored=null){if(!file.type.startsWith('audio/'))return;const url=URL.createObjectURL(file);state.urls.push(url);const a=new Audio();a.src=url;a.preload='metadata';const item={id:restored?.id||uid(),file,url,name:file.name,audio:a,volume:75,start:0,end:0,...(restored||{}),file,url,name:file.name,audio:a};a.onloadedmetadata=()=>{item.end=a.duration;renderTracks()};state.audio.push(item);renderTracks()}
  function totalDuration(){return state.items.reduce((n,x)=>n+Math.max(.1,(x.kind==='video'?Math.max(.1,x.trimEnd-x.trimStart):x.duration)/x.speed),0)}
  function renderTracks(){
   const clips=$('#proClips'),over=$('#proOverlays'),aud=$('#proAudio');if(!clips)return;
   clips.innerHTML=state.items.length?state.items.map((x,i)=>'<div class="pro-clip '+(state.selected===x.id?'selected':'')+'" draggable="true" data-id="'+x.id+'"><div class="pro-thumb">'+(x.kind==='image'?'▧':'▶')+'</div><div class="pro-clip-info"><b>'+esc(x.name)+'</b><small>'+(x.kind==='video'?'Video':'Image')+' · '+(x.kind==='video'?Math.max(0,x.trimEnd-x.trimStart).toFixed(1):x.duration.toFixed(1))+'s</small></div><button data-edit="'+x.id+'" title="Edit clip">⚙</button><button data-del="'+x.id+'" title="Remove">×</button></div>').join(''):'<div class="pro-empty">Add multiple video clips or images to build your sequence.</div>';
   over.innerHTML=state.overlays.length?state.overlays.map(x=>'<div class="pro-clip pro-layer"><div class="pro-thumb">T</div><div class="pro-clip-info"><b>'+esc(x.text||'Text layer')+'</b><small>'+x.start.toFixed(1)+'s → '+x.end.toFixed(1)+'s</small></div><button data-overlay="'+x.id+'">Edit</button><button data-odel="'+x.id+'">×</button></div>').join(''):'<div class="pro-empty">Add title layers to place text over your video.</div>';
   aud.innerHTML=state.audio.length?state.audio.map(x=>'<div class="pro-clip pro-audio-clip"><div class="pro-thumb">♫</div><div class="pro-clip-info"><b>'+esc(x.name)+'</b><small>'+x.volume+'% volume · '+(x.end||0).toFixed(1)+'s</small></div><button data-audio="'+x.id+'">Edit</button><button data-adel="'+x.id+'">×</button></div>').join(''):'<div class="pro-empty">Add music or sound effects.</div>';
-  const duration=totalDuration();$('#proDuration').textContent=duration.toFixed(1)+' sec total';
+  const duration=totalDuration();$('#proDuration').textContent=duration.toFixed(1)+' sec total';scheduleAutosave();
   clips.querySelectorAll('[data-id]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button'))return;state.selected=el.dataset.id;renderTracks()};el.ondragstart=e=>{e.dataTransfer.setData('text/plain',el.dataset.id)};el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();const from=state.items.findIndex(x=>x.id===e.dataTransfer.getData('text/plain')),to=state.items.findIndex(x=>x.id===el.dataset.id);if(from<0||to<0)return;const [v]=state.items.splice(from,1);state.items.splice(to,0,v);renderTracks()}});
   clips.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.items=state.items.filter(x=>x.id!==b.dataset.del);renderTracks()});
   clips.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editClip(b.dataset.edit));
