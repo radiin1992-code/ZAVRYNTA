@@ -159,3 +159,11 @@ assert.match(source, /\$\('#proSplitClip'\)\?\.click\(\)/);
 assert.match(source, /Playback speed \(0\.1×–4×\)/);
 assert.match(source, /id="cSpeed" type="number" min="\.1" max="4" step="\.05"/);
 assert.match(source, /x\.speed=Math\.max\(\.1,Math\.min\(4,\+\$\('#cSpeed'\)\.value\|\|1\)\)/);
+
+assert.match(source, /hiddenTracks:\[\]/);
+assert.match(source, /data-track-toggle=/);
+assert.match(source, /state\.hiddenTracks\.includes\(track\)/);
+assert.match(source, /!state\.hiddenTracks\.includes\(seg\.track\)/);
+assert.match(source, /hiddenTracks:state\.hiddenTracks/);
+assert.match(source, /record\.hiddenTracks/);
+assert.match(source, /snap\.hiddenTracks/);
