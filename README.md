@@ -183,3 +183,8 @@ Double-click or double-tap a marker label to rename it. Labels are trimmed to 50
 ### Duplicate timeline clips
 
 The clip editor includes a Duplicate clip action. It creates a new clip with a unique ID, retains its media reference and editing settings (including keyframes, masks, grading, LUT, and effects), and places it immediately after the source clip on the same track. The project visual-clip limit is enforced.
+
+
+### Video clip audio fades
+
+Video clips expose independent audio Fade In and Fade Out controls (0–10 seconds). The envelope is applied during sequence playback and browser-based recording, scaled by the clip's audio volume. Values are saved in project data and portable backups, and included in timeline undo/redo history.
