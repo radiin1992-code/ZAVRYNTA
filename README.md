@@ -213,3 +213,7 @@ Visual clip settings include an optional Chroma Key processor with a selectable 
 ## Subtitle interchange (SRT)
 
 Use **Import SRT** in the timeline toolbar to convert standard SubRip cues into editable title layers. The importer accepts comma or dot millisecond separators, multiline cue text, validates time ranges and enforces the 1,000 title-layer limit. Imported subtitles use a readable bottom-aligned style and remain editable like other text layers. **Export SRT** converts the project's timed text layers into a UTF-8 SRT file. This is subtitle-file interchange, not automatic speech recognition or auto-caption generation.
+
+
+### Subtitle timeline lane
+Imported SRT cues appear in a dedicated SUB lane beneath the audio lanes. Select a cue to open its existing text-layer editor, or drag it horizontally to retime the cue while preserving its duration. Dragging uses the timeline snap setting and updates the saved project; this is manual subtitle timing/editing, not automatic speech recognition.
