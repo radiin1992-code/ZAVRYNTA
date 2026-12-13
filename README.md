@@ -73,3 +73,9 @@ Mask edge feathering is available per clip (0–80 px). It uses an offscreen alp
 ## Audio fades
 
 Audio tracks now have editable fade-in and fade-out durations (0–10 seconds). Preview and recording playback apply a per-frame volume envelope and stop playback at the selected source end time. The current audio track model remains a single sequential audio item list rather than a full multi-bus mixer.
+
+## Effects engine
+
+Clip-level effect controls now include Gaussian-style Canvas blur, grayscale, sepia, hue rotation, invert, glow and vignette, alongside brightness, contrast and saturation. The filter stack and overlays are rendered in the same clip drawing path used by preview and browser recording/export. Blur and color filters use the browser Canvas 2D filter implementation; glow and vignette are lightweight radial-gradient overlays.
+
+All seven new effect parameters can also be animated from the visual keyframe graph. Effects are local, non-destructive clip properties and are included in project serialization. Advanced GPU effects such as true convolution sharpening, optical motion blur, chromatic aberration and temporal denoising are not part of this engine yet.
