@@ -57,3 +57,10 @@
 .zv-track-block:active{cursor:grabbing}
 .zv-track-block.active{outline:2px solid #f1d48a;outline-offset:1px}
 @media(max-width:600px){.zv-timeline-toolbar{gap:8px;padding:8px}.zv-timeline-toolbar>label{min-width:90px}.zv-timeline-map{padding:7px}.zv-track-lane{grid-template-columns:24px minmax(0,1fr);gap:5px}.zv-track-block{font-size:8px;padding:2px}}
+
+.zv-timeline-map{width:max(50%,calc(var(--zv-zoom,1)*100%))}
+.zv-audio-block{border-color:#6ebcaa;background:linear-gradient(110deg,#246d60,#32917d)}
+.zv-history-controls{display:flex;gap:6px;align-items:center}
+.zv-history-controls button{border:1px solid var(--line);border-radius:7px;background:#282331;color:var(--text);padding:7px 10px;font-size:10px;font-weight:700}
+.zv-history-controls button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:600px){.zv-history-controls{width:100%}.zv-history-controls button{flex:1}}
