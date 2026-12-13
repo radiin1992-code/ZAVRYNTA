@@ -124,3 +124,8 @@ Text overlays support selectable font families (Arial, Georgia, Impact, Verdana,
 The render panel offers resolution, frame-rate, bitrate, and container selection (Auto, WebM, or MP4 when the browser exposes a compatible MediaRecorder MIME type). Auto prefers supported WebM codecs before MP4. Explicit format choices are checked before recording; unsupported formats are rejected with a message. Actual codecs, frame pacing, and output quality depend on the device and browser implementation.
 
 During rendering, progress reports elapsed/total time, percentage, and an approximate remaining-time estimate. Cancel render stops the recording loop, pauses active timeline media, stops the capture stream, and restores the editor controls. Rendering is real-time browser capture, so the page must remain open and long/high-resolution projects may be demanding on mobile devices.
+
+
+### Audio track controls
+
+Each audio track now has independent **Mute** and **Solo** toggles in the track list. Muted tracks remain in the project but are silent; when one or more tracks are soloed, only soloed and unmuted tracks are audible. These settings are saved with local projects and portable `.zavrynta.json` backups, and can be changed while preview playback is running.
