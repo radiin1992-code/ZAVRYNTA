@@ -129,3 +129,8 @@ During rendering, progress reports elapsed/total time, percentage, and an approx
 ### Audio track controls
 
 Each audio track now has independent **Mute** and **Solo** toggles in the track list. Muted tracks remain in the project but are silent; when one or more tracks are soloed, only soloed and unmuted tracks are audible. These settings are saved with local projects and portable `.zavrynta.json` backups, and can be changed while preview playback is running.
+
+
+### Portable backup import safety
+
+Portable project imports validate the backup format and media payloads before writing to local storage. Imports are limited to 300 visual clips, 100 audio tracks, 1,000 title overlays, 250 MB per media file, and 280 MB total decoded media. Invalid Base64 payloads and malformed clip/audio records are rejected with an error instead of being silently accepted.
