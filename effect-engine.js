@@ -71,15 +71,28 @@
   }
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
+ function applyChromaKey(ctx,source,dx,dy,dw,dh,settings){
+  if(!settings||settings.enabled!==true)return false;
+  const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
+  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d');if(!c)return false;c.drawImage(source,0,0,w,h);
+  let image;try{image=c.getImageData(0,0,w,h)}catch(e){return false}
+  const hex=String(settings.color||'#00ff00').replace('#','');if(!/^[0-9a-f]{6}$/i.test(hex))return false;
+  const key=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)];
+  const tolerance=clamp(number(settings,'tolerance',55),0,255),softness=clamp(number(settings,'softness',25),0,100)*2.55,threshold=tolerance*1.732;
+  const data=image.data;
+  for(let i=0;i<data.length;i+=4){const dr=data[i]-key[0],dg=data[i+1]-key[1],db=data[i+2]-key[2],distance=Math.sqrt(dr*dr+dg*dg+db*db);let keep=softness>0?clamp((distance-threshold)/softness,0,1):(distance>threshold?1:0);data[i+3]=Math.round(data[i+3]*keep)}
+  c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
+ }
  function applyColorPipeline(ctx,source,dx,dy,dw,dh,settings){
   if(!settings)return false;
-  const hasLut=!!settings.lut,hasHsl=!!settings.hsl&&Object.values(settings.hsl).some(v=>v&&(v.hue||v.saturation||v.luminance)),hasCurves=!!settings.curves&&Object.values(settings.curves).some(v=>v&&((v.black??0)!==0||(v.mid??50)!==50||(v.white??100)!==100||(v.blackOut??0)!==0||(v.midOut??50)!==50||(v.whiteOut??100)!==100)),hasWheels=!!settings.wheels&&['shadows','midtones','highlights'].some(k=>(settings.wheels[k]?.amount||0)!==0);
-  if(!hasLut&&!hasHsl&&!hasCurves&&!hasWheels)return false;
+  const hasChroma=!!settings.chromaKey?.enabled,hasLut=!!settings.lut,hasHsl=!!settings.hsl&&Object.values(settings.hsl).some(v=>v&&(v.hue||v.saturation||v.luminance)),hasCurves=!!settings.curves&&Object.values(settings.curves).some(v=>v&&((v.black??0)!==0||(v.mid??50)!==50||(v.white??100)!==100||(v.blackOut??0)!==0||(v.midOut??50)!==50||(v.whiteOut??100)!==100)),hasWheels=!!settings.wheels&&['shadows','midtones','highlights'].some(k=>(settings.wheels[k]?.amount||0)!==0);
+  if(!hasLut&&!hasHsl&&!hasCurves&&!hasWheels&&!hasChroma)return false;
   const w=Math.max(1,Math.min(960,Math.round(Math.abs(dw)))),h=Math.max(1,Math.min(960,Math.round(Math.abs(dh))));
   const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');canvas.width=w;canvas.height=h;
   const c=canvas.getContext('2d');if(!c)return false;c.drawImage(source,0,0,w,h);
   const run=(fn,arg)=>{if(!arg)return;const next=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');next.width=w;next.height=h;const nc=next.getContext('2d');if(fn(nc,canvas,0,0,w,h,arg)){c.clearRect(0,0,w,h);c.drawImage(next,0,0,w,h)}};
-  if(hasHsl)run(applyHsl,settings.hsl);if(hasCurves)run(applyCurves,settings.curves);if(hasLut)run(applyLut,settings.lut);if(hasWheels)run(applyWheels,settings.wheels);
+  if(hasHsl)run(applyHsl,settings.hsl);if(hasCurves)run(applyCurves,settings.curves);if(hasLut)run(applyLut,settings.lut);if(hasWheels)run(applyWheels,settings.wheels);if(hasChroma)run(applyChromaKey,settings.chromaKey);
   ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
  function overlay(ctx,item,w,h,get=(k,d)=>number(item,k,d)){
@@ -91,5 +104,5 @@
   if(glow){const g=ctx.createRadialGradient(0,0,Math.min(w,h)*.08,0,0,Math.max(w,h)*.72);g.addColorStop(0,'rgba(255,255,255,'+(glow/260)+')');g.addColorStop(.55,'rgba(255,255,255,'+(glow/900)+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
   if(vignette){const r=Math.max(w,h)*.72,g=ctx.createRadialGradient(0,0,Math.min(w,h)*.18,0,0,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.65,'rgba(0,0,0,'+(vignette/900)+')');g.addColorStop(1,'rgba(0,0,0,'+(vignette/115)+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h);ctx.restore()}
  }
- window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl,applyCurves,applyWheels,applyColorPipeline};
+ window.ZAVRYNTA_EFFECTS={filter,overlay,parseCube,applyLut,applyHsl,applyCurves,applyWheels,applyChromaKey,applyColorPipeline};
 })();
