@@ -79,3 +79,11 @@ Audio tracks now have editable fade-in and fade-out durations (0–10 seconds). 
 Clip-level effect controls now include Gaussian-style Canvas blur, grayscale, sepia, hue rotation, invert, glow and vignette, alongside brightness, contrast and saturation. The filter stack and overlays are rendered in the same clip drawing path used by preview and browser recording/export. Blur and color filters use the browser Canvas 2D filter implementation; glow and vignette are lightweight radial-gradient overlays.
 
 All seven new effect parameters can also be animated from the visual keyframe graph. Effects are local, non-destructive clip properties and are included in project serialization. Advanced GPU effects such as true convolution sharpening, optical motion blur, chromatic aberration and temporal denoising are not part of this engine yet.
+
+## Multi-track timeline
+
+The editor now supports four independently composited visual lanes (V1–V4). Each clip has a timeline start time and a lane selector, so clips can overlap instead of being forced into one sequential strip. Preview and browser recording/export composite all active clips in lane order, with higher-numbered lanes drawn above lower-numbered lanes. The timeline overview displays each clip's position and duration, and selecting a block opens its clip settings.
+
+Audio clips also have an independent timeline start, source in-point, out-point, volume, and fade controls. Multiple audio clips can overlap and are mixed by the browser's media playback while the canvas is recorded.
+
+The timeline is currently a four-lane compositing foundation: direct pointer-drag repositioning, waveform display, keyframe interpolation for audio, and a dedicated precision split/ripple-edit tool are not implemented yet. Use each clip's settings to enter exact start times and choose its lane.
