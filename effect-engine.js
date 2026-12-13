@@ -79,9 +79,14 @@
   let image;try{image=c.getImageData(0,0,w,h)}catch(e){return false}
   const hex=String(settings.color||'#00ff00').replace('#','');if(!/^[0-9a-f]{6}$/i.test(hex))return false;
   const key=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)];
-  const tolerance=clamp(number(settings,'tolerance',55),0,255),softness=clamp(number(settings,'softness',25),0,100)*2.55,threshold=tolerance*1.732;
-  const data=image.data;
-  for(let i=0;i<data.length;i+=4){const dr=data[i]-key[0],dg=data[i+1]-key[1],db=data[i+2]-key[2],distance=Math.sqrt(dr*dr+dg*dg+db*db);let keep=softness>0?clamp((distance-threshold)/softness,0,1):(distance>threshold?1:0);data[i+3]=Math.round(data[i+3]*keep)}
+  const tolerance=clamp(number(settings,'tolerance',55),0,255),shrink=clamp(number(settings,'shrink',0),0,80),softness=clamp(number(settings,'softness',25),0,100)*2.55,spill=clamp(number(settings,'spill',0),0,100)/100;
+  const threshold=tolerance*1.732+shrink*2.5,data=image.data,keyChannel=key.indexOf(Math.max(...key));
+  for(let i=0;i<data.length;i+=4){
+   const dr=data[i]-key[0],dg=data[i+1]-key[1],db=data[i+2]-key[2],distance=Math.sqrt(dr*dr+dg*dg+db*db);
+   const keep=softness>0?clamp((distance-threshold)/softness,0,1):(distance>threshold?1:0);
+   data[i+3]=Math.round(data[i+3]*keep);
+   if(spill&&keep<1){const other=(data[i+(keyChannel===0?1:0)]+data[i+(keyChannel===2?1:2)])/2,excess=Math.max(0,data[i+keyChannel]-other),remove=excess*spill*(1-keep);data[i+keyChannel]=Math.round(Math.max(0,data[i+keyChannel]-remove));for(let ch=0;ch<3;ch++)if(ch!==keyChannel)data[i+ch]=Math.round(clamp(data[i+ch]+remove*.18,0,255))}
+  }
   c.putImageData(image,0,0);ctx.drawImage(canvas,dx,dy,dw,dh);return true;
  }
  function applyColorPipeline(ctx,source,dx,dy,dw,dh,settings){
