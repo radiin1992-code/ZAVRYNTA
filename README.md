@@ -248,3 +248,6 @@ Select a video clip and choose Detect scenes. The editor samples low-resolution 
 
 ## Animated masks
 The clip editor can keyframe mask inset and feather over time using the same interpolation engine as transform animation. Add multiple points for either property, choose an easing mode, and preview or render the changing mask. Mask shape remains selected as a static shape; editable Bezier contours and animated path topology are not included.
+
+## Object tracking (template matching)
+Video clip settings include a lightweight object tracker. Set the target center in the first frame, then run tracking to scan sampled frames, search a local neighborhood for the closest grayscale image patch, and create smoothed position X/Y keyframes that counter-move the clip to keep the target near its original screen point. The tracker samples at the selected interval, caps a pass at 300 samples, and reports when the target is lost. It is classical CPU template matching, not an AI detector or segmentation model; fast motion, occlusion, scene cuts, low texture and changing appearance can cause drift. Review the generated keyframes before export.
