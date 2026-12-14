@@ -291,3 +291,4 @@ When Snap is enabled, dragging visual clips, audio clips or subtitle cues can sn
 Track opacity and embedded-audio volume changes are also committed to the timeline undo history when the slider is released.
 
 Freeform polygon masks also accept cubic Bezier handles. Each point can be entered as `x,y,inX,inY,outX,outY` (all normalized percentages); segments use the previous point's outgoing handle and the next point's incoming handle. Points entered as `x,y` remain straight polygon vertices.
+Cancelling a render now discards the incomplete recording instead of downloading a truncated output file.
