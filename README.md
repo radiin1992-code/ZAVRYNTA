@@ -310,3 +310,4 @@ Timeline HTML encodes clip, audio, and title IDs before placing them in data att
 Project backup import also normalizes restored title metadata, limits title animation properties and ranges, and escapes animation-key IDs in editor controls.
 
 Media intake now enforces the same 300-clip and 100-audio-track project limits used by portable backups, and file selection passes only the file argument to import handlers.
+Portable backup import validates that each embedded media file's MIME category matches its clip or audio lane, and rejects active SVG/HTML/XML image payloads before creating local media blobs.
