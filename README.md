@@ -298,3 +298,5 @@ While rendering, the editor controls are locked to prevent timeline edits from c
 The object-tracking template-size control now normalizes to the nearest odd kernel size within its advertised 7–19 pixel range.
 
 Timed title layers contribute to the project duration, so a title that extends beyond the final media or audio clip remains visible in preview and is included in the exported timeline.
+
+Export now checks that MediaRecorder and canvas capture are available before starting, handles capture initialization failures, and falls back to generic WebM/MP4 MIME candidates on browsers without `MediaRecorder.isTypeSupported`.
