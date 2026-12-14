@@ -438,5 +438,5 @@ assert.match(source, /o=o&&typeof o==='object'&&!Array\.isArray\(o\)\?o:\{\}/);
 
 assert.match(source, /if\(!restored&&state\.items\.length>=300\)/);
 assert.match(source, /if\(!restored&&state\.audio\.length>=100\)/);
-assert.match(source, /\\[\\.\\.\\.e\\.target\\.files\\]\\.forEach\\(file=>importClip\\(file\\)\\)/);
-assert.match(source, /\\[\\.\\.\\.e\\.target\\.files\\]\\.forEach\\(file=>importAudio\\(file\\)\\)/);
+assert.match(source, /\[\.\.\.e\.target\.files\]\.forEach\(file=>importClip\(file\)\)/);
+assert.match(source, /\[\.\.\.e\.target\.files\]\.forEach\(file=>importAudio\(file\)\)/);
