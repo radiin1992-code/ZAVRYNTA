@@ -19,7 +19,12 @@ assert.match(source, /muted:!!x\.muted,solo:!!x\.solo/);
 console.log('Audio mute/solo persistence and playback checks passed');
 
 assert.match(source, /source\.clips\.length>300\|\|source\.audio\.length>100/);
-assert.match(source, /280\*1024\*1024/);
+assert.match(source, /210\*1024\*1024/);
+assert.match(source, /backupMediaBytes=0/);
+assert.match(source, /checkBackupBlob\(clip\.blob\)/);
+assert.match(source, /checkBackupBlob\(audio\.blob\)/);
+assert.match(source, /180\*1024\*1024/);
+assert.match(source, /media\.base64\.length>280\*1024\*1024/);
 assert.match(source, /Backup contains invalid media data/);
 assert.match(source, /Backup contains an invalid clip record/);
 assert.match(source, /restoreMedia\(media,meta\.kind\)/);
