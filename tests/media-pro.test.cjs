@@ -203,3 +203,12 @@ assert.match(source, /id="zvDetectScenes"/);
 assert.match(source, /difference\(previous,current\)>.34/);
 assert.match(source, /Scene '\+String\(i\+1\)/);
 assert.match(source, /video\.currentTime=time/);
+
+assert.match(source, /id="cMaskKeyTime"/);
+assert.match(source, /id="cMaskKeyProp"/);
+assert.match(source, /id="cMaskKeyValue"/);
+assert.match(source, /id="cAddMaskKey"/);
+assert.match(source, /window\.ZAVRYNTA_KEYFRAMES\.upsert\(x\.keyframes/);
+assert.match(source, /val\('maskInset',item\.mask\.inset\|\|0\)/);
+assert.match(source, /val\('maskFeather',item\.mask\.feather\|\|0\)/);
+assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
