@@ -51,7 +51,7 @@ Serve the repository over HTTPS or localhost, then open `studio.html`. Opening f
 - Timeline export is real-time browser rendering, not a native professional render engine. Keep the page open; long or high-resolution projects may exceed phone memory or performance limits.
 - Export formats and codecs depend on MediaRecorder/browser support. Auto selects a supported format (preferring WebM); explicit WebM or MP4 selection is validated before recording, and MP4 is not guaranteed on every browser.
 - The current project includes a 2D transform/effect keyframe graph, but does not include chroma key, automated object tracking, automatic speech captions, optical-flow interpolation, cloud project sync or native GPU rendering.
-- Automatic speech transcription and AI background removal are not included. No paid AI APIs are used.
+- Offline transcription of imported media and AI background removal are not included. Live browser-based microphone captions are available when the browser supports Web Speech Recognition. No paid AI APIs are used.
 - There is no account system, cloud sync, payment processing, subscription enforcement or social-network publishing. Do not advertise paid plans or collect payments until access control, billing, refunds and customer support are implemented.
 - Hashtag suggestions are curated starter ideas, not live trend rankings.
 
@@ -71,7 +71,7 @@ The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rot
 
 ## Vector clip masks
 
-The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Animated mask paths and editable Bezier mask contours are not implemented.
+The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Keyframed inset and feather are supported; animated mask paths and editable Bezier mask contours are not implemented.
 
 ## Clip blend modes
 
@@ -96,7 +96,7 @@ The editor now supports four independently composited visual lanes (V1–V4). Ea
 Audio clips also have an independent timeline start, source in-point, out-point, volume, and fade controls. Multiple audio clips can overlap and are mixed by the browser's media playback while the canvas is recorded.
 
 The timeline supports pointer/touch repositioning of visual and audio clips, a decoded audio waveform, audio-volume keyframes, draggable markers and a time ruler. Ripple Delete removes a visual clip and shifts following clips, titles, audio and timeline markers earlier; Ripple Following shifts later content when a clip's duration changes. This is a basic ripple workflow; complex overlapping edits and multi-selection ripple remain limited.
-Clip editing includes source-time splitting for video and duration splitting for still images. The split point is entered numerically; the timeline playhead is draggable for seeking, but split-at-playhead is not yet a dedicated one-tap command.
+Clip editing includes source-time splitting for video and duration splitting for still images. Clips can be split at a numeric source-time point or directly at the current timeline playhead.
 
 ## Interactive timeline editing
 
@@ -212,7 +212,7 @@ Visual clip settings include an optional Chroma Key processor with a selectable 
 
 ## Subtitle interchange (SRT)
 
-Use **Import SRT** in the timeline toolbar to convert standard SubRip cues into editable title layers. The importer accepts comma or dot millisecond separators, multiline cue text, validates time ranges and enforces the 1,000 title-layer limit. Imported subtitles use a readable bottom-aligned style and remain editable like other text layers. **Export SRT** converts the project's timed text layers into a UTF-8 SRT file. This is subtitle-file interchange, not automatic speech recognition or auto-caption generation.
+Use **Import SRT** in the timeline toolbar to convert standard SubRip cues into editable title layers. The importer accepts comma or dot millisecond separators, multiline cue text, validates time ranges and enforces the 1,000 title-layer limit. Imported subtitles use a readable bottom-aligned style and remain editable like other text layers. **Export SRT** converts the project's timed text layers into a UTF-8 SRT file. This is subtitle-file interchange; live microphone captions are also available where the browser supports Web Speech Recognition, but imported-file offline transcription is not included.
 
 
 ### Subtitle timeline lane
