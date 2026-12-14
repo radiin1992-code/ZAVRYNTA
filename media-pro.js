@@ -197,7 +197,7 @@
   const x=state.items.find(v=>v.id===id);if(!x)return;
   if(!Array.isArray(x.keyframes))x.keyframes=[];
   const p=$('#proOverlayEditor'),engine=window.ZAVRYNTA_KEYFRAMES;
-  const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100],['effectBlur','Blur (px)',0],['effectGrayscale','Grayscale (%)',0],['effectSepia','Sepia (%)',0],['effectHue','Hue (°)',0],['effectInvert','Invert (%)',0],['effectGlow','Glow (%)',0],['effectVignette','Vignette (%)',0]];
+  const props=[['positionX','Position X (%)',50],['positionY','Position Y (%)',50],['scale','Scale (%)',100],['rotation','Rotation (°)',0],['opacity','Opacity (%)',100],['brightness','Brightness (%)',100],['contrast','Contrast (%)',100],['saturation','Saturation (%)',100],['exposure','Exposure (EV)',0],['vibrance','Vibrance (%)',0],['temperature','Temperature',0],['tint','Tint',0],['effectBlur','Blur (px)',0],['effectGrayscale','Grayscale (%)',0],['effectSepia','Sepia (%)',0],['effectHue','Hue (°)',0],['effectInvert','Invert (%)',0],['effectGlow','Glow (%)',0],['effectVignette','Vignette (%)',0]];
   let selectedProperty='positionX',selectedEase='linear';
   const duration=Math.max(.1,x.kind==='video'?(x.trimEnd-x.trimStart)/Math.max(.01,x.speed):x.duration);
   const escAttr=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
