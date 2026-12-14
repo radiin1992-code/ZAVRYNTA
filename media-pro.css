@@ -162,3 +162,7 @@
 
 .zv-track-volume{width:44px;height:14px;min-width:36px;accent-color:var(--accent,#8bd9c5);vertical-align:middle;cursor:ew-resize}
 @media(max-width:600px){.zv-track-volume{width:34px;min-width:30px}}
+
+.zv-project-search-wrap{padding:10px 12px 0}
+.zv-project-search{width:100%;padding:10px 12px;border:1px solid var(--line,#353545);border-radius:9px;background:rgba(127,127,127,.08);color:inherit;font:inherit}
+.zv-project-card[hidden]{display:none}
