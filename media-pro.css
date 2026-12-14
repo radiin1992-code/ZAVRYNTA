@@ -148,3 +148,5 @@
 .zv-project-actions button{padding:7px 10px;border:1px solid var(--line,#353545);border-radius:8px;background:transparent;color:inherit}
 .zv-project-actions .danger{color:#ff8585;border-color:rgba(255,100,100,.4)}
 @media(max-width:560px){.zv-project-card{align-items:flex-start;flex-direction:column}.zv-project-actions{width:100%}.zv-project-actions button{flex:1}}
+
+#proCaptureFrame{margin-top:6px}
