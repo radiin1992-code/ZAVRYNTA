@@ -351,3 +351,8 @@ assert.match(source, /const exportSettings=record\.exportSettings\|\|\{\}/);
 assert.match(source, /state\.selected=snap\.selected;restoringHistory=false/);
 
 assert.match(source, /\['#proRatio','#proResolution','#proFps','#proBitrate','#proFormat'\]\.forEach\(selector=>\$\(selector\)\.onchange=\(\)=>scheduleAutosave\(\)\)/);
+
+assert.match(source, /class="zv-project-search"/);
+assert.match(source, /aria-label="Search saved projects"/);
+assert.match(source, /projectSearch\.oninput=\(\)=>\{const query=projectSearch\.value\.trim\(\)\.toLowerCase\(\)/);
+assert.match(source, /card\.hidden=!card\.textContent\.toLowerCase\(\)\.includes\(query\)/);
