@@ -282,3 +282,5 @@ Choose a custom solid background color for empty canvas areas and transparent me
 Each video lane also has an independent audio-volume slider (0–100%) that multiplies the embedded audio level of clips on that track. It works during preview and recording and is saved with the project's track settings.
 
 Project saves and portable backups retain the output canvas ratio, resolution, frame rate, bitrate and container preference. Invalid or unsupported values from older or edited backup files are normalized to safe defaults when the project opens.
+
+The saved-project manager includes live search by project name and card metadata, so larger local project libraries are easier to browse.
