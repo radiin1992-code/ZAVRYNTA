@@ -277,3 +277,10 @@ assert.match(source, /data-project-delete=/);
 assert.match(source, /async function deleteSavedProject\(id\)/);
 assert.match(source, /await putProject\(copy\)/);
 assert.match(source, /await deleteSavedProject\(record\.id\)/);
+
+assert.match(source, /id='proCaptureFrame'/);
+assert.match(source, /Capture processed frame as image/);
+assert.match(source, /drawItem\(ctx,x,localTime,canvas\.width,canvas\.height,1\)/);
+assert.match(source, /drawTitles\(ctx,playhead,canvas\.width,canvas\.height\)/);
+assert.match(source, /canvas\.toBlob\(resolve,'image\/jpeg',\.94\)/);
+assert.match(source, /importClip\(file,\{start:segment\.end,track:segment\.track,duration:3,fit:'contain'\}\)/);
