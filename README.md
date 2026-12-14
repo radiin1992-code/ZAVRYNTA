@@ -275,3 +275,6 @@ In addition to the built-in geometric masks, choose Freeform polygon and enter 3
 
 ## Per-track opacity
 Each V1–V4 lane has an independent 0–100% opacity slider. It affects the visual composite in preview and recording without changing the clip's own opacity keyframes. Track opacity is saved with local projects, included in project duplication and restored by timeline undo/redo.
+
+## Canvas background
+Choose a custom solid background color for empty canvas areas and transparent media. The color is applied in preview and recording and is preserved in local projects, portable backups, project duplication and undo/redo.
