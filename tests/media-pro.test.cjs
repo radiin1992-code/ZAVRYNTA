@@ -334,7 +334,7 @@ assert.match(source, /state\.trackVolume\[track\]=Math\.max\(0,Math\.min\(100/);
 assert.match(source, /automatedClipVolume\/100\)\*fadeGain\*\(state\.trackVolume\?\.\[seg\.track\]\?\?100\)\/100/);
 assert.match(source, /v\.volume=\(seg\.item\.volume\/100\)\*\(state\.trackVolume\?\.\[seg\.track\]\?\?100\)\/100/);
 assert.match(source, /trackVolume:state\.trackVolume/);
-assert.match(source, /state\.trackVolume=record\.trackVolume/);
+assert.match(source, /state\.trackVolume=safeTrackValues\(record\.trackVolume\)/);
 assert.match(source, /trackVolume:\{\.\.\.state\.trackVolume\}/);
 assert.match(source, /state\.trackVolume=\{\.\.\.\(snap\.trackVolume/);
 assert.match(source, /trackVolume:\{\.\.\.\(source\.trackVolume/);
