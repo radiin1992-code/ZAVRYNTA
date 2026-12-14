@@ -300,3 +300,6 @@ The object-tracking template-size control now normalizes to the nearest odd kern
 Timed title layers contribute to the project duration, so a title that extends beyond the final media or audio clip remains visible in preview and is included in the exported timeline.
 
 Export now checks that MediaRecorder and canvas capture are available before starting, handles capture initialization failures, and falls back to generic WebM/MP4 MIME candidates on browsers without `MediaRecorder.isTypeSupported`.
+
+
+Object tracking accepts valid edge coordinates including 0%, and converts tracked source-frame movement through the clip's contain/cover scale before writing canvas-space position keyframes. This keeps tracked subjects aligned when the source aspect ratio differs from the project canvas.
