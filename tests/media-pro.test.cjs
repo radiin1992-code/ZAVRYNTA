@@ -420,3 +420,5 @@ assert.match(source, /typeof MediaRecorder==='undefined'/);
 assert.match(source, /typeof c\.captureStream!=='function'/);
 assert.match(source, /try\{stream=c\.captureStream\(fps\)\}catch\(e\)/);
 assert.match(source, /typeof MediaRecorder\.isTypeSupported!=='function'\?/);
+
+assert.match(source, /function totalDuration\(\)[\s\S]*?state\.overlays\.map\(o=>Number\.isFinite\(\+o\.end\)/);
