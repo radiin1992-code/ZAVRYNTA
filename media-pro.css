@@ -157,3 +157,5 @@
 .zv-track-opacity{width:44px;height:14px;min-width:36px;accent-color:var(--accent,#8bd9c5);vertical-align:middle;cursor:ew-resize}
 .zv-track-lane>span{display:flex;align-items:center;gap:3px;white-space:nowrap}
 @media(max-width:600px){.zv-track-opacity{width:34px;min-width:30px}}
+
+#proBackgroundColor{width:34px;height:28px;padding:2px;border:1px solid var(--line,#383846);border-radius:7px;background:transparent;vertical-align:middle}
