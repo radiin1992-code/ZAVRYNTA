@@ -259,3 +259,12 @@ assert.match(source, /\['chromaTolerance','Chroma tolerance',55\]/);
 assert.match(source, /\['chromaSoftness','Chroma softness',25\]/);
 assert.match(source, /\['chromaShrink','Chroma edge shrink',0\]/);
 assert.match(source, /\['chromaSpill','Chroma spill suppression',35\]/);
+
+assert.match(source, /shadowHue:val\('shadowHue'/);
+assert.match(source, /shadowAmount:val\('shadowAmount'/);
+assert.match(source, /midtoneHue:val\('midtoneHue'/);
+assert.match(source, /midtoneAmount:val\('midtoneAmount'/);
+assert.match(source, /highlightHue:val\('highlightHue'/);
+assert.match(source, /highlightAmount:val\('highlightAmount'/);
+assert.match(source, /\['shadowHue','Shadow wheel hue',0\]/);
+assert.match(source, /\['highlightAmount','Highlight wheel amount',0\]/);
