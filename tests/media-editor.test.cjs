@@ -10,3 +10,7 @@ assert.match(source, /sourceH=rotated\?photo\.width:photo\.height/);
 assert.match(source, /sourceScale=Math\.min\(1,4096\/Math\.max\(sourceW,sourceH\)\)/);
 assert.match(source, /wh=o\.ratio==='free'\?\[Math\.max\(1,Math\.round\(sourceW\*sourceScale\)\),Math\.max\(1,Math\.round\(sourceH\*sourceScale\)\)\]:ratio\(o\.ratio,1080,1080\)/);
 console.log('ZAVRYNTA media editor tests passed (source aspect ratio, rotation-aware canvas sizing and safe dimension cap).');
+
+assert.match(source, /sc=rotated\?Math\.min\(h\/photo\.width,w\/photo\.height\):Math\.min\(w\/photo\.width,h\/photo\.height\)/);
+assert.match(source, /target=o\.ratio==='original'\?\[baseW,baseH\]:ratio\(o\.ratio,baseW,baseH\)/);
+assert.match(source, /s=rotated\?Math\.min\(h\/v\.videoWidth,w\/v\.videoHeight\):Math\.min\(w\/v\.videoWidth,h\/v\.videoHeight\)/);
