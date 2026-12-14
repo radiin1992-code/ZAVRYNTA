@@ -346,3 +346,6 @@ assert.match(source, /\$\('#proResolution'\)\.value=\['480','720','1080'\]/);
 assert.match(source, /\$\('#proFps'\)\.value=\['24','30','60'\]/);
 assert.match(source, /\$\('#proFormat'\)\.value=\['auto','webm','mp4'\]/);
 assert.match(source, /\$\('#proBitrate'\)\.value='6500000'/);
+
+assert.match(source, /const exportSettings=record\.exportSettings\|\|\{\}/);
+assert.match(source, /state\.selected=snap\.selected;restoringHistory=false/);
