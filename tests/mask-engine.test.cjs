@@ -31,4 +31,8 @@ assert.deepEqual(calls.filter(x=>x[0]==='lineTo').map(x=>x.slice(1)),[[100,100],
 assert.equal(calls.filter(x=>x[0]==='closePath').length,1);
 assert.ok(calls.some(x=>x[0]==='drawImage'));
 assert.ok(sandbox.window.ZAVRYNTA_MASKS.types.includes('polygon'));
+calls.length=0;
+sandbox.window.ZAVRYNTA_MASKS.draw(new MockContext(),source,100,100,{type:'rounded',roundness:50,inset:0,feather:0});
+assert.deepEqual(calls.find(x=>x[0]==='roundRect').slice(1),[0,0,100,100,50]);
+
 console.log('Mask engine tests passed: polygon geometry and compositing.');
