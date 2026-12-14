@@ -372,3 +372,8 @@ assert.equal((source.match(/edges\.push\(Math\.max\(0,\+\(\$\('#zvPlayhead'\)\?\
 
 assert.match(source, /querySelectorAll\('\[data-track-opacity\]'\)\.forEach\(input=>input\.onchange=\(\)=>commitHistory\(\)\)/);
 assert.match(source, /querySelectorAll\('\[data-track-volume\]'\)\.forEach\(input=>input\.onchange=\(\)=>commitHistory\(\)\)/);
+
+assert.match(source, /row\.length===2\|\|row\.length===6/);
+assert.match(source, /inX:Math\.max\(0,Math\.min\(100,row\[2\]\)\)/);
+assert.match(source, /outY:Math\.max\(0,Math\.min\(100,row\[5\]\)\)/);
+assert.match(source, /x,y,inX,inY,outX,outY/);
