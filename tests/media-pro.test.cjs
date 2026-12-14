@@ -298,3 +298,12 @@ assert.match(source, /id="cMaskPoints"/);
 assert.match(source, /maskType==='polygon'\?maskPointsRaw\.split\(';'/);
 assert.match(source, /maskPoints\.length<3\|\|maskPoints\.length>32/);
 assert.match(source, /points:\(x\.mask\.points\|\|\[\]\)\.map/);
+
+assert.match(source, /data-track-opacity=/);
+assert.match(source, /state\.trackOpacity\[track\]=Math\.max\(0,Math\.min\(100/);
+assert.match(source, /trackAlpha=Math\.max\(0,Math\.min\(1,\(state\.trackOpacity\?\.\[seg\.track\]\?\?100\)\/100\)\)/);
+assert.match(source, /trackOpacity:state\.trackOpacity/);
+assert.match(source, /state\.trackOpacity=record\.trackOpacity/);
+assert.match(source, /trackOpacity:\{\.\.\.snap\.trackOpacity\}/);
+assert.match(source, /JSON\.stringify\(state\.trackOpacity\)/);
+assert.match(source, /trackOpacity:\{\.\.\.\(source\.trackOpacity\|\|\{1:100,2:100,3:100,4:100\}\)\}/);
