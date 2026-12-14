@@ -245,3 +245,6 @@ The timeline includes a Live captions control powered by the browser's Web Speec
 
 ## Scene cut detection
 Select a video clip and choose Detect scenes. The editor samples low-resolution frames at half-second intervals, compares luminance changes, and adds timeline markers where likely hard cuts occur. It restores the clip's original playback position and paused/playing state after scanning. This is a lightweight cut detector, not semantic scene understanding; fast motion, flashes and fades can create false positives, and gradual transitions may be missed.
+
+## Animated masks
+The clip editor can keyframe mask inset and feather over time using the same interpolation engine as transform animation. Add multiple points for either property, choose an easing mode, and preview or render the changing mask. Mask shape remains selected as a static shape; editable Bezier contours and animated path topology are not included.
