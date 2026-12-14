@@ -288,3 +288,4 @@ The saved-project manager includes live search by project name and card metadata
 Rounded-rectangle masks expose an adjustable corner radius (0–50%) and support keyframed corner-radius changes over time.
 
 When Snap is enabled, dragging visual clips, audio clips or subtitle cues can snap to the current playhead as well as neighboring clip edges.
+Track opacity and embedded-audio volume changes are also committed to the timeline undo history when the slider is released.
