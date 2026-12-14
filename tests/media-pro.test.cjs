@@ -377,3 +377,6 @@ assert.match(source, /row\.length===2\|\|row\.length===6/);
 assert.match(source, /inX:Math\.max\(0,Math\.min\(100,row\[2\]\)\)/);
 assert.match(source, /outY:Math\.max\(0,Math\.min\(100,row\[5\]\)\)/);
 assert.match(source, /x,y,inX,inY,outX,outY/);
+
+assert.match(source, /Wait for the current render to finish or cancel it before opening a project/);
+assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}\n   const records=await getProjects\(\)/);
