@@ -71,7 +71,7 @@ The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rot
 
 ## Vector clip masks
 
-The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse, Diamond and Freeform polygon masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Keyframed inset and feather are supported; animated mask paths and editable Bezier mask contours are not implemented.
+The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse, Diamond and Freeform polygon masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Keyframed inset, feather and rounded-corner radius are supported. Static freeform masks accept editable cubic Bezier control handles; animated mask path topology is not implemented.
 
 ## Clip blend modes
 
@@ -247,7 +247,7 @@ The timeline includes a Live captions control powered by the browser's Web Speec
 Select a video clip and choose Detect scenes. The editor samples low-resolution frames at half-second intervals, compares luminance changes, and adds timeline markers where likely hard cuts occur. It restores the clip's original playback position and paused/playing state after scanning. This is a lightweight cut detector, not semantic scene understanding; fast motion, flashes and fades can create false positives, and gradual transitions may be missed.
 
 ## Animated masks
-The clip editor can keyframe mask inset and feather over time using the same interpolation engine as transform animation. Add multiple points for either property, choose an easing mode, and preview or render the changing mask. Mask shape remains selected as a static shape; editable Bezier contours and animated path topology are not included.
+The clip editor can keyframe mask inset and feather over time using the same interpolation engine as transform animation. Add multiple points for either property, choose an easing mode, and preview or render the changing mask. Mask shape and Bezier control-point topology remain static during playback; animated path topology is not included.
 
 ## Object tracking (template matching)
 Video clip settings include a lightweight object tracker. Set the target center in the first frame, then run tracking to scan sampled frames, search a local neighborhood for the closest grayscale image patch, and create smoothed position X/Y keyframes that counter-move the clip to keep the target near its original screen point. The tracker samples at the selected interval, caps a pass at 300 samples, and reports when the target is lost. It is classical CPU template matching, not an AI detector or segmentation model; fast motion, occlusion, scene cuts, low texture and changing appearance can cause drift. Review the generated keyframes before export.
