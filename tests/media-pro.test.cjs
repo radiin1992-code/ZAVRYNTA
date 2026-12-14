@@ -238,3 +238,7 @@ assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)\]\),markers
 assert.match(source, /copyProps=ref=>\{const props=\{\.\.\.ref\};\['keyframes','audioKeyframes','mask','hsl','curves','wheels','chromaKey'\]/);
 assert.match(source, /props\[key\]=clonePlain\(ref\[key\]\)/);
 assert.match(source, /overlays=state\.overlays\.map\(ref=>\(\{ref,props:copyProps\(ref\)\}\)\)/);
+
+assert.match(source, /height=Math\.max\(24,Math\.min\(320,Math\.round\(160\*video\.videoHeight\/video\.videoWidth\)\)\)/);
+assert.match(source, /if\(startX<radius\|\|startX>=width-radius\|\|startY<radius\|\|startY>=height-radius\)return notify/);
+assert.match(source, /button\.disabled=true;button\.textContent='Tracking…';video\.pause\(\);\n   try\{/);
