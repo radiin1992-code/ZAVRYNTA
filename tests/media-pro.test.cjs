@@ -339,3 +339,10 @@ assert.match(source, /Unlock both tracks before reordering clips/);
 assert.match(source, /state\.lockedTracks\.includes\(\+\(state\.items\[from\]\.track\|\|1\)\)\|\|state\.lockedTracks\.includes\(\+\(state\.items\[to\]\.track\|\|1\)\)/);
 
 assert.match(source, /record\.id===state\.projectId\)return notify\('Start or open another project before deleting the active project\.'\)/);
+
+assert.match(source, /exportSettings:\{ratio:\$\('#proRatio'\)\?\.value\|\|'16:9'/);
+assert.match(source, /const exportSettings=record\.exportSettings\|\|\{\}/);
+assert.match(source, /\$\('#proResolution'\)\.value=\['480','720','1080'\]/);
+assert.match(source, /\$\('#proFps'\)\.value=\['24','30','60'\]/);
+assert.match(source, /\$\('#proFormat'\)\.value=\['auto','webm','mp4'\]/);
+assert.match(source, /\$\('#proBitrate'\)\.value='6500000'/);
