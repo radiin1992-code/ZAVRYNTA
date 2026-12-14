@@ -396,7 +396,7 @@ assert.match(source, /startAt:\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\),onComplete
 
 assert.match(source, /if\(!cancelToken\.cancelled&&blob\.size\)\{const url=URL\.createObjectURL\(blob\)/);
 
-assert.match(source, /rec\.onerror=\(\)=>\{cancelToken\.cancelled=true;try\{if\(rec\.state!=='inactive'\)rec\.stop\(\)\}catch\(e\)\{\}stream\.getTracks\(\)\.forEach\(t=>t\.stop\(\)\)/);
+assert.match(source, /rec\.onerror=\(\)=>\{recorderFailed=true;cancelToken\.cancelled=true;try\{if\(rec\.state!=='inactive'\)rec\.stop\(\)\}catch\(e\)\{\}stream\.getTracks\(\)\.forEach\(t=>t\.stop\(\)\)/);
 assert.match(source, /catch\(e\)\{recorderFailed=true;cancelToken\.cancelled=true;if\(rec\.state!=='inactive'\)rec\.stop\(\)/);
 
 assert.match(source, /pt=>\[pt\.x,pt\.y,\.\.\.\(Number\.isFinite\(pt\.inX\)&&Number\.isFinite\(pt\.inY\)&&Number\.isFinite\(pt\.outX\)&&Number\.isFinite\(pt\.outY\)\?\[pt\.inX,pt\.inY,pt\.outX,pt\.outY\]:\[\]\)\]/);
