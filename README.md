@@ -264,3 +264,6 @@ The Shadows, Midtones and Highlights color wheels can be animated independently 
 
 ## Saved project manager
 The Manage projects dialog lists local IndexedDB projects with last-updated time and media/layer counts. Open a project, duplicate it (including media blobs and title keyframes), or permanently delete a saved project after confirmation. The manager saves the current non-empty workspace before listing records. Project files remain local to the current browser/device unless exported as a portable backup.
+
+## Capture processed frame
+The video clip editor includes Capture processed frame as image. It seeks the selected clip to the timeline playhead when the playhead is inside that clip, draws the processed clip through the current transform, grade, mask and effects pipeline, includes active title overlays, and adds the result as a three-second still image immediately after the source clip on the same track. It captures the selected clip's processed image, not a full multi-track composite; the source video's previous playback position and play/pause state are restored afterward.
