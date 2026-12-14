@@ -22,7 +22,10 @@ assert.match(source, /source\.clips\.length>300\|\|source\.audio\.length>100/);
 assert.match(source, /280\*1024\*1024/);
 assert.match(source, /Backup contains invalid media data/);
 assert.match(source, /Backup contains an invalid clip record/);
-assert.match(source, /restoreMedia\(media\)/);
+assert.match(source, /restoreMedia\(media,meta\.kind\)/);
+assert.match(source, /restoreMedia\(media,'audio'\)/);
+assert.match(source, /mime\.startsWith\(expectedType\+'\/'\)/);
+assert.match(source, /unsupported or mismatched media type/);
 console.log('Portable backup validation checks passed');
 
 assert.match(source, /id="aLoop"/);
