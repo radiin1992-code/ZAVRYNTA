@@ -422,3 +422,7 @@ assert.match(source, /try\{stream=c\.captureStream\(fps\)\}catch\(e\)/);
 assert.match(source, /typeof MediaRecorder\.isTypeSupported!=='function'\?/);
 
 assert.match(source, /function totalDuration\(\)[\s\S]*?state\.overlays\.map\(o=>Number\.isFinite\(\+o\.end\)/);
+
+assert.match(source, /targetX=Number\.isFinite\(Number\(\$\('#cTrackX'\)\.value\)\)/);
+assert.match(source, /targetY=Number\.isFinite\(Number\(\$\('#cTrackY'\)\.value\)\)/);
+assert.match(source, /renderScale=\(x\.fit==='cover'\?Math\.max\(canvas\.width\/\(video\.videoWidth\|\|width\),canvas\.height\/\(video\.videoHeight\|\|height\)\)/);
