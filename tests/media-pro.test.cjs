@@ -193,3 +193,13 @@ assert.match(source, /This video track is locked/);
 assert.match(source, /snap\.lockedTracks/);
 
 assert.match(source, /destination video track is locked/);
+
+assert.match(source, /id="zvLiveCaption"/);
+assert.match(source, /window\.SpeechRecognition\|\|window\.webkitSpeechRecognition/);
+assert.match(source, /speechRecognizer\.continuous=true/);
+assert.match(source, /speechCaptionTimelineStart/);
+assert.match(source, /state\.overlays\.push\(\{id:uid\(\),text:text\.slice/);
+assert.match(source, /id="zvDetectScenes"/);
+assert.match(source, /difference\(previous,current\)>.34/);
+assert.match(source, /Scene '\+String\(i\+1\)/);
+assert.match(source, /video\.currentTime=time/);
