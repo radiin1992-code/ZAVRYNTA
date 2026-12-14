@@ -28,7 +28,7 @@ const source={width:100,height:100};
 const destination=new MockContext();
 sandbox.window.ZAVRYNTA_MASKS.draw(destination,source,100,100,{type:'polygon',points:[{x:50,y:0},{x:100,y:100},{x:0,y:100}],inset:0,feather:0});
 assert.deepEqual(calls.filter(x=>x[0]==='moveTo').map(x=>x.slice(1)),[[50,0]]);
-assert.deepEqual(calls.filter(x=>x[0]==='lineTo').map(x=>x.slice(1)),[[100,100],[0,100]]);
+assert.deepEqual(calls.filter(x=>x[0]==='lineTo').map(x=>x.slice(1)),[[100,100],[0,100],[50,0]]);
 assert.equal(calls.filter(x=>x[0]==='closePath').length,1);
 assert.ok(calls.some(x=>x[0]==='drawImage'));
 assert.ok(sandbox.window.ZAVRYNTA_MASKS.types.includes('polygon'));
