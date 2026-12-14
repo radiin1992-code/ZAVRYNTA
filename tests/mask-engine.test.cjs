@@ -12,6 +12,7 @@ class MockContext{
  beginPath(){calls.push(['beginPath'])}
  moveTo(...args){calls.push(['moveTo',...args])}
  lineTo(...args){calls.push(['lineTo',...args])}
+ bezierCurveTo(...args){calls.push(['bezierCurveTo',...args])}
  closePath(){calls.push(['closePath'])}
  rect(...args){calls.push(['rect',...args])}
  ellipse(...args){calls.push(['ellipse',...args])}
@@ -31,6 +32,11 @@ assert.deepEqual(calls.filter(x=>x[0]==='lineTo').map(x=>x.slice(1)),[[100,100],
 assert.equal(calls.filter(x=>x[0]==='closePath').length,1);
 assert.ok(calls.some(x=>x[0]==='drawImage'));
 assert.ok(sandbox.window.ZAVRYNTA_MASKS.types.includes('polygon'));
+calls.length=0;
+sandbox.window.ZAVRYNTA_MASKS.draw(new MockContext(),source,100,100,{type:'polygon',points:[{x:0,y:50,outX:25,outY:0},{x:100,y:50,inX:75,inY:0},{x:100,y:100}],inset:0,feather:0});
+assert.equal(calls.filter(x=>x[0]==='bezierCurveTo').length,1);
+assert.deepEqual(calls.find(x=>x[0]==='bezierCurveTo').slice(1),[25,0,75,0,100,50]);
+
 calls.length=0;
 sandbox.window.ZAVRYNTA_MASKS.draw(new MockContext(),source,100,100,{type:'rounded',roundness:50,inset:0,feather:0});
 assert.deepEqual(calls.find(x=>x[0]==='roundRect').slice(1),[0,0,100,100,50]);
