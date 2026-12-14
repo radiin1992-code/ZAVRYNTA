@@ -222,3 +222,5 @@ assert.match(source, /bestScore>58/);
 assert.match(source, /property:'positionX',time,value:px/);
 assert.match(source, /property:'positionY',time,value:py/);
 assert.match(source, /points<300/);
+
+assert.match(source, /for\(let y=-radius;y<=radius;y\+=2\)for\(let xx=-radius;xx<=radius;xx\+=2\)patch\.push/);
