@@ -289,3 +289,5 @@ Rounded-rectangle masks expose an adjustable corner radius (0–50%) and support
 
 When Snap is enabled, dragging visual clips, audio clips or subtitle cues can snap to the current playhead as well as neighboring clip edges.
 Track opacity and embedded-audio volume changes are also committed to the timeline undo history when the slider is released.
+
+Freeform polygon masks also accept cubic Bezier handles. Each point can be entered as `x,y,inX,inY,outX,outY` (all normalized percentages); segments use the previous point's outgoing handle and the next point's incoming handle. Points entered as `x,y` remain straight polygon vertices.
