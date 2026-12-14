@@ -272,3 +272,6 @@ Project duplication also preserves track visibility, mute/solo/lock states, tran
 
 ## Freeform polygon masks
 In addition to the built-in geometric masks, choose Freeform polygon and enter 3–32 normalized points as `x,y; x,y; ...` percentages. The polygon supports inversion, inset and feathering, and is preserved in project saves, portable backups, duplication and undo history. This is a closed polygon mask rather than a Bezier path editor.
+
+## Per-track opacity
+Each V1–V4 lane has an independent 0–100% opacity slider. It affects the visual composite in preview and recording without changing the clip's own opacity keyframes. Track opacity is saved with local projects, included in project duplication and restored by timeline undo/redo.
