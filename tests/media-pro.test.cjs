@@ -399,3 +399,7 @@ assert.match(source, /catch\(e\)\{cancelToken\.cancelled=true;if\(rec\.state!=='
 
 assert.match(source, /pt=>\[pt\.x,pt\.y,\.\.\.\(Number\.isFinite\(pt\.inX\)&&Number\.isFinite\(pt\.inY\)&&Number\.isFinite\(pt\.outX\)&&Number\.isFinite\(pt\.outY\)\?\[pt\.inX,pt\.inY,pt\.outX,pt\.outY\]:\[\]\)\]/);
 assert.match(source, /A polygon mask needs 3–32 valid x,y or x,y,inX,inY,outX,outY points/);
+
+assert.match(source, /const channels=Array\.from\(\{length:decoded\.numberOfChannels\}/);
+assert.match(source, /for\(const data of channels\)for\(let j=i\*step/);
+assert.match(source, /finally\(\(\)=>ac\.close\(\)\)/);
