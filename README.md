@@ -303,3 +303,6 @@ Export now checks that MediaRecorder and canvas capture are available before sta
 
 
 Object tracking accepts valid edge coordinates including 0%, and converts tracked source-frame movement through the clip's contain/cover scale before writing canvas-space position keyframes. This keeps tracked subjects aligned when the source aspect ratio differs from the project canvas.
+
+
+Timeline HTML encodes clip, audio, and title IDs before placing them in data attributes. This prevents project backup metadata from being interpreted as markup when restored.
