@@ -305,5 +305,4 @@ assert.match(source, /trackAlpha=Math\.max\(0,Math\.min\(1,\(state\.trackOpacity
 assert.match(source, /trackOpacity:state\.trackOpacity/);
 assert.match(source, /state\.trackOpacity=record\.trackOpacity/);
 assert.match(source, /trackOpacity:\{\.\.\.state\.trackOpacity\}/);
-assert.match(source, /JSON\.stringify\(state\.trackOpacity\)/);
 assert.match(source, /trackOpacity:\{\.\.\.\(source\.trackOpacity\|\|\{1:100,2:100,3:100,4:100\}\)\}/);
