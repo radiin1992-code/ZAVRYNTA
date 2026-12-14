@@ -261,3 +261,6 @@ The clip motion/keyframe editor also exposes keyframes for brightness, contrast,
 Chroma-key tolerance, softness, edge shrink and spill suppression can also be animated with the clip's keyframe editor, allowing a keyed matte to adapt across changing lighting or shot conditions.
 
 The Shadows, Midtones and Highlights color wheels can be animated independently by keyframing each wheel's hue and amount in the clip animation editor.
+
+## Saved project manager
+The Manage projects dialog lists local IndexedDB projects with last-updated time and media/layer counts. Open a project, duplicate it (including media blobs and title keyframes), or permanently delete a saved project after confirmation. The manager saves the current non-empty workspace before listing records. Project files remain local to the current browser/device unless exported as a portable backup.
