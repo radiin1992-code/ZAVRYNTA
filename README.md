@@ -293,3 +293,4 @@ Track opacity and embedded-audio volume changes are also committed to the timeli
 Freeform polygon masks also accept cubic Bezier handles. Each point can be entered as `x,y,inX,inY,outX,outY` (all normalized percentages); segments use the previous point's outgoing handle and the next point's incoming handle. Points entered as `x,y` remain straight polygon vertices.
 Cancelling a render now discards the incomplete recording instead of downloading a truncated output file.
 If the browser's media recorder raises an error, the render cancellation token is now set, active playback exits its render loop, and capture tracks are released; the error path no longer leaves rendering playback running in the background.
+Audio waveform generation now combines all decoded channels into the displayed peak envelope and closes its temporary Web Audio context even when decoding fails.
