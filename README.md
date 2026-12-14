@@ -251,3 +251,6 @@ The clip editor can keyframe mask inset and feather over time using the same int
 
 ## Object tracking (template matching)
 Video clip settings include a lightweight object tracker. Set the target center in the first frame, then run tracking to scan sampled frames, search a local neighborhood for the closest grayscale image patch, and create smoothed position X/Y keyframes that counter-move the clip to keep the target near its original screen point. The tracker samples at the selected interval, caps a pass at 300 samples, and reports when the target is lost. It is classical CPU template matching, not an AI detector or segmentation model; fast motion, occlusion, scene cuts, low texture and changing appearance can cause drift. Review the generated keyframes before export.
+
+## Animated title keyframes
+Text and graphic layers now support independent keyframes for horizontal/vertical position offsets, scale, rotation and opacity. Points are measured relative to each title layer's start time and support the keyframe engine's interpolation modes. These animated properties work in preview and browser recording and are stored with project backups and timeline undo/redo. Existing entrance animations and layout alignment remain available.
