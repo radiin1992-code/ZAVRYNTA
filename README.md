@@ -239,3 +239,9 @@ Each V1–V4 lane includes a Solo control. One or multiple soloed lanes keep the
 
 ### Video track locking
 V1–V4 lanes have independent lock controls. A locked lane blocks clip editing, dragging, splitting, normal delete, and ripple delete until unlocked. Moving clips onto a locked destination lane is also blocked. Lock state is included in local project saves, portable project backups, and undo/redo history.
+
+## Live speech captions
+The timeline includes a Live captions control powered by the browser's Web Speech Recognition API when available. It listens through the device microphone, converts final recognition results into editable subtitle text layers, and places them on the timeline from the moment listening began. Microphone permission is required; browser, language, network and device support vary. This is live microphone transcription, not offline transcription of an imported media file. Stop listening when finished.
+
+## Scene cut detection
+Select a video clip and choose Detect scenes. The editor samples low-resolution frames at half-second intervals, compares luminance changes, and adds timeline markers where likely hard cuts occur. It restores the clip's original playback position and paused/playing state after scanning. This is a lightweight cut detector, not semantic scene understanding; fast motion, flashes and fades can create false positives, and gradual transitions may be missed.
