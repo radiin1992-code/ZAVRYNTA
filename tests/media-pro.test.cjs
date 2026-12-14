@@ -426,3 +426,5 @@ assert.match(source, /function totalDuration\(\)[\s\S]*?state\.overlays\.map\(o=
 assert.match(source, /targetX=Number\.isFinite\(Number\(\$\('#cTrackX'\)\.value\)\)/);
 assert.match(source, /targetY=Number\.isFinite\(Number\(\$\('#cTrackY'\)\.value\)\)/);
 assert.match(source, /projectAspect=ratio\.length===2[\s\S]*?renderScale=x\.fit==='cover'\?/);
+
+assert.doesNotMatch(source, /data-(?:id|edit|del|ripple-del|map-edit|map-audio|wave|overlay|odel|a-mute|a-solo|audio|adel)="'\+[xa]\.id/);
