@@ -312,7 +312,7 @@ assert.match(source, /state\.backgroundColor=\$\('#proBackgroundColor'\)\.value/
 assert.match(source, /ctx\.fillStyle=\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(state\.backgroundColor/);
 assert.match(source, /backgroundColor:state\.backgroundColor/);
 assert.match(source, /state\.backgroundColor=\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(record\.backgroundColor/);
-assert.match(source, /backgroundColor:snap\.backgroundColor\|\|'#08080d'/);
+assert.match(source, /state\.backgroundColor=snap\.backgroundColor/);
 assert.match(source, /backgroundColor:source\.backgroundColor\|\|'#08080d'/);
 
 assert.match(source, /state\.audio\.forEach\(a=>a\.audio\.pause\(\)\);state\.urls\.forEach\(url=>URL\.revokeObjectURL\(url\)\)/);
