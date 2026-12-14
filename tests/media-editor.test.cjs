@@ -14,3 +14,10 @@ console.log('ZAVRYNTA media editor tests passed (source aspect ratio, rotation-a
 assert.match(source, /sc=rotated\?Math\.min\(h\/photo\.width,w\/photo\.height\):Math\.min\(w\/photo\.width,h\/photo\.height\)/);
 assert.match(source, /target=o\.ratio==='original'\?\[baseW,baseH\]:ratio\(o\.ratio,baseW,baseH\)/);
 assert.match(source, /s=rotated\?Math\.min\(h\/v\.videoWidth,w\/v\.videoHeight\):Math\.min\(w\/v\.videoWidth,h\/v\.videoHeight\)/);
+
+assert.match(source, /o\.textPlace==='top'\?/);
+assert.match(source, /o\.textPlace==='bottom'\?/);
+assert.match(source, /function saveFrame\(\)[\s\S]*?target=o\.ratio==='original'\?\[baseW,baseH\]:ratio\(o\.ratio,baseW,baseH\)/);
+assert.match(source, /function saveFrame\(\)[\s\S]*?x\.rotate\(o\.rotate\*Math\.PI\/180\)/);
+assert.match(source, /scale=Math\.min\(qualityScale,4096\/Math\.max\(target\[0\],target\[1\]\)\)/);
+assert.match(source, /function saveFrame\(\)[\s\S]*?brand\(x,w,h,o\)/);
