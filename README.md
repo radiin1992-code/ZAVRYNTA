@@ -308,3 +308,5 @@ Object tracking accepts valid edge coordinates including 0%, and converts tracke
 Timeline HTML encodes clip, audio, and title IDs before placing them in data attributes. This prevents project backup metadata from being interpreted as markup when restored.
 
 Project backup import also normalizes restored title metadata, limits title animation properties and ranges, and escapes animation-key IDs in editor controls.
+
+Media intake now enforces the same 300-clip and 100-audio-track project limits used by portable backups, and file selection passes only the file argument to import handlers.
