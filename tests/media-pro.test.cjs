@@ -440,3 +440,8 @@ assert.match(source, /if\(!restored&&state\.items\.length>=300\)/);
 assert.match(source, /if\(!restored&&state\.audio\.length>=100\)/);
 assert.match(source, /\[\.\.\.e\.target\.files\]\.forEach\(file=>importClip\(file\)\)/);
 assert.match(source, /\[\.\.\.e\.target\.files\]\.forEach\(file=>importAudio\(file\)\)/);
+
+assert.match(source, /const restoreMedia=\(media,expectedType\)=>/);
+assert.match(source, /unsupported or mismatched media type/);
+assert.match(source, /restoreMedia\(media,meta\.kind\)/);
+assert.match(source, /restoreMedia\(media,'audio'\)/);
