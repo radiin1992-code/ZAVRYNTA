@@ -356,3 +356,7 @@ assert.match(source, /class="zv-project-search"/);
 assert.match(source, /aria-label="Search saved projects"/);
 assert.match(source, /projectSearch\.oninput=\(\)=>\{const query=projectSearch\.value\.trim\(\)\.toLowerCase\(\)/);
 assert.match(source, /card\.hidden=!card\.textContent\.toLowerCase\(\)\.includes\(query\)/);
+
+assert.match(source, /audioKeyframes:\(x\.audioKeyframes\|\|\[\]\)\.map\(k=>\(\{\.\.\.k\}\)\)/);
+assert.match(source, /mask:x\.mask\?\{\.\.\.x\.mask,points:\(x\.mask\.points\|\|\[\]\)\.map\(point=>\(\{\.\.\.point\}\)\)\}:x\.mask/);
+assert.match(source, /chromaKey:x\.chromaKey\?\{\.\.\.x\.chromaKey\}:x\.chromaKey/);
