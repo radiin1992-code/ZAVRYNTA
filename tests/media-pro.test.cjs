@@ -396,3 +396,6 @@ assert.match(source, /if\(!cancelToken\.cancelled&&blob\.size\)\{const url=URL\.
 
 assert.match(source, /rec\.onerror=\(\)=>\{cancelToken\.cancelled=true;try\{if\(rec\.state!=='inactive'\)rec\.stop\(\)\}catch\(e\)\{\}stream\.getTracks\(\)\.forEach\(t=>t\.stop\(\)\)/);
 assert.match(source, /catch\(e\)\{cancelToken\.cancelled=true;if\(rec\.state!=='inactive'\)rec\.stop\(\)/);
+
+assert.match(source, /pt=>\[pt\.x,pt\.y,\.\.\.\(Number\.isFinite\(pt\.inX\)&&Number\.isFinite\(pt\.inY\)&&Number\.isFinite\(pt\.outX\)&&Number\.isFinite\(pt\.outY\)\?\[pt\.inX,pt\.inY,pt\.outX,pt\.outY\]:\[\]\)\]/);
+assert.match(source, /A polygon mask needs 3–32 valid x,y or x,y,inX,inY,outX,outY points/);
