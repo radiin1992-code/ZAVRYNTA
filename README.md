@@ -238,4 +238,4 @@ Track-level controls are available on every V1–V4 lane: visibility hides the l
 Each V1–V4 lane includes a Solo control. One or multiple soloed lanes keep their embedded video audio audible while other visual lanes remain visible but muted. Solo state is saved with the local project and restored by undo/redo.
 
 ### Video track locking
-V1–V4 lanes have independent lock controls. A locked lane blocks clip editing, dragging, splitting, normal delete, and ripple delete until unlocked. Lock state is included in local project saves, portable project backups, and undo/redo history.
+V1–V4 lanes have independent lock controls. A locked lane blocks clip editing, dragging, splitting, normal delete, and ripple delete until unlocked. Moving clips onto a locked destination lane is also blocked. Lock state is included in local project saves, portable project backups, and undo/redo history.
