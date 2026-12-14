@@ -295,7 +295,7 @@ assert.match(source, /lut:x\.lut\?JSON\.parse\(JSON\.stringify\(x\.lut\)\):x\.lu
 
 assert.match(source, /<option value="polygon">Freeform polygon<\/option>/);
 assert.match(source, /id="cMaskPoints"/);
-assert.match(source, /maskType==='polygon'\?maskPointsRaw\.split\(';'/);
+assert.match(source, /maskPointRows=maskPointsRaw\.split\(';'/);
 assert.match(source, /maskPoints\.length<3\|\|maskPoints\.length>32/);
 assert.match(source, /points:\(x\.mask\.points\|\|\[\]\)\.map/);
 
