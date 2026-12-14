@@ -383,3 +383,7 @@ assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=nu
 
 assert.match(source, /Preview is unavailable while a render is running/);
 assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}const c=document\.createElement\('canvas'\)/);
+
+assert.match(source, /let p=null,stopped=false;const stop=\(\)=>\{if\(stopped\)return;stopped=true;if\(p\)p\.stop\(\);previewState=null;c\.remove\(\);close\.remove\(\)/);
+assert.match(source, /previewState=\{stop\}/);
+assert.doesNotMatch(source, /previewState=\{stop:\(\)=>\{p&&p\.stop\(\);stop\(\)\}\}/);
