@@ -311,3 +311,4 @@ Project backup import also normalizes restored title metadata, limits title anim
 
 Media intake now enforces the same 300-clip and 100-audio-track project limits used by portable backups, and file selection passes only the file argument to import handlers.
 Portable backup import validates that each embedded media file's MIME category matches its clip or audio lane, and rejects active SVG/HTML/XML image payloads before creating local media blobs.
+Restoring a saved project now clamps malformed track opacity/volume and transition settings to safe defaults, and normalizes marker IDs, labels and timestamps before rendering timeline controls.
