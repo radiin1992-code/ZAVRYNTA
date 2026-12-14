@@ -278,7 +278,7 @@ assert.match(source, /async function deleteSavedProject\(id\)/);
 assert.match(source, /await putProject\(copy\)/);
 assert.match(source, /await deleteSavedProject\(record\.id\)/);
 
-assert.match(source, /id='proCaptureFrame'/);
+assert.match(source, /captureButton\.id='proCaptureFrame'/);
 assert.match(source, /Capture processed frame as image/);
 assert.match(source, /drawItem\(ctx,x,localTime,canvas\.width,canvas\.height,1\)/);
 assert.match(source, /drawTitles\(ctx,playhead,canvas\.width,canvas\.height\)/);
