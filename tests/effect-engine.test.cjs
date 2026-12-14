@@ -62,7 +62,7 @@ assert.ok(spillOutput.pixels[0] < 128, 'spill suppression should reduce dominant
 console.log('Chroma edge shrink and spill suppression tests: PASS');
 
 const animatedFilter=engine.filter({brightness:100,contrast:100,saturation:100,exposure:0,vibrance:0},(key,fallback)=>({brightness:200,contrast:150,saturation:200,exposure:1,vibrance:50}[key]??fallback));
-assert.equal((animatedFilter.match(/brightness\(200%\)/g)||[]).length,2,'brightness and +1 EV exposure should both contribute');
+assert.equal(animatedFilter.split('brightness(200%)').length-1,2,'brightness and +1 EV exposure should both contribute');
 assert.ok(animatedFilter.includes('contrast(150%)'));
 assert.ok(animatedFilter.includes('saturate(250%)'));
 assert.ok(animatedFilter.includes('brightness(200%)'));
