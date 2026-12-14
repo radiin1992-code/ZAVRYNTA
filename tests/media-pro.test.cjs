@@ -212,3 +212,13 @@ assert.match(source, /window\.ZAVRYNTA_KEYFRAMES\.upsert\(x\.keyframes/);
 assert.match(source, /val\('maskInset',item\.mask\.inset\|\|0\)/);
 assert.match(source, /val\('maskFeather',item\.mask\.feather\|\|0\)/);
 assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)/);
+
+assert.match(source, /id="cTrackObject"/);
+assert.match(source, /id="cTrackX"/);
+assert.match(source, /id="cTrackY"/);
+assert.match(source, /id="cTrackSize"/);
+assert.match(source, /id="cTrackInterval"/);
+assert.match(source, /bestScore>58/);
+assert.match(source, /property:'positionX',time,value:px/);
+assert.match(source, /property:'positionY',time,value:py/);
+assert.match(source, /points<300/);
