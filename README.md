@@ -284,3 +284,5 @@ Each video lane also has an independent audio-volume slider (0–100%) that mult
 Project saves and portable backups retain the output canvas ratio, resolution, frame rate, bitrate and container preference. Invalid or unsupported values from older or edited backup files are normalized to safe defaults when the project opens.
 
 The saved-project manager includes live search by project name and card metadata, so larger local project libraries are easier to browse.
+
+Rounded-rectangle masks expose an adjustable corner radius (0–50%) and support keyframed corner-radius changes over time.
