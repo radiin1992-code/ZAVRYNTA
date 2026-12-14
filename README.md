@@ -295,3 +295,4 @@ Cancelling a render now discards the incomplete recording instead of downloading
 If the browser's media recorder raises an error, the render cancellation token is now set, active playback exits its render loop, and capture tracks are released; the error path no longer leaves rendering playback running in the background.
 Audio waveform generation now combines all decoded channels into the displayed peak envelope and closes its temporary Web Audio context even when decoding fails.
 While rendering, the editor controls are locked to prevent timeline edits from changing a render mid-flight; the Cancel render control stays active. Controls are restored after completion, cancellation, or recorder failure, and a synchronous recorder-start failure now follows the same cleanup path.
+The object-tracking template-size control now normalizes to the nearest odd kernel size within its advertised 7–19 pixel range.
