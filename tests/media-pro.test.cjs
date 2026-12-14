@@ -433,3 +433,5 @@ assert.match(source, /safeOverlays=\(source\.overlays\|\|\[\]\)\.map\(o=>\{/);
 assert.match(source, /safeTitleKeys=keys=>Array\.isArray\(keys\)/);
 assert.match(source, /data-mask-key-del="'\+esc\(k\.id\)\+"/);
 assert.match(source, /data-title-key-del="'\+esc\(k\.id\)\+"/);
+
+assert.match(source, /o=o&&typeof o==='object'&&!Array\.isArray\(o\)\?o:\{\}/);
