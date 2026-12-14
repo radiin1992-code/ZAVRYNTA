@@ -234,3 +234,7 @@ assert.match(source, /value\('titleOpacity',100\)/);
 assert.match(source, /value\('titleScale',100\)/);
 assert.match(source, /value\('titleRotation',0\)/);
 assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)\]\),markers/);
+
+assert.match(source, /copyProps=ref=>\{const props=\{\.\.\.ref\};\['keyframes','audioKeyframes','mask','hsl','curves','wheels','chromaKey'\]/);
+assert.match(source, /props\[key\]=clonePlain\(ref\[key\]\)/);
+assert.match(source, /overlays=state\.overlays\.map\(ref=>\(\{ref,props:copyProps\(ref\)\}\)\)/);
