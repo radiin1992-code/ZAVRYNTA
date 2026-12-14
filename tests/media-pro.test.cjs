@@ -284,3 +284,11 @@ assert.match(source, /drawItem\(ctx,x,localTime,canvas\.width,canvas\.height,1\)
 assert.match(source, /drawTitles\(ctx,playhead,canvas\.width,canvas\.height\)/);
 assert.match(source, /canvas\.toBlob\(resolve,'image\/jpeg',\.94\)/);
 assert.match(source, /importClip\(file,\{start:segment\.end,track:segment\.track,duration:3,fit:'contain'\}\)/);
+
+assert.match(source, /hiddenTracks:\[\.\.\.\(source\.hiddenTracks\|\|\[\]\)\]/);
+assert.match(source, /mutedTracks:\[\.\.\.\(source\.mutedTracks\|\|\[\]\)\]/);
+assert.match(source, /soloTracks:\[\.\.\.\(source\.soloTracks\|\|\[\]\)\]/);
+assert.match(source, /lockedTracks:\[\.\.\.\(source\.lockedTracks\|\|\[\]\)\]/);
+assert.match(source, /transition:source\.transition\|\|'fade'/);
+assert.match(source, /audioKeyframes:\(x\.audioKeyframes\|\|\[\]\)\.map/);
+assert.match(source, /lut:x\.lut\?JSON\.parse\(JSON\.stringify\(x\.lut\)\):x\.lut/);
