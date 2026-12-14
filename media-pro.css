@@ -118,3 +118,7 @@
 .zv-track-lock[aria-pressed="true"]{font-weight:800;outline:1px solid currentColor}
 .zv-clip-locked{opacity:.72}
 .zv-clip-locked [data-del],.zv-clip-locked [data-ripple-del],.zv-clip-locked [data-edit]{opacity:.45}
+
+.zv-subtitle-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#zvLiveCaption[aria-pressed="true"]{font-weight:800;outline:1px solid currentColor}
+#zvDetectScenes:disabled{opacity:.6;cursor:progress}
