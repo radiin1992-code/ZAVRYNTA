@@ -242,3 +242,11 @@ assert.match(source, /overlays=state\.overlays\.map\(ref=>\(\{ref,props:copyProp
 assert.match(source, /height=Math\.max\(24,Math\.min\(320,Math\.round\(160\*video\.videoHeight\/video\.videoWidth\)\)\)/);
 assert.match(source, /if\(startX<radius\|\|startX>=width-radius\|\|startY<radius\|\|startY>=height-radius\)return notify/);
 assert.match(source, /button\.disabled=true;button\.textContent='Tracking…';video\.pause\(\);\n   try\{/);
+
+assert.match(source, /\['brightness','Brightness \(%\)',100\]/);
+assert.match(source, /\['contrast','Contrast \(%\)',100\]/);
+assert.match(source, /\['saturation','Saturation \(%\)',100\]/);
+assert.match(source, /\['exposure','Exposure \(EV\)',0\]/);
+assert.match(source, /\['vibrance','Vibrance \(%\)',0\]/);
+assert.match(source, /\['temperature','Temperature',0\]/);
+assert.match(source, /\['tint','Tint',0\]/);
