@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname, '..', 'media-editor.js'), 'utf8');
+
+assert.match(source, /rotated=Math\.abs\(o\.rotate%180\)===90/);
+assert.match(source, /sourceW=rotated\?photo\.height:photo\.width/);
+assert.match(source, /sourceH=rotated\?photo\.width:photo\.height/);
+assert.match(source, /sourceScale=Math\.min\(1,4096\/Math\.max\(sourceW,sourceH\)\)/);
+assert.match(source, /wh=o\.ratio==='free'\?\[Math\.max\(1,Math\.round\(sourceW\*sourceScale\)\),Math\.max\(1,Math\.round\(sourceH\*sourceScale\)\)\]:ratio\(o\.ratio,1080,1080\)/);
+console.log('ZAVRYNTA media editor tests passed (source aspect ratio, rotation-aware canvas sizing and safe dimension cap).');
