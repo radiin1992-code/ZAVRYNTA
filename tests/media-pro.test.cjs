@@ -224,3 +224,13 @@ assert.match(source, /property:'positionY',time,value:py/);
 assert.match(source, /points<300/);
 
 assert.match(source, /for\(let y=-radius;y<=radius;y\+=2\)for\(let xx=-radius;xx<=radius;xx\+=2\)patch\.push/);
+
+assert.match(source, /id="oKeyTime"/);
+assert.match(source, /id="oKeyProp"/);
+assert.match(source, /id="oKeyValue"/);
+assert.match(source, /id="oAddKey"/);
+assert.match(source, /property,time,value,easing:\$\('#oKeyEase'\)\.value/);
+assert.match(source, /value\('titleOpacity',100\)/);
+assert.match(source, /value\('titleScale',100\)/);
+assert.match(source, /value\('titleRotation',0\)/);
+assert.match(source, /JSON\.stringify\(x\.props\.keyframes\|\|\[\]\)\]\),markers/);
