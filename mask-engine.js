@@ -1,12 +1,12 @@
 /* ZAVRYNTA Mask Engine — vector masks with optional feathered alpha edges. */
 (()=> {
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
- function path(ctx,type,x,y,w,h,points=null){
+ function path(ctx,type,x,y,w,h,points=null,roundness=16){
   ctx.beginPath();
   if(type==='circle'||type==='ellipse')ctx.ellipse(x+w/2,y+h/2,Math.max(1,w/2),Math.max(1,h/2),0,0,Math.PI*2);
   else if(type==='diamond'){ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h/2);ctx.lineTo(x+w/2,y+h);ctx.lineTo(x,y+h/2);ctx.closePath()}
   else if(type==='polygon'&&Array.isArray(points)&&points.length>=3){ctx.moveTo(x+clamp(points[0].x,0,100)/100*w,y+clamp(points[0].y,0,100)/100*h);points.slice(1).forEach(point=>ctx.lineTo(x+clamp(point.x,0,100)/100*w,y+clamp(point.y,0,100)/100*h));ctx.closePath()}
-  else if(type==='rounded'){const r=Math.min(w,h)*.16;if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+  else if(type==='rounded'){const r=Math.min(w,h)*clamp(roundness,0,50)/100;if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
   else ctx.rect(x,y,w,h);
  }
  function makeCanvas(w,h){if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h);const c=document.createElement('canvas');c.width=w;c.height=h;return c}
@@ -17,7 +17,7 @@
   oc.drawImage(source,0,0,dw,dh);
   const alpha=makeCanvas(out.width,out.height),ac=alpha.getContext('2d');
   if(mask.invert){ac.fillStyle='#fff';ac.fillRect(0,0,out.width,out.height);ac.globalCompositeOperation='destination-out'}
-  ac.filter=feather?'blur('+feather+'px)':'none';ac.fillStyle='#fff';path(ac,mask.type,x,y,mw,mh,mask.points);ac.fill();
+  ac.filter=feather?'blur('+feather+'px)':'none';ac.fillStyle='#fff';path(ac,mask.type,x,y,mw,mh,mask.points,mask.roundness??16);ac.fill();
   oc.globalCompositeOperation='destination-in';oc.drawImage(alpha,0,0);
   ctx.drawImage(out,-dw/2,-dh/2,dw,dh);
  }
