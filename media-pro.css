@@ -127,3 +127,7 @@
 .zv-mask-automation p{margin:4px 0 10px;font-size:12px;opacity:.72}
 .zv-mask-key-list{display:grid;gap:5px;margin-top:8px}
 .zv-mask-key{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:7px;background:rgba(127,127,127,.1);font-size:12px}
+
+.zv-object-tracker{grid-column:1/-1;padding:10px;border:1px solid var(--line,#343442);border-radius:10px;background:rgba(127,127,127,.05)}
+.zv-object-tracker p,.zv-object-tracker small{display:block;margin:5px 0 10px;font-size:12px;opacity:.76}
+.zv-object-tracker button{margin-top:8px}
