@@ -71,7 +71,7 @@ The clip animation panel includes an SVG curve view for Position X/Y, Scale, Rot
 
 ## Vector clip masks
 
-The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse and Diamond masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Keyframed inset and feather are supported; animated mask paths and editable Bezier mask contours are not implemented.
+The clip settings panel supports None, Rectangle, Rounded Rectangle, Circle, Ellipse, Diamond and Freeform polygon masks, inverted masks, inset, and feather/soft edges (0–80 px). Masks are applied by the Canvas 2D renderer for preview and browser recording. Keyframed inset and feather are supported; animated mask paths and editable Bezier mask contours are not implemented.
 
 ## Clip blend modes
 
