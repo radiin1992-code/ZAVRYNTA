@@ -254,3 +254,6 @@ Video clip settings include a lightweight object tracker. Set the target center 
 
 ## Animated title keyframes
 Text and graphic layers now support independent keyframes for horizontal/vertical position offsets, scale, rotation and opacity. Points are measured relative to each title layer's start time and support the keyframe engine's interpolation modes. These animated properties work in preview and browser recording and are stored with project backups and timeline undo/redo. Existing entrance animations and layout alignment remain available.
+
+## Animated color grading
+The clip motion/keyframe editor also exposes keyframes for brightness, contrast, saturation, exposure, vibrance, temperature and tint, alongside the existing effects. Color parameters interpolate over clip time and are applied in the same preview/recording pipeline as the static grade. Use moderate sampling on mobile devices when combining animated grades with LUTs, masks or chroma key.
