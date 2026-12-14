@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '..', 'media-editor.js'), 'utf8');
+const styles = fs.readFileSync(path.join(__dirname, '..', 'media-editor.css'), 'utf8');
 
 assert.match(source, /rotated=Math\.abs\(o\.rotate%180\)===90/);
 assert.match(source, /sourceW=rotated\?photo\.height:photo\.width/);
@@ -21,3 +22,9 @@ assert.match(source, /function saveFrame\(\)[\s\S]*?target=o\.ratio==='original'
 assert.match(source, /function saveFrame\(\)[\s\S]*?x\.rotate\(o\.rotate\*Math\.PI\/180\)/);
 assert.match(source, /scale=Math\.min\(qualityScale,4096\/Math\.max\(target\[0\],target\[1\]\)\)/);
 assert.match(source, /function saveFrame\(\)[\s\S]*?brand\(x,w,h,o\)/);
+
+assert.match(source, /id="videoTextOverlay"/);
+assert.match(source, /function videoDraw\(\)[\s\S]*?text\.textContent=o\.text\|\|''/);
+assert.match(source, /watermark\.textContent=o\.watermark\?'ZAVRYNTA':''/);
+assert.match(styles, /\.media-video-overlay\[data-place="top"\]/);
+assert.match(styles, /\.media-video-overlay\[data-place="bottom"\]/);
