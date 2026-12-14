@@ -319,7 +319,7 @@ assert.match(source, /state\.audio\.forEach\(a=>a\.audio\.pause\(\)\);state\.url
 assert.match(source, /state\.markers=\[\];state\.hiddenTracks=\[\];state\.mutedTracks=\[\];state\.soloTracks=\[\];state\.lockedTracks=\[\]/);
 assert.match(source, /state\.trackOpacity=\{1:100,2:100,3:100,4:100\};state\.trackVolume=\{1:100,2:100,3:100,4:100\};state\.backgroundColor='#08080d'/);
 assert.match(source, /timelineHistory=\[\];historyIndex=-1/);
-assert.match(source, /\$\('#proBackgroundColor'\)\.value=state\.backgroundColor;renderTracks\(\);scheduleAutosave\(\)/);
+assert.match(source, /\$\('#proBackgroundColor'\)\.value=state\.backgroundColor;\$\('#proRatio'\)\.value='16:9';/);
 
 assert.match(source, /if\(state\.rendering\)return notify\('Wait for the current render to finish or cancel it first\.'\)/);
 assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}/);
