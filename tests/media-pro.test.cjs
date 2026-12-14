@@ -382,4 +382,4 @@ assert.match(source, /Wait for the current render to finish or cancel it before 
 assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}\n   const records=await getProjects\(\)/);
 
 assert.match(source, /Preview is unavailable while a render is running/);
-assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}\}\n  const c=document\.createElement\('canvas'\)/);
+assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=null\}const c=document\.createElement\('canvas'\)/);
