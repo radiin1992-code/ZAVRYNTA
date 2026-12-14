@@ -29,6 +29,7 @@ jobs:
           node tests/effect-engine.test.cjs
           node tests/media-pro.test.cjs
           node tests/keyframe-engine.test.cjs
+          node tests/mask-engine.test.cjs
       - name: Check required files
         run: |
           test -s index.html
@@ -45,6 +46,7 @@ jobs:
           test -s tests/effect-engine.test.cjs
           test -s tests/media-pro.test.cjs
           test -s tests/keyframe-engine.test.cjs
+          test -s tests/mask-engine.test.cjs
           test -s manifest.webmanifest
           test -s sw.js
   deploy:
