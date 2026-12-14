@@ -183,3 +183,11 @@ assert.match(source, /state\.soloTracks\.length>0&&!state\.soloTracks\.includes\
 assert.match(source, /soloTracks:state\.soloTracks/);
 assert.match(source, /record\.soloTracks/);
 assert.match(source, /snap\.soloTracks/);
+
+assert.match(source, /lockedTracks:\[\]/);
+assert.match(source, /data-track-lock=/);
+assert.match(source, /state\.lockedTracks\.includes\(track\)/);
+assert.match(source, /record\.lockedTracks/);
+assert.match(source, /lockedTracks:state\.lockedTracks/);
+assert.match(source, /This video track is locked/);
+assert.match(source, /snap\.lockedTracks/);
