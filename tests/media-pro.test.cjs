@@ -369,3 +369,6 @@ assert.match(source, /val\('maskRoundness',item\.mask\.roundness\?\?16\)/);
 assert.match(source, /roundness:\+\$\('#cMaskRoundness'\)\.value/);
 
 assert.equal((source.match(/edges\.push\(Math\.max\(0,\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\)\)\)/g)||[]).length,3);
+
+assert.match(source, /data-track-opacity'\]\)\.forEach\(input=>input\.onchange=\(\)=>commitHistory\(\)\)/);
+assert.match(source, /data-track-volume'\]\)\.forEach\(input=>input\.onchange=\(\)=>commitHistory\(\)\)/);
