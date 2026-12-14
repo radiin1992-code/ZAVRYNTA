@@ -251,10 +251,10 @@ assert.match(source, /\['vibrance','Vibrance \(%\)',0\]/);
 assert.match(source, /\['temperature','Temperature',0\]/);
 assert.match(source, /\['tint','Tint',0\]/);
 
-assert.match(source, /chromaTolerance:Math\.max\(0,Math\.min\(255,val\('chromaTolerance'/);
-assert.match(source, /chromaSoftness:Math\.max\(0,Math\.min\(100,val\('chromaSoftness'/);
-assert.match(source, /chromaShrink:Math\.max\(0,Math\.min\(80,val\('chromaShrink'/);
-assert.match(source, /chromaSpill:Math\.max\(0,Math\.min\(100,val\('chromaSpill'/);
+assert.match(source, /tolerance:Math\.max\(0,Math\.min\(255,val\('chromaTolerance'/);
+assert.match(source, /softness:Math\.max\(0,Math\.min\(100,val\('chromaSoftness'/);
+assert.match(source, /shrink:Math\.max\(0,Math\.min\(80,val\('chromaShrink'/);
+assert.match(source, /spill:Math\.max\(0,Math\.min\(100,val\('chromaSpill'/);
 assert.match(source, /\['chromaTolerance','Chroma tolerance',55\]/);
 assert.match(source, /\['chromaSoftness','Chroma softness',25\]/);
 assert.match(source, /\['chromaShrink','Chroma edge shrink',0\]/);
