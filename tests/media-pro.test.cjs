@@ -411,3 +411,5 @@ assert.match(source, /let recorderFailed=false/);
 assert.match(source, /recorderFailed\?'Render failed'/);
 assert.match(source, /try\{rec\.start\(300\);await playSegments/);
 assert.match(source, /catch\(e\)\{recorderFailed=true;cancelToken\.cancelled=true/);
+
+assert.match(source, /size=Math\.max\(7,Math\.min\(19,Math\.round\(\(\(\+\$\('#cTrackSize'\)\.value\|\|11\)-1\)\/2\)\*2\+1\)\)/);
