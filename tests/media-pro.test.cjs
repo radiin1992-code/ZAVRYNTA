@@ -349,3 +349,5 @@ assert.match(source, /\$\('#proBitrate'\)\.value='6500000'/);
 
 assert.match(source, /const exportSettings=record\.exportSettings\|\|\{\}/);
 assert.match(source, /state\.selected=snap\.selected;restoringHistory=false/);
+
+assert.match(source, /\['#proRatio','#proResolution','#proFps','#proBitrate','#proFormat'\]\.forEach\(selector=>\$\(selector\)\.onchange=\(\)=>scheduleAutosave\(\)\)/);
