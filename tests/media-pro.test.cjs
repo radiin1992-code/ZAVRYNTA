@@ -191,3 +191,5 @@ assert.match(source, /record\.lockedTracks/);
 assert.match(source, /lockedTracks:state\.lockedTracks/);
 assert.match(source, /This video track is locked/);
 assert.match(source, /snap\.lockedTracks/);
+
+assert.match(source, /destination video track is locked/);
