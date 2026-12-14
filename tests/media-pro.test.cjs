@@ -403,3 +403,11 @@ assert.match(source, /A polygon mask needs 3–32 valid x,y or x,y,inX,inY,outX,
 assert.match(source, /const channels=Array\.from\(\{length:decoded\.numberOfChannels\}/);
 assert.match(source, /for\(const data of channels\)for\(let j=i\*step/);
 assert.match(source, /finally\(\(\)=>ac\.close\(\)\)/);
+
+assert.match(source, /const setEditorLocked=locked=>section\.querySelectorAll\('button,input,select,textarea'\)\.forEach\(el=>\{if\(el\.id!=='proCancelRender'\)el\.disabled=locked\}\)/);
+assert.match(source, /state\.rendering=true;setEditorLocked\(true\)/);
+assert.match(source, /setEditorLocked\(false\);\$\('#proExport'\)\.disabled=false/);
+assert.match(source, /let recorderFailed=false/);
+assert.match(source, /recorderFailed\?'Render failed'/);
+assert.match(source, /try\{rec\.start\(300\);await playSegments/);
+assert.match(source, /catch\(e\)\{recorderFailed=true;cancelToken\.cancelled=true/);
