@@ -387,3 +387,7 @@ assert.match(source, /if\(previewState\)\{previewState\.stop\(\);previewState=nu
 assert.match(source, /let p=null,stopped=false;const stop=\(\)=>\{if\(stopped\)return;stopped=true;if\(p\)p\.stop\(\);previewState=null;c\.remove\(\);close\.remove\(\)/);
 assert.match(source, /previewState=\{stop\}/);
 assert.doesNotMatch(source, /previewState=\{stop:\(\)=>\{p&&p\.stop\(\);stop\(\)\}\}/);
+
+assert.match(source, /onComplete=null/);
+assert.match(source, /if\(typeof onComplete==='function'\)onComplete\(\)/);
+assert.match(source, /startAt:\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\),onComplete:stop/);
