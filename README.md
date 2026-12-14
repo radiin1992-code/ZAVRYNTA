@@ -269,3 +269,6 @@ The Manage projects dialog lists local IndexedDB projects with last-updated time
 The video clip editor includes Capture processed frame as image. It seeks the selected clip to the timeline playhead when the playhead is inside that clip, draws the processed clip through the current transform, grade, mask and effects pipeline, includes active title overlays, and adds the result as a three-second still image immediately after the source clip on the same track. It captures the selected clip's processed image, not a full multi-track composite; the source video's previous playback position and play/pause state are restored afterward.
 
 Project duplication also preserves track visibility, mute/solo/lock states, transitions, LUTs, masks, color settings and both video/audio automation points. Duplicated nested editing metadata is copied independently so later changes do not mutate the source project's settings.
+
+## Freeform polygon masks
+In addition to the built-in geometric masks, choose Freeform polygon and enter 3–32 normalized points as `x,y; x,y; ...` percentages. The polygon supports inversion, inset and feathering, and is preserved in project saves, portable backups, duplication and undo history. This is a closed polygon mask rather than a Bezier path editor.
