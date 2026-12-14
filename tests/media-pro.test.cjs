@@ -306,3 +306,11 @@ assert.match(source, /trackOpacity:state\.trackOpacity/);
 assert.match(source, /state\.trackOpacity=record\.trackOpacity/);
 assert.match(source, /trackOpacity:\{\.\.\.state\.trackOpacity\}/);
 assert.match(source, /trackOpacity:\{\.\.\.\(source\.trackOpacity\|\|\{1:100,2:100,3:100,4:100\}\)\}/);
+
+assert.match(source, /id="proBackgroundColor"/);
+assert.match(source, /state\.backgroundColor=\$\('#proBackgroundColor'\)\.value/);
+assert.match(source, /ctx\.fillStyle=\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(state\.backgroundColor/);
+assert.match(source, /backgroundColor:state\.backgroundColor/);
+assert.match(source, /state\.backgroundColor=\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(record\.backgroundColor/);
+assert.match(source, /backgroundColor:snap\.backgroundColor\|\|'#08080d'/);
+assert.match(source, /backgroundColor:source\.backgroundColor\|\|'#08080d'/);
