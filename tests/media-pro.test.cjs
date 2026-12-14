@@ -367,3 +367,5 @@ assert.match(source, /value="maskRoundness">Corner radius %/);
 assert.match(source, /prop==='maskRoundness'\?50:80/);
 assert.match(source, /val\('maskRoundness',item\.mask\.roundness\?\?16\)/);
 assert.match(source, /roundness:\+\$\('#cMaskRoundness'\)\.value/);
+
+assert.equal((source.match(/edges\.push\(Math\.max\(0,\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\)\)\)/g)||[]).length,3);
