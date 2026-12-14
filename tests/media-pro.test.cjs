@@ -268,3 +268,12 @@ assert.match(source, /hue:val\('highlightHue'/);
 assert.match(source, /amount:val\('highlightAmount'/);
 assert.match(source, /\['shadowHue','Shadow wheel hue',0\]/);
 assert.match(source, /\['highlightAmount','Highlight wheel amount',0\]/);
+
+assert.match(source, /id="proManageProjects"/);
+assert.match(source, /async function manageSavedProjects\(\)/);
+assert.match(source, /data-project-open=/);
+assert.match(source, /data-project-duplicate=/);
+assert.match(source, /data-project-delete=/);
+assert.match(source, /async function deleteSavedProject\(id\)/);
+assert.match(source, /await putProject\(copy\)/);
+assert.match(source, /await deleteSavedProject\(record\.id\)/);
