@@ -415,3 +415,8 @@ assert.match(source, /try\{rec\.start\(300\);await playSegments/);
 assert.match(source, /catch\(e\)\{recorderFailed=true;cancelToken\.cancelled=true/);
 
 assert.match(source, /size=Math\.max\(7,Math\.min\(19,Math\.round\(\(\(\+\$\('#cTrackSize'\)\.value\|\|11\)-1\)\/2\)\*2\+1\)\)/);
+
+assert.match(source, /typeof MediaRecorder==='undefined'/);
+assert.match(source, /typeof c\.captureStream!=='function'/);
+assert.match(source, /try\{stream=c\.captureStream\(fps\)\}catch\(e\)/);
+assert.match(source, /typeof MediaRecorder\.isTypeSupported!=='function'\?/);
