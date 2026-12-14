@@ -28,6 +28,7 @@ jobs:
           node --check effect-engine.js
           node tests/effect-engine.test.cjs
           node tests/media-pro.test.cjs
+          node tests/media-editor.test.cjs
           node tests/keyframe-engine.test.cjs
           node tests/mask-engine.test.cjs
       - name: Check required files
@@ -45,6 +46,7 @@ jobs:
           test -s media-pro.css
           test -s tests/effect-engine.test.cjs
           test -s tests/media-pro.test.cjs
+          test -s tests/media-editor.test.cjs
           test -s tests/keyframe-engine.test.cjs
           test -s tests/mask-engine.test.cjs
           test -s manifest.webmanifest
