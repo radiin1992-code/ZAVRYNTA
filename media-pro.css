@@ -150,3 +150,6 @@
 @media(max-width:560px){.zv-project-card{align-items:flex-start;flex-direction:column}.zv-project-actions{width:100%}.zv-project-actions button{flex:1}}
 
 #proCaptureFrame{margin-top:6px}
+
+.zv-mask-points{grid-column:1/-1}
+.zv-mask-points textarea{width:100%;min-height:64px;resize:vertical;padding:9px;border:1px solid var(--line,#383846);border-radius:8px;background:var(--input,#101018);color:inherit;font:12px/1.5 ui-monospace,monospace}
