@@ -391,3 +391,5 @@ assert.doesNotMatch(source, /previewState=\{stop:\(\)=>\{p&&p\.stop\(\);stop\(\)
 assert.match(source, /onComplete=null/);
 assert.match(source, /if\(typeof onComplete==='function'\)onComplete\(\)/);
 assert.match(source, /startAt:\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\),onComplete:stop/);
+
+assert.match(source, /if\(!cancelToken\.cancelled&&blob\.size\)\{const url=URL\.createObjectURL\(blob\)/);
