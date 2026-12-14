@@ -333,3 +333,7 @@ assert.match(source, /state\.trackVolume=record\.trackVolume/);
 assert.match(source, /trackVolume:\{\.\.\.state\.trackVolume\}/);
 assert.match(source, /state\.trackVolume=\{\.\.\.\(snap\.trackVolume/);
 assert.match(source, /trackVolume:\{\.\.\.\(source\.trackVolume/);
+
+assert.match(source, /if\(dragged&&state\.lockedTracks\.includes\(\+\(dragged\.track\|\|1\)\)\)\{e\.preventDefault\(\);return\}/);
+assert.match(source, /Unlock both tracks before reordering clips/);
+assert.match(source, /state\.lockedTracks\.includes\(\+\(state\.items\[from\]\.track\|\|1\)\)\|\|state\.lockedTracks\.includes\(\+\(state\.items\[to\]\.track\|\|1\)\)/);
