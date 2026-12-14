@@ -393,3 +393,6 @@ assert.match(source, /if\(typeof onComplete==='function'\)onComplete\(\)/);
 assert.match(source, /startAt:\+\(\$\('#zvPlayhead'\)\?\.value\|\|0\),onComplete:stop/);
 
 assert.match(source, /if\(!cancelToken\.cancelled&&blob\.size\)\{const url=URL\.createObjectURL\(blob\)/);
+
+assert.match(source, /rec\.onerror=\(\)=>\{cancelToken\.cancelled=true;try\{if\(rec\.state!=='inactive'\)rec\.stop\(\)\}catch\(e\)\{\}stream\.getTracks\(\)\.forEach\(t=>t\.stop\(\)\)/);
+assert.match(source, /catch\(e\)\{cancelToken\.cancelled=true;if\(rec\.state!=='inactive'\)rec\.stop\(\)/);
