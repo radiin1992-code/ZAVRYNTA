@@ -360,3 +360,10 @@ assert.match(source, /card\.hidden=!card\.textContent\.toLowerCase\(\)\.includes
 assert.match(source, /audioKeyframes:\(x\.audioKeyframes\|\|\[\]\)\.map\(k=>\(\{\.\.\.k\}\)\)/);
 assert.match(source, /mask:x\.mask\?\{\.\.\.x\.mask,points:\(x\.mask\.points\|\|\[\]\)\.map\(point=>\(\{\.\.\.point\}\)\)\}:x\.mask/);
 assert.match(source, /chromaKey:x\.chromaKey\?\{\.\.\.x\.chromaKey\}:x\.chromaKey/);
+
+assert.match(source, /id="cMaskRoundness"/);
+assert.match(source, /value="\x27\+\(x\.mask\?\.roundness\?\?16\)\+\x27"/);
+assert.match(source, /value="maskRoundness">Corner radius %/);
+assert.match(source, /prop==='maskRoundness'\?50:80/);
+assert.match(source, /val\('maskRoundness',item\.mask\.roundness\?\?16\)/);
+assert.match(source, /roundness:\+\$\('#cMaskRoundness'\)\.value/);
