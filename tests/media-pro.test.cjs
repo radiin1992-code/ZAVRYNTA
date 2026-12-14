@@ -448,3 +448,10 @@ assert.match(source, /const restoreMedia=\(media,expectedType\)=>/);
 assert.match(source, /unsupported or mismatched media type/);
 assert.match(source, /restoreMedia\(media,meta\.kind\)/);
 assert.match(source, /restoreMedia\(media,'audio'\)/);
+
+assert.match(source, /safeTrackValues=value=>Object\.fromEntries/);
+assert.match(source, /state\.trackOpacity=safeTrackValues\(record\.trackOpacity\)/);
+assert.match(source, /state\.trackVolume=safeTrackValues\(record\.trackVolume\)/);
+assert.match(source, /\['fade','wipe','zoom','cut'\]\.includes\(record\.transition\)/);
+assert.match(source, /restoredTransitionDuration\)\?Math\.max\(\.1,Math\.min\(3,restoredTransitionDuration\)\):\.6/);
+assert.match(source, /a-zA-Z0-9_-\]\{1,80\}\/\.test\(m\.id\)/);
