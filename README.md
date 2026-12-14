@@ -286,3 +286,5 @@ Project saves and portable backups retain the output canvas ratio, resolution, f
 The saved-project manager includes live search by project name and card metadata, so larger local project libraries are easier to browse.
 
 Rounded-rectangle masks expose an adjustable corner radius (0–50%) and support keyframed corner-radius changes over time.
+
+When Snap is enabled, dragging visual clips, audio clips or subtitle cues can snap to the current playhead as well as neighboring clip edges.
