@@ -282,7 +282,7 @@
    const button=$('#cTrackObject');button.disabled=true;button.textContent='Tracking…';video.pause();let previousX=startX,previousY=startY,template=null,points=0,failed=false;
    const seek=async time=>{if(Math.abs(video.currentTime-time)<.025)return;await new Promise((resolve,reject)=>{let timer;const cleanup=()=>{clearTimeout(timer);video.removeEventListener('seeked',done);video.removeEventListener('error',fail)},done=()=>{cleanup();resolve()},fail=()=>{cleanup();reject(new Error('Video seek failed'))};video.addEventListener('seeked',done,{once:true});video.addEventListener('error',fail,{once:true});timer=setTimeout(()=>{cleanup();reject(new Error('Video seek timed out'))},4000);video.currentTime=time})};
    const readFrame=()=>{ctx.drawImage(video,0,0,width,height);const rgba=ctx.getImageData(0,0,width,height).data,gray=new Uint8Array(width*height);for(let i=0,j=0;i<rgba.length;i+=4,j++)gray[j]=Math.round(.2126*rgba[i]+.7152*rgba[i+1]+.0722*rgba[i+2]);return gray};
-   const patchAt=(frame,cx,cy)=>{const patch=[];for(let y=-radius;y<=radius;y++)for(let xx=-radius;xx<=radius;xx++)patch.push(frame[(cy+y)*width+cx+xx]);return patch};
+   const patchAt=(frame,cx,cy)=>{const patch=[];for(let y=-radius;y<=radius;y+=2)for(let xx=-radius;xx<=radius;xx+=2)patch.push(frame[(cy+y)*width+cx+xx]);return patch};
    try{
     if(startX<radius||startX>=width-radius||startY<radius||startY>=height-radius)return notify('Move the target point away from the frame edges.');
     for(let time=0;time<=duration+.001&&points<300;time+=interval){
