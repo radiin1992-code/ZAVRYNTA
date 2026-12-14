@@ -280,3 +280,5 @@ Each V1–V4 lane has an independent 0–100% opacity slider. It affects the vis
 Choose a custom solid background color for empty canvas areas and transparent media. The color is applied in preview and recording and is preserved in local projects, portable backups, project duplication and undo/redo.
 
 Each video lane also has an independent audio-volume slider (0–100%) that multiplies the embedded audio level of clips on that track. It works during preview and recording and is saved with the project's track settings.
+
+Project saves and portable backups retain the output canvas ratio, resolution, frame rate, bitrate and container preference. Invalid or unsupported values from older or edited backup files are normalized to safe defaults when the project opens.
